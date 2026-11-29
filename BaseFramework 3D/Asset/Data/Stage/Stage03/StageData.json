@@ -38,6 +38,141 @@
                 "z": 1.0
             },
             "StageModel": "Room_7x7"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "Corridor_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 10.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Corridor"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "Corridor_1",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 16.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Corridor"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 34.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "CombatRoom_21x15"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "Corridor_Stair_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 58.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Corridor_Stair"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "CombatRoom_15x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 6.0,
+                "z": 84.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "CombatRoom_15x15"
+        },
+        {
+            "Class": "Player",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "Name": "Player_0",
+            "ParentName": "Room_7x7_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
         }
     ]
 }

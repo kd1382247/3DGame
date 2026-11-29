@@ -20,12 +20,48 @@
             }
         },
         {
-            "Class": "Player",
-            "Name": "Player_0",
+            "Class": "StageObject",
+            "Name": "Room_7x7_0",
             "Position": {
-                "x": -6.400000095367432,
-                "y": 3.0999999046325684,
-                "z": -5.800000190734863
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Room_7x7"
+        },
+        {
+            "Class": "Player",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "Name": "Player_0",
+            "ParentName": "Room_7x7_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
             },
             "Rotation": {
                 "x": 0.0,
@@ -40,90 +76,11 @@
         },
         {
             "Class": "StageObject",
-            "Name": "Stage01_0",
+            "Name": "Corridor_0",
             "Position": {
                 "x": 0.0,
-                "y": -1.0,
-                "z": 0.0
-            },
-            "Rotation": {
-                "x": 0.0,
                 "y": 0.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "StageModel": "Stage01"
-        },
-        {
-            "BossDefeatDuration": 3.0,
-            "Class": "Room",
-            "CoreOffset": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "CoreSize": {
-                "x": 8.0,
-                "y": 6.0,
-                "z": 8.0
-            },
-            "FollowStage": "Stage01_0",
-            "IntroDuration": 2.0,
-            "Name": "Room_0",
-            "OutroDuration": 2.0,
-            "Position": {
-                "x": 5.0,
-                "y": 1.899999976158142,
-                "z": 0.0
-            },
-            "RoomType": "AllKill",
-            "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 10.0,
-                "y": 6.0,
                 "z": 10.0
-            }
-        },
-        {
-            "Class": "RoomGate",
-            "CloseDuration": 0.6000000238418579,
-            "FollowStage": "Stage01_0",
-            "LinkedRoom": "Room_0",
-            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
-            "Name": "RoomGate_0",
-            "OpenDuration": 1.5,
-            "OpenHeight": 3.0,
-            "Position": {
-                "x": 4.599999904632568,
-                "y": 0.0,
-                "z": -0.6000000238418579
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 4.0,
-                "y": 3.0,
-                "z": 0.5
-            }
-        },
-        {
-            "Class": "StarFish",
-            "Name": "StarFish_0",
-            "Position": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
             },
             "Rotation": {
                 "x": 0.0,
@@ -134,7 +91,188 @@
                 "x": 1.0,
                 "y": 1.0,
                 "z": 1.0
-            }
+            },
+            "StageModel": "Corridor"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "Corridor_1",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 15.9
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Corridor"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "CombatRoom_9x9_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 28.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "CombatRoom_9x9"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "Corridor_2",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 40.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Corridor"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "Corridor_Corner_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 46.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 90.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Corridor_Corner"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "Corridor_3",
+            "Position": {
+                "x": -6.0,
+                "y": 0.0,
+                "z": 46.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 90.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Corridor"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "Corridor_4",
+            "Position": {
+                "x": -12.0,
+                "y": 0.0,
+                "z": 46.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 90.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Corridor"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "CombatRoom_11x11_0",
+            "Position": {
+                "x": -26.0,
+                "y": 0.0,
+                "z": 46.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 270.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "CombatRoom_11x11"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "Corridor_Stair_0",
+            "Position": {
+                "x": -26.0,
+                "y": 0.0,
+                "z": 66.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Corridor_Stair"
+        },
+        {
+            "Class": "StageObject",
+            "Name": "Room_5x7_0",
+            "Position": {
+                "x": -26.0,
+                "y": 6.0,
+                "z": 84.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Room_5x7"
         }
     ]
 }

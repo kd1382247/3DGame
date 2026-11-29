@@ -1,36 +1,22 @@
 {
     "AABBCollisions": [
         {
-            "ID": 80,
-            "Name": "AABBCollision_80",
-            "Position": {
-                "x": -3.0,
-                "y": 4.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 0.35,
-                "y": 10.0,
-                "z": 10.0
-            }
-        },
-        {
-            "ID": 81,
-            "Name": "AABBCollision_81",
+            "ID": 46,
+            "Name": "AABBCollision_46",
             "Position": {
                 "x": 3.0,
-                "y": 4.0,
-                "z": 0.0
+                "y": 6.0,
+                "z": 1.0
             },
             "Scale": {
                 "x": 0.35,
-                "y": 10.0,
-                "z": 10.0
+                "y": 12.0,
+                "z": 20.0
             }
         },
         {
-            "ID": 82,
-            "Name": "AABBCollision_82",
+            "ID": 47,
+            "Name": "AABBCollision_47",
             "Position": {
                 "x": 0.0,
                 "y": 7.5,
@@ -43,17 +29,87 @@
             }
         },
         {
-            "ID": 83,
-            "Name": "AABBCollision_83",
+            "ID": 48,
+            "Name": "AABBCollision_48",
             "Position": {
                 "x": 0.0,
                 "y": 9.0,
-                "z": 0.0
+                "z": -2.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 0.35,
+                "z": 6.0
+            }
+        },
+        {
+            "ID": 49,
+            "Name": "AABBCollision_49",
+            "Position": {
+                "x": -3.0,
+                "y": 6.0,
+                "z": 1.0
+            },
+            "Scale": {
+                "x": 0.35,
+                "y": 12.0,
+                "z": 20.0
+            }
+        },
+        {
+            "ID": 50,
+            "Name": "AABBCollision_50",
+            "Position": {
+                "x": 0.0,
+                "y": 10.5,
+                "z": 1.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 3.0,
+                "z": 0.35
+            }
+        },
+        {
+            "ID": 51,
+            "Name": "AABBCollision_51",
+            "Position": {
+                "x": 0.0,
+                "y": 6.0,
+                "z": -7.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 0.35,
+                "z": 4.0
+            }
+        },
+        {
+            "ID": 52,
+            "Name": "AABBCollision_52",
+            "Position": {
+                "x": 0.0,
+                "y": 12.0,
+                "z": 6.0
             },
             "Scale": {
                 "x": 6.0,
                 "y": 0.35,
                 "z": 10.0
+            }
+        },
+        {
+            "ID": 53,
+            "Name": "AABBCollision_53",
+            "Position": {
+                "x": 0.0,
+                "y": -0.2,
+                "z": -7.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 0.35,
+                "z": 4.0
             }
         }
     ]

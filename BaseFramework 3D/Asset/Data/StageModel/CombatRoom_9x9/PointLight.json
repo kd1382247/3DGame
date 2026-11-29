@@ -6,8 +6,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 102,
-            "Name": "PointLight_102",
+            "ID": 14,
+            "Name": "PointLight_14",
             "Position": {
                 "x": -2.0,
                 "y": 2.0,
@@ -21,8 +21,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 103,
-            "Name": "PointLight_103",
+            "ID": 15,
+            "Name": "PointLight_15",
             "Position": {
                 "x": 2.0,
                 "y": 2.0,
@@ -36,8 +36,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 104,
-            "Name": "PointLight_104",
+            "ID": 16,
+            "Name": "PointLight_16",
             "Position": {
                 "x": 2.0,
                 "y": 2.0,
@@ -51,8 +51,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 105,
-            "Name": "PointLight_105",
+            "ID": 17,
+            "Name": "PointLight_17",
             "Position": {
                 "x": -2.0,
                 "y": 2.0,
@@ -66,8 +66,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 106,
-            "Name": "PointLight_106",
+            "ID": 18,
+            "Name": "PointLight_18",
             "Position": {
                 "x": 0.0,
                 "y": 5.0,
@@ -81,8 +81,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 107,
-            "Name": "PointLight_107",
+            "ID": 19,
+            "Name": "PointLight_19",
             "Position": {
                 "x": -6.0,
                 "y": 5.0,
@@ -96,8 +96,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 108,
-            "Name": "PointLight_108",
+            "ID": 20,
+            "Name": "PointLight_20",
             "Position": {
                 "x": 6.0,
                 "y": 5.0,
@@ -111,8 +111,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 109,
-            "Name": "PointLight_109",
+            "ID": 21,
+            "Name": "PointLight_21",
             "Position": {
                 "x": -2.0,
                 "y": 2.0,
@@ -126,8 +126,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 110,
-            "Name": "PointLight_110",
+            "ID": 22,
+            "Name": "PointLight_22",
             "Position": {
                 "x": -2.0,
                 "y": 2.0,
@@ -141,8 +141,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 111,
-            "Name": "PointLight_111",
+            "ID": 23,
+            "Name": "PointLight_23",
             "Position": {
                 "x": 2.0,
                 "y": 2.0,
@@ -156,8 +156,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 112,
-            "Name": "PointLight_112",
+            "ID": 24,
+            "Name": "PointLight_24",
             "Position": {
                 "x": 2.0,
                 "y": 2.0,
@@ -171,8 +171,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 113,
-            "Name": "PointLight_113",
+            "ID": 25,
+            "Name": "PointLight_25",
             "Position": {
                 "x": -6.0,
                 "y": 5.0,
@@ -186,8 +186,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 114,
-            "Name": "PointLight_114",
+            "ID": 26,
+            "Name": "PointLight_26",
             "Position": {
                 "x": 0.0,
                 "y": 5.0,
@@ -201,8 +201,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 115,
-            "Name": "PointLight_115",
+            "ID": 27,
+            "Name": "PointLight_27",
             "Position": {
                 "x": 6.0,
                 "y": 5.0,
@@ -216,8 +216,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 116,
-            "Name": "PointLight_116",
+            "ID": 28,
+            "Name": "PointLight_28",
             "Position": {
                 "x": 8.5,
                 "y": 5.0,
@@ -231,8 +231,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 117,
-            "Name": "PointLight_117",
+            "ID": 29,
+            "Name": "PointLight_29",
             "Position": {
                 "x": 8.5,
                 "y": 5.0,
@@ -246,8 +246,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 118,
-            "Name": "PointLight_118",
+            "ID": 30,
+            "Name": "PointLight_30",
             "Position": {
                 "x": -8.5,
                 "y": 5.0,
@@ -261,8 +261,8 @@
                 "g": 6.0,
                 "r": 10.0
             },
-            "ID": 119,
-            "Name": "PointLight_119",
+            "ID": 31,
+            "Name": "PointLight_31",
             "Position": {
                 "x": -8.5,
                 "y": 5.0,
