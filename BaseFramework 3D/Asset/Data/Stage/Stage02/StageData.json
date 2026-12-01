@@ -373,6 +373,429 @@
                 "z": 1.0
             },
             "StageModel": "Room_5x7"
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_0",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -11.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_0",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_11x11_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 19.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            }
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_0",
+            "LocalPos": {
+                "x": 11.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 90.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_1",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_11x11_0",
+            "Position": {
+                "x": 11.0,
+                "y": 0.0,
+                "z": 30.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 90.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            }
+        },
+        {
+            "BossDefeatDuration": 3.0,
+            "Class": "Room",
+            "CoreOffset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.5
+            },
+            "CoreSize": {
+                "x": 23.0,
+                "y": 12.0,
+                "z": 20.0
+            },
+            "IntroDuration": 2.0,
+            "LocalPos": {
+                "x": 0.0,
+                "y": 5.8,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 22.0,
+                "y": 12.0,
+                "z": 22.0
+            },
+            "Name": "Room_0",
+            "OutroDuration": 2.0,
+            "ParentName": "CombatRoom_11x11_0",
+            "Position": {
+                "x": 0.0,
+                "y": 5.8,
+                "z": 30.0
+            },
+            "RoomType": "Normal",
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 22.0,
+                "y": 12.0,
+                "z": 22.0
+            }
+        },
+        {
+            "BossDefeatDuration": 3.0,
+            "Class": "Room",
+            "CoreOffset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.5
+            },
+            "CoreSize": {
+                "x": 19.0,
+                "y": 12.0,
+                "z": 20.0
+            },
+            "IntroDuration": 2.0,
+            "LocalPos": {
+                "x": 0.0,
+                "y": 5.8,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 18.0,
+                "y": 12.0,
+                "z": 22.0
+            },
+            "Name": "Room_1",
+            "OutroDuration": 2.0,
+            "ParentName": "CombatRoom_9x11_0",
+            "Position": {
+                "x": 20.0,
+                "y": 5.8,
+                "z": 56.0
+            },
+            "RoomType": "Normal",
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 18.0,
+                "y": 12.0,
+                "z": 22.0
+            }
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_1",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -11.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_2",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_9x11_0",
+            "Position": {
+                "x": 20.0,
+                "y": 0.0,
+                "z": 45.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            }
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_1",
+            "LocalPos": {
+                "x": -9.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 90.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_3",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_9x11_0",
+            "Position": {
+                "x": 11.0,
+                "y": 0.0,
+                "z": 56.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 90.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            }
+        },
+        {
+            "BossDefeatDuration": 3.0,
+            "Class": "Room",
+            "CoreOffset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.5
+            },
+            "CoreSize": {
+                "x": 27.0,
+                "y": 12.0,
+                "z": 20.0
+            },
+            "IntroDuration": 2.0,
+            "LocalPos": {
+                "x": 0.0,
+                "y": 5.8,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 26.0,
+                "y": 12.0,
+                "z": 22.0
+            },
+            "Name": "Room_2",
+            "OutroDuration": 2.0,
+            "ParentName": "CombatRoom_13x11_0",
+            "Position": {
+                "x": -4.0,
+                "y": 5.8,
+                "z": 76.0
+            },
+            "RoomType": "Normal",
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 26.0,
+                "y": 12.0,
+                "z": 22.0
+            }
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_2",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -11.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_4",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_13x11_0",
+            "Position": {
+                "x": -4.0,
+                "y": 0.0,
+                "z": 65.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            }
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_2",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 11.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_5",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_13x11_0",
+            "Position": {
+                "x": -4.0,
+                "y": 0.0,
+                "z": 87.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            }
+        },
+        {
+            "Class": "Cactas",
+            "LinkedRoom": "Room_0",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.8
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "Name": "Cactas_0",
+            "ParentName": "CombatRoom_11x11_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 30.8
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
         }
     ]
 }

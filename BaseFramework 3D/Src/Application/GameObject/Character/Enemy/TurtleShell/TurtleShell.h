@@ -35,6 +35,10 @@ public:
 	void PlayAnimation(TurtleShellAnimationType type);
 	void RePlayAnimation(TurtleShellAnimationType type);
 
+	// 指定した方向を、1回呼ぶだけですぐに向く(UpdateFacingDirection は少しずつ向く)
+	// 向きは水平方向だけを見る。長さが0に近い方向を渡した時は何もしない
+	void FaceDirectionImmediately(const Math::Vector3& dir);
+
 	// 攻撃
 
 	void UpdateSpinAttackMove();

@@ -8,6 +8,7 @@
 
 #include"../../Player/Player.h"
 
+#include"State/States/StarFishWaitingState.h"
 #include"State/States/StarFishNormalState.h"
 #include"State/States/StarFishDamageState.h"
 #include"State/States/StarFishDieState.h"
@@ -27,7 +28,7 @@ void StarFish::Init()
 		m_animation.Init(m_spModel);
 
 		m_stateMachine.Start(this);
-		m_stateMachine.ChangeState<StarFishNormalState>();
+		m_stateMachine.ChangeState<StarFishWaitingState>();
 	}
 
 	EnemyBase::Init();
@@ -43,12 +44,6 @@ void StarFish::Update()
 	UpdateGravity();
 
 	m_stateMachine.Update();
-
-
-	if (m_stateMachine.IsState<StarFishNormalState>())
-	{
-		UpdateAttack();
-	}
 }
 
 void StarFish::PostUpdate()

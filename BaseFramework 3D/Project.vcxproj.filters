@@ -496,6 +496,33 @@
     <Filter Include="Src\Framework\GameObject\Component\Compoents\CameraDistanceFade">
       <UniqueIdentifier>{15de264d-4a82-475c-98e9-39ae65b8cc50}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\GameObject\Character\Enemy\CactasDammy">
+      <UniqueIdentifier>{57734c91-879b-4366-bcf9-dce61779053b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Character\Enemy\StarFishDammy">
+      <UniqueIdentifier>{3d003d58-8ec0-4565-b28f-f5b5e45aed16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Character\Enemy\CactasDammy\State">
+      <UniqueIdentifier>{f0cee559-505d-4c7c-83f8-561ea5c4f0db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Character\Enemy\CactasDammy\Parameter">
+      <UniqueIdentifier>{1bd2f6b7-d2a0-46fa-adec-6b7c6c19e615}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Character\Enemy\CactasDammy\State\States">
+      <UniqueIdentifier>{f345ca59-1685-4437-9bdb-a15cd9aa6c0d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Character\Enemy\StarFishDammy\Parameter">
+      <UniqueIdentifier>{53dc1c38-0d7b-489f-ba4f-3219f3130f39}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Character\Enemy\StarFishDammy\State">
+      <UniqueIdentifier>{62b31472-7ac2-4f03-836a-47264f72f630}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States">
+      <UniqueIdentifier>{5613b4ef-5a7e-4b1b-bdf3-deed22545114}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Character\Enemy\Dummy">
+      <UniqueIdentifier>{b051c747-1408-4a15-9836-1fcb4ab8d2ff}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Pch.h">
@@ -1350,6 +1377,69 @@
     <ClInclude Include="Src\Application\GameObject\Gimmick\Room\RoomLink.h">
       <Filter>Src\Application\GameObject\Gimmick\Room</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\CactasDummy.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\Parameter\CactasDummyParameter.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\Parameter</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyAttackState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDamageState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDownState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyNormalState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyReturnState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyAttackState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDamageState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDownState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyNormalState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\Parameter\StarFishDummyParameter.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\Parameter</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\StarFishDummy.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Dummy\DummyBase.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Dummy</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyReturnState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Cactas\State\States\CactasWaitingState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Cactas\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Bomb\State\States\BombWaitingState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Bomb\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Mushroom\State\States\MushroomWaitingState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Mushroom\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Slime\State\States\SlimeWaitingState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Slime\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFish\State\States\StarFishWaitingState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFish\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellWaitingState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\TurtleShell\State\States</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Pch.cpp">
@@ -2071,6 +2161,69 @@
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Character\Player\State\States\PlayerJumpLandState.cpp">
       <Filter>Src\Application\GameObject\Character\Player\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\CactasDummy.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\Parameter\CactasDummyParameter.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\Parameter</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyAttackState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDamageState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDownState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyNormalState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyReturnState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyAttackState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDamageState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDownState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyNormalState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\Parameter\StarFishDummyParameter.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\Parameter</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\StarFishDummy.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Dummy\DummyBase.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Dummy</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyReturnState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Cactas\State\States\CactasWaitingState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Cactas\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Bomb\State\States\BombWaitingState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Bomb\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Mushroom\State\States\MushroomWaitingState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Mushroom\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Slime\State\States\SlimeWaitingState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Slime\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFish\State\States\StarFishWaitingState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFish\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellWaitingState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\TurtleShell\State\States</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

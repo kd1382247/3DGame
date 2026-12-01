@@ -14,6 +14,7 @@ void BombNormalState::OnUpdate(Bomb * bomb)
 {
 
 	bomb->UpdateMove();
+	bomb->UpdateAttack();
 
 	if (bomb->IsLaunch())
 	{

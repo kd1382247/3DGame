@@ -2,8 +2,8 @@
     "OBBCollisions": [
         {
             "CollisionType": "Walkable",
-            "ID": 8,
-            "Name": "OBBCollision_8",
+            "ID": 0,
+            "Name": "OBBCollision_0",
             "Position": {
                 "x": 0.0,
                 "y": 2.8,
@@ -22,8 +22,8 @@
         },
         {
             "CollisionType": "Walkable",
-            "ID": 9,
-            "Name": "OBBCollision_9",
+            "ID": 1,
+            "Name": "OBBCollision_1",
             "Position": {
                 "x": 0.0,
                 "y": 5.8,

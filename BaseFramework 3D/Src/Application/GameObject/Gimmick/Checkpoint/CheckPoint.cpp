@@ -25,7 +25,7 @@ void CheckPoint::Init()
 	if (!m_spModel)
 	{
 		m_spModel = std::make_shared<KdModelData>();
-		m_spModel->Load("Asset/Models/Gimmick/CheckPoint/CheckPoint2.gltf");
+		m_spModel->Load("Asset/Models/Gimmick/CheckPoint/CheckPoint.gltf");
 	}
 }
 

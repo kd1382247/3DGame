@@ -6,6 +6,7 @@
 #include"../../../HPBar/EnemyHPBar/EnemyHPBarManager.h"
 
 #include"../../StateMachine/StateMachine.h"
+#include"State/States/SlimeWaitingState.h"
 #include"State/States/SlimeNormalState.h"
 #include"State/States/SlimeDamageState.h"
 #include"State/States//SlimeDieState.h"
@@ -26,7 +27,7 @@ void Slime::Init()
 		m_animation.Init(m_spModel);
 
 		m_stateMachine.Start(this);
-		m_stateMachine.ChangeState<SlimeNormalState>();
+		m_stateMachine.ChangeState<SlimeWaitingState>();
 
 	}
 
@@ -45,11 +46,6 @@ void Slime::Update()
 	UpdateGravity();
 
 	m_stateMachine.Update();
-
-	if (m_stateMachine.IsState<SlimeNormalState>())
-	{
-		UpdateAttack();
-	}
 }
 
 void Slime::PostUpdate()
@@ -75,7 +71,7 @@ void Slime::SetScale(const Math::Vector3&)
 	// スライムの大きさはステージ側のScale値に関わらず、常にm_slimeSizeに応じた固定値にする
 	const float scale = m_parameter.GetParam(m_slimeSize).m_scale;
 
-	KdGameObject::SetScale(Math::Vector3(scale));
+	CharacterBase::SetScale(Math::Vector3(scale));
 }
 
 void Slime::DrawParameterInspector()

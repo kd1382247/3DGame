@@ -399,6 +399,21 @@ void CharacterBase::UpdateFacingDirection()
 	SetRotation(Math::Vector3(0.0f, rotationY, 0.0f));
 }
 
+void CharacterBase::SetScale(const Math::Vector3& scale)
+{
+	// KdGameObject::SetScale と同じ範囲に収める
+	m_scale.x = std::clamp(scale.x, 0.0001f, 100.0f);
+	m_scale.y = std::clamp(scale.y, 0.0001f, 100.0f);
+	m_scale.z = std::clamp(scale.z, 0.0001f, 100.0f);
+
+	UpdateMatrix();
+}
+
+Math::Vector3 CharacterBase::GetScale() const
+{
+	return m_scale;
+}
+
 void CharacterBase::UpdateMatrix()
 {
 	Math::Matrix scaleMat = Math::Matrix::CreateScale(GetScale());

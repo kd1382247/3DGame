@@ -57,6 +57,15 @@ public:
 	// 追跡/経路移動の共通処理
 	void UpdateMove();
 
+	enum class RandomWalkState
+	{
+		Idle,
+		Walk
+	};
+
+	// ランダムに歩く
+	bool UpdateRandomWalk();
+
 	// スポーン方向を作る
 	Math::Vector3 CreateSpawnDirection();
 
@@ -75,6 +84,13 @@ public:
 
 	// この敵を生成したスポナー(スポナー経由でない敵はnullptr)
 	std::shared_ptr<EnemySpawner> GetSpawner()const { return m_wpSpawner.lock(); }
+
+
+	//===============LinkRoom===============//
+
+	bool IsRoomHasLink()const { return m_roomLink.HasLink(); }
+	// リンクしている部屋が戦闘状態になったらtrueを返す
+	bool IsRoomCombat();
 
 	// 紐づいている部屋(生成した敵・分裂した敵へ引き継ぐ時に使う)
 	const RoomLink& GetRoomLink()const { return m_roomLink; }
@@ -103,7 +119,10 @@ public:
 	// 各Enemyの通常ステートは、これがtrueになったら攻撃ステートへ移る
 	bool IsAttackReady()const { return m_attackFlg && m_isScalePulseFinished; }
 
-	// 攻撃系
+	// =====================Attack====================//
+	// 攻撃のクールダウン更新(ターゲットに到達したら攻撃フラグを立て、クールタイムを減らす)
+	void UpdateAttack();
+
 	void StartAttack();
 	void UpdateAttackCollision();
 	void EndAttack();
@@ -148,9 +167,6 @@ protected:
 
 	// 新しくウェイポイント情報を更新
 	void UpdateFlowGoal();
-
-	// 攻撃のクールダウン更新(ターゲットに到達したら攻撃フラグを立て、クールタイムを減らす)
-	void UpdateAttack();
 
 	// 攻撃の直前に、モデルを大きくして元に戻す動きをkAttackPulseCount回繰り返す
 	// (終わったら m_isScalePulseFinished が true になる)
@@ -229,6 +245,21 @@ protected:
 
 	// この敵を生成したスポナー(スポナー経由でない敵は空)
 	std::weak_ptr<EnemySpawner> m_wpSpawner;
+
+	//=======RandomWalk=======//
+	RandomWalkState m_randomWalkState = RandomWalkState::Idle;
+
+	// ランダムに歩く位置
+	Math::Vector3 m_randomTargetPos = {};
+
+	// ランダムに歩ける範囲
+	const float   m_wanderRadius    = 2.0f;
+
+	// 待機時間
+	float         m_waitTime = 0.0f;
+
+	// 生成位置
+	Math::Vector3 m_spawnPos = {};
 
 	// 飛び出す方向と勢い
 	Math::Vector3 m_launchVec;

@@ -173,6 +173,224 @@
                 "y": 1.0,
                 "z": 1.0
             }
+        },
+        {
+            "BossDefeatDuration": 3.0,
+            "Class": "Room",
+            "CoreOffset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.5
+            },
+            "CoreSize": {
+                "x": 43.0,
+                "y": 15.0,
+                "z": 28.0
+            },
+            "IntroDuration": 2.0,
+            "LocalPos": {
+                "x": 0.0,
+                "y": 7.4,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 42.0,
+                "y": 15.0,
+                "z": 30.0
+            },
+            "Name": "Room_0",
+            "OutroDuration": 2.0,
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 7.4,
+                "z": 34.0
+            },
+            "RoomType": "Normal",
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 42.0,
+                "y": 15.0,
+                "z": 30.0
+            }
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_0",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -15.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_0",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 19.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            }
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_0",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 15.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_1",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 49.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            }
+        },
+        {
+            "BossDefeatDuration": 3.0,
+            "Class": "Room",
+            "CoreOffset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.5
+            },
+            "CoreSize": {
+                "x": 31.0,
+                "y": 15.0,
+                "z": 28.0
+            },
+            "IntroDuration": 2.0,
+            "LocalPos": {
+                "x": 0.0,
+                "y": 7.4,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 30.0,
+                "y": 15.0,
+                "z": 30.0
+            },
+            "Name": "Room_1",
+            "OutroDuration": 2.0,
+            "ParentName": "CombatRoom_15x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 13.4,
+                "z": 84.0
+            },
+            "RoomType": "Normal",
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 30.0,
+                "y": 15.0,
+                "z": 30.0
+            }
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_1",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -15.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_2",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_15x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 6.0,
+                "z": 69.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            }
         }
     ]
 }

@@ -48,6 +48,12 @@ public:
 	void SetRotation(const Math::Vector3& rotation)override;
 	void  UpdateMatrix();
 
+	// Scaleは行列から読み取らず、このクラスが持っている値を使う
+	// (行列を作り直すたびにScaleを軸の長さから読み直すと、float誤差が少しずつ溜まって小さくなっていくため)
+	using KdGameObject::SetScale;
+	void SetScale(const Math::Vector3& scale)override;
+	Math::Vector3 GetScale()const override;
+
 	//===========================================================
 	// SphereInfo
 	//===========================================================
@@ -272,6 +278,9 @@ protected:
 	//===========================================================
 	// Collision
 	//===========================================================
+
+	// キャラの大きさ(行列を作り直しても変わらないように、行列とは別に持つ)
+	Math::Vector3 m_scale = Math::Vector3::One;
 
 	// 当たり判定(押し戻し)球の半径(Scaleを掛ける前の値)
 	float m_bumpSphereRadius = 0.5f;

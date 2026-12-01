@@ -49,30 +49,31 @@
 			"name":"Gold_Trim",
 			"pbrMetallicRoughness":{
 				"baseColorFactor":[
-					0.7799999713897705,
-					0.5799999833106995,
-					0.18000000715255737,
+					0.5028865337371826,
+					0.3515326976776123,
+					0.15896087884902954,
 					1
 				],
-				"metallicFactor":0.8500000238418579,
+				"metallicFactor":0,
 				"roughnessFactor":0.44999998807907104
 			}
 		},
 		{
+			"doubleSided":true,
 			"emissiveFactor":[
-				1,
-				0.7200000286102295,
-				0.20000000298023224
+				0.6844527721405029,
+				0.5244185924530029,
+				0.03949465975165367
 			],
-			"name":"Glow_Gold",
+			"name":"Emission",
 			"pbrMetallicRoughness":{
 				"baseColorFactor":[
-					0.949999988079071,
-					0.75,
-					0.25,
+					0.5028865337371826,
+					0.3515326976776123,
+					0.15896087884902954,
 					1
 				],
-				"metallicFactor":0,
+				"metallicFactor":0.6000000238418579,
 				"roughnessFactor":0.5
 			}
 		}
@@ -114,7 +115,7 @@
 						"NORMAL":12,
 						"TEXCOORD_0":13
 					},
-					"indices":3,
+					"indices":14,
 					"material":3
 				}
 			]
@@ -186,7 +187,7 @@
 		{
 			"bufferView":7,
 			"componentType":5126,
-			"count":384,
+			"count":48,
 			"max":[
 				0.8961631655693054,
 				0.06199999898672104,
@@ -202,48 +203,54 @@
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":384,
+			"count":48,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":9,
 			"componentType":5126,
-			"count":384,
+			"count":48,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":10,
 			"componentType":5123,
-			"count":384,
+			"count":48,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":11,
 			"componentType":5126,
-			"count":72,
+			"count":408,
 			"max":[
-				0.6399999856948853,
+				0.8961631655693054,
 				0.06800000369548798,
-				0.6399999856948853
+				0.8961631655693054
 			],
 			"min":[
-				-0.6399999856948853,
-				0.0560000017285347,
-				-0.6399999856948853
+				-0.8961631655693054,
+				0.05000000074505806,
+				-0.8961631655693054
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":12,
 			"componentType":5126,
-			"count":72,
+			"count":408,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":13,
 			"componentType":5126,
-			"count":72,
+			"count":408,
 			"type":"VEC2"
+		},
+		{
+			"bufferView":14,
+			"componentType":5123,
+			"count":408,
+			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
@@ -291,50 +298,56 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":4608,
+			"byteLength":576,
 			"byteOffset":4752,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":4608,
-			"byteOffset":9360,
+			"byteLength":576,
+			"byteOffset":5328,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3072,
-			"byteOffset":13968,
+			"byteLength":384,
+			"byteOffset":5904,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":768,
-			"byteOffset":17040,
+			"byteLength":96,
+			"byteOffset":6288,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":864,
-			"byteOffset":17808,
+			"byteLength":4896,
+			"byteOffset":6384,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":864,
-			"byteOffset":18672,
+			"byteLength":4896,
+			"byteOffset":11280,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":576,
-			"byteOffset":19536,
+			"byteLength":3264,
+			"byteOffset":16176,
 			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":816,
+			"byteOffset":19440,
+			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":20112,
+			"byteLength":20256,
 			"uri":"CheckPoint.bin"
 		}
 	]

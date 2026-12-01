@@ -14,6 +14,7 @@ void StarFishNormalState::OnUpdate(StarFish * starFish)
 {
 
 	starFish->UpdateMove();
+	starFish->UpdateAttack();
 
 	if (starFish->IsLaunch())
 	{

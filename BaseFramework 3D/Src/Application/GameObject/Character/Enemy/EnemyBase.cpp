@@ -18,7 +18,6 @@
 
 #include"../../FlyText/FlyTextManager.h"
 
-#include"../../Gimmick/Room/RoomManager.h"
 #include"../../Gimmick/Room/Room.h"
 
 void EnemyBase::Init()
@@ -79,6 +78,19 @@ void EnemyBase::DrawDebug()
 {
 	DrawBumpDebugSphere();
 	m_pDebugWire->Draw();
+}
+
+bool EnemyBase::IsRoomCombat()
+{
+	// 部屋と紐づいているか
+	if (!IsRoomHasLink()) { return false; }
+
+	auto spRoom = m_roomLink.GetRoom();
+
+	if (!spRoom) { return false; }
+
+	// 戦闘中ならtrueを返す
+	return spRoom->IsCombat();
 }
 
 void EnemyBase::InheritSpawnerTo(const std::shared_ptr<EnemyBase>& child)const
@@ -216,7 +228,7 @@ void EnemyBase::UpdateDirectChase()
 
 	// 到達判定の距離と、到達後に「離れた」とみなす余白は、キャラの大きさに合わせる
 	const float reachDistance = GetReachDistance();
-	const float leaveDistance = GetReachDistanceMargin();
+	const float leaveDistance = reachDistance + GetReachDistanceMargin();
 
 	if (m_hasReachedTarget)
 	{
@@ -540,6 +552,57 @@ void EnemyBase::UpdateMove()
 	UpdateFacingDirection();
 }
 
+bool EnemyBase::UpdateRandomWalk()
+{
+	switch (m_randomWalkState)
+	{
+	case EnemyBase::RandomWalkState::Idle:
+
+		m_waitTime -= m_deltaTime;
+		if (m_waitTime <= 0.0f)
+		{
+			// 移動先を決める
+			m_randomTargetPos.x = m_spawnPos.x + KdRandom::GetFloat(-m_wanderRadius, m_wanderRadius);
+			m_randomTargetPos.z = m_spawnPos.z + KdRandom::GetFloat(-m_wanderRadius, m_wanderRadius);
+			
+			m_randomTargetPos.y = GetPos().y;
+
+			m_randomWalkState = RandomWalkState::Walk;
+			return true;
+		}
+
+		return false;
+
+	case EnemyBase::RandomWalkState::Walk:
+
+		Math::Vector3 toDir = m_randomTargetPos - GetPos();
+
+		float targetDist = toDir.Length();
+
+		if (targetDist <= 0.1f)
+		{
+			m_waitTime = KdRandom::GetFloat(3.0f, 5.0f);
+
+			m_randomWalkState = RandomWalkState::Idle;
+			return false;
+		}
+
+		toDir.y = 0.0f;
+
+		toDir.Normalize();
+
+		SetMoveDir(toDir);
+
+		Math::Vector3 move = toDir * (GetMoveSpeed() * 60.0f) * m_deltaTime;
+
+		AddPendingMove(move);
+
+		return true;
+	}
+
+	return false;
+}
+
 void EnemyBase::HoldIdle()
 {
 	// 空中で止まらないように、落下だけは続ける
@@ -764,6 +827,9 @@ void EnemyBase::LoadData(const nlohmann::json& json)
 
 	// キーが無い古いステージは、部屋と紐づけない(None)まま動く
 	m_roomLink.LoadData(json);
+
+	// 初期位置を入れる
+	m_spawnPos = GetPos();
 }
 
 bool EnemyBase::ApplyDamage(const AttackInfo& attackInfo)

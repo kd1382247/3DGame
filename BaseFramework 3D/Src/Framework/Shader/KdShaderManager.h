@@ -126,7 +126,7 @@ public:
 		static const int	MaxPointLightNum = 200;
 
 		// 環境光
-		Math::Vector4		AmbientLight = { 0.3f, 0.3f, 0.3f, 1.0f };
+		Math::Vector4		AmbientLight = { 0.4f, 0.4f, 0.4f, 1.0f };
 
 		// 平行光
 		Math::Vector3		DirLight_Dir = { 1, -1, 1 };			// 光の方向

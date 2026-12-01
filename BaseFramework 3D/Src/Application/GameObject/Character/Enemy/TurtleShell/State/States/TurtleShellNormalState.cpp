@@ -14,6 +14,7 @@ void TurtleShellNormalState::OnUpdate(TurtleShell * turtleShell)
 {
 
 	turtleShell->UpdateMove();
+	turtleShell->UpdateAttack();
 
 	if (turtleShell->IsLaunch())
 	{

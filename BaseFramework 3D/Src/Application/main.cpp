@@ -234,8 +234,6 @@ bool Application::Init(int w, int h)
 	//ShowCursor(false);
 
 	return true;
-
-
 }
 
 // ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// /////

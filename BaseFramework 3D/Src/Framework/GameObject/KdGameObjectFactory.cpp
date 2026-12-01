@@ -12,10 +12,12 @@
 // 敵
 #include"../../Application/GameObject//Character/Enemy/Bomb/Bomb.h"
 #include"../../Application/GameObject//Character/Enemy/Cactas/Cactas.h"
+#include"../../Application/GameObject//Character/Enemy/CactasDummy/CactasDummy.h"
 #include"../../Application/GameObject//Character/Enemy/ChestMonster/ChestMonster.h"
 #include"../../Application/GameObject//Character/Enemy/Mushroom/Mushroom.h"
 #include"../../Application/GameObject//Character/Enemy/Slime/Slime.h"
 #include"../../Application/GameObject//Character/Enemy/StarFish/StarFish.h"
+#include"../../Application/GameObject//Character/Enemy/StarFishDummy/StarFishDummy.h"
 #include"../../Application/GameObject//Character/Enemy/TurtleShell/TurtleShell.h"
 
 // ボス
@@ -80,6 +82,12 @@ void KdGameObjectFactory::Init()
 	Register<StarFish>    ("StarFish",     KdGameObject::ObjectCategory::Character);
 	// TurtleShell
 	Register<TurtleShell> ("TurtleShell",  KdGameObject::ObjectCategory::Character);
+
+	// チュートリアル用のダミー(その場から動かない)
+	// CactasDummy
+	Register<CactasDummy>  ("CactasDummy",   KdGameObject::ObjectCategory::Character);
+	// StarFishDummy
+	Register<StarFishDummy>("StarFishDummy", KdGameObject::ObjectCategory::Character);
 
 	//===================================================================
 	// ステージ

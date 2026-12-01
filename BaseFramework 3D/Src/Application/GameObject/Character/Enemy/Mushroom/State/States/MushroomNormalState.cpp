@@ -14,6 +14,7 @@ void MushroomNormalState::OnUpdate(Mushroom * mushroom)
 {
 
 	mushroom->UpdateMove();
+	mushroom->UpdateAttack();
 
 	if (mushroom->IsLaunch())
 	{

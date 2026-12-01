@@ -350,6 +350,14 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Bomb\State\States\BombDieState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Bomb\State\States\BombLaunchState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Bomb\State\States\BombNormalState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Bomb\State\States\BombWaitingState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\CactasDummy.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\Parameter\CactasDummyParameter.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyAttackState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDamageState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDownState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyNormalState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyReturnState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Cactas\Animation\CactasAnimation.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Cactas\Animation\CactasAnimationType.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Cactas\Cactas.h" />
@@ -360,6 +368,7 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Cactas\State\States\CactasHitShakeState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Cactas\State\States\CactasLaunchState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Cactas\State\States\CactasNormalState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Cactas\State\States\CactasWaitingState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\ChestMonster\Animation\ChestMonsterAnimationType.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\ChestMonster\Animation\ChestMonsterAnimation.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\ChestMonster\ChestMonster.h" />
@@ -368,6 +377,7 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\ChestMonster\State\States\ChestMonsterDieState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\ChestMonster\State\States\ChestMonsterNormalState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\ChestMonster\State\States\ChestMonsterSpawnEnemyState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Dummy\DummyBase.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\EnemyBase.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Mushroom\Animation\MushroomAnimation.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Mushroom\Animation\MushroomAnimationType.h" />
@@ -378,6 +388,7 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Mushroom\State\States\MushroomDieState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Mushroom\State\States\MushroomLaunchState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Mushroom\State\States\MushroomNormalState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Mushroom\State\States\MushroomWaitingState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Slime\Animation\SlimeAnimation.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Slime\Animation\SlimeAnimationType.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Slime\Parameter\SlimeParameter.h" />
@@ -387,6 +398,14 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Slime\State\States\SlimeDieState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Slime\State\States\SlimeLaunchState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Slime\State\States\SlimeNormalState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Slime\State\States\SlimeWaitingState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\Parameter\StarFishDummyParameter.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\StarFishDummy.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyAttackState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDamageState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDownState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyNormalState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyReturnState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFish\Animation\StarFishAnimation.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFish\Parameter\StarFishParameter.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFish\StarFish.h" />
@@ -396,6 +415,7 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFish\State\States\StarFishDieState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFish\State\States\StarFishLaunchState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFish\State\States\StarFishNormalState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFish\State\States\StarFishWaitingState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\TurtleShell\Animation\TurtleShellAnimation.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\TurtleShell\Animation\TurtleShellAnimationType.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\TurtleShell\Parameter\TurtleShellParameter.h" />
@@ -406,6 +426,7 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellLaunchState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellNormalState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellSpinAttackStartState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellWaitingState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\TurtleShell\TurtleShell.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Health.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Player\Animation\PlayerAnimation.h" />
@@ -615,6 +636,14 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Bomb\State\States\BombDieState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Bomb\State\States\BombLaunchState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Bomb\State\States\BombNormalState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Bomb\State\States\BombWaitingState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\CactasDummy.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\Parameter\CactasDummyParameter.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyAttackState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDamageState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDownState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyNormalState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyReturnState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Cactas\Animation\CactasAnimation.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Cactas\Cactas.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Cactas\Parameter\CactasParameter.cpp" />
@@ -624,6 +653,7 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Cactas\State\States\CactasHitShakeState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Cactas\State\States\CactasLaunchState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Cactas\State\States\CactasNormalState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Cactas\State\States\CactasWaitingState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\ChestMonster\Animation\ChestMonsterAnimation.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\ChestMonster\ChestMonster.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\ChestMonster\Parameter\ChestMonsterParameter.cpp" />
@@ -631,6 +661,7 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\ChestMonster\State\States\ChestMonsterDieState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\ChestMonster\State\States\ChestMonsterNormalState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\ChestMonster\State\States\ChestMonsterSpawnEnemyState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Dummy\DummyBase.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\EnemyBase.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Mushroom\Animation\MushroomAnimation.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Mushroom\Mushroom.cpp" />
@@ -640,6 +671,7 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Mushroom\State\States\MushroomDieState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Mushroom\State\States\MushroomLaunchState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Mushroom\State\States\MushroomNormalState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Mushroom\State\States\MushroomWaitingState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Slime\Animation\SlimeAnimation.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Slime\Parameter\SlimeParameter.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Slime\Slime.cpp" />
@@ -648,6 +680,14 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Slime\State\States\SlimeDieState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Slime\State\States\SlimeLaunchState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Slime\State\States\SlimeNormalState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Slime\State\States\SlimeWaitingState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\Parameter\StarFishDummyParameter.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\StarFishDummy.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyAttackState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDamageState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDownState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyNormalState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyReturnState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFish\Animation\StarFishAnimation.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFish\Parameter\StarFishParameter.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFish\StarFish.cpp" />
@@ -656,6 +696,7 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFish\State\States\StarFishDieState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFish\State\States\StarFishLaunchState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFish\State\States\StarFishNormalState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFish\State\States\StarFishWaitingState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\TurtleShell\Animation\TurtleShellAnimation.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\TurtleShell\Parameter\TurtleShellParameter.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellDizzyState.cpp" />
@@ -665,6 +706,7 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellLaunchState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellNormalState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellSpinAttackStartState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellWaitingState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\TurtleShell\TurtleShell.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Player\Animation\PlayerAnimation.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Player\Attack\PlayerAttack.cpp" />

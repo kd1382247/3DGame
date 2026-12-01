@@ -1,0 +1,22 @@
+{
+    "AttackCooldown": 0.7,
+    "AttackPower": 0.0,
+    "BumpSphereOffsetY": 0.5,
+    "BumpSphereRadius": 0.5,
+    "FaceDistance": 6.0,
+    "GravityAcceleration": 30.0,
+    "HealWaitTime": 3.0,
+    "HitEndFrame": 30.0,
+    "HitForwardOffset": 0.8,
+    "HitRadius": 0.6,
+    "HitStartFrame": 26.0,
+    "KnockBackPower": 0.08,
+    "MaxHP": 40,
+    "ReachDistance": 1.6,
+    "ReachDistanceMargin": 0.3,
+    "ReturnDuration": 1.0,
+    "ReturnStartDistance": 0.3,
+    "ReturnWaitTime": 1.0,
+    "ReviveTime": 1.0,
+    "TurnSpeed": 8.0
+}

@@ -14,6 +14,7 @@ void SlimeNormalState::OnUpdate(Slime * slime)
 {
 
 	slime->UpdateMove();
+	slime->UpdateAttack();
 
 	if (slime->IsLaunch())
 	{

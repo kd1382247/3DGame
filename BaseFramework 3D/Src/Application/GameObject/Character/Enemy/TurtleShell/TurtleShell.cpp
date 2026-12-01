@@ -2,8 +2,11 @@
 
 #include"../../../../System/CollisionManager/CollisionManager.h"
 #include"../../../../System/CollisionManager/CollisionMath/CollisionMath.h"
+#include"../../../../System/CollisionManager/IObstacle/IObstacle.h"
 #include"../../../Stage/Collision/AABBCollision/AABBCollisionManager.h"
 #include"../../../Stage/Collision/AABBCollision/AABBCollision.h"
+
+
 
 #include"../../../Effect/EffectManager.h"
 
@@ -11,6 +14,7 @@
 
 #include"../../Player/Player.h"
 
+#include"State/States/TurtleShellWaitingState.h"
 #include"State/States/TurtleShellNormalState.h"
 #include"State/States/TurtleShellDamageState.h"
 #include"State/States/TurtleShellDieState.h"
@@ -30,7 +34,7 @@ void TurtleShell::Init()
 		m_animation.Init(m_spModel);
 
 		m_stateMachine.Start(this);
-		m_stateMachine.ChangeState<TurtleShellNormalState>();
+		m_stateMachine.ChangeState<TurtleShellWaitingState>();
 	}
 
 	EnemyBase::Init();
@@ -45,11 +49,6 @@ void TurtleShell::Update()
 	UpdateGravity();
 
 	m_stateMachine.Update();
-
-	if(m_stateMachine.IsState<TurtleShellNormalState>())
-	{
-		UpdateAttack();
-	}
 }
 
 void TurtleShell::PostUpdate()
@@ -88,6 +87,34 @@ void TurtleShell::RePlayAnimation(TurtleShellAnimationType type)
 	m_animation.RePlay(type);
 }
 
+void TurtleShell::FaceDirectionImmediately(const Math::Vector3& dir)
+{
+	// 水平方向だけを見る
+	Math::Vector3 horizontalDir = dir;
+	horizontalDir.y = 0.0f;
+
+	if (horizontalDir.LengthSquared() <= 0.000001f)
+	{
+		return;
+	}
+
+	horizontalDir.Normalize();
+
+	// 前方向(Backward)が horizontalDir を向くY回転の角度を求める(Y回転した時の前方向は (sin, 0, cos))
+	float yaw = DirectX::XMConvertToDegrees(std::atan2(horizontalDir.x, horizontalDir.z));
+
+	// 0〜360度に収める(UpdateFacingDirection と同じ範囲)
+	if (yaw < 0.0f)
+	{
+		yaw += 360.0f;
+	}
+
+	// 移動方向も揃えておく(次の UpdateFacingDirection で元の向きに戻ろうとしないように)
+	SetMoveDir(horizontalDir);
+
+	SetRotation(Math::Vector3(0.0f, yaw, 0.0f));
+}
+
 void TurtleShell::StartSpinAttack()
 {
 	// 回転攻撃の持続時間
@@ -106,6 +133,9 @@ void TurtleShell::EndSpinAttack()
 
 	m_attackFlg = false;
 	m_attackCooldown = m_attackCooldownDuration;
+
+	FaceDirectionImmediately(GetMoveDir());
+
 }
 
 void TurtleShell::StartDizzy()
@@ -174,8 +204,6 @@ void TurtleShell::OnHit(const AttackInfo attackInfo)
 	
 }
 
-
-
 void TurtleShell::UpdateSpinAttackMove()
 {
 
@@ -200,15 +228,14 @@ void TurtleShell::UpdateSpinAttackMove()
 	const float spinSpeed = m_parameter.GetParam().m_moveSpeed + m_parameter.GetParam().m_spinSpeedBonus;
 	Math::Vector3 move = moveDir * spinSpeed * 60.0f * m_deltaTime;
 
-
-	for (auto wall : AABBCollisionManager::Instance().GetAABBCollisionList())
+	for (auto aabb : AABBCollisionManager::Instance().GetAABBCollisionList())
 	{
-		if (!wall)
+		if (!aabb)
 		{
 			continue;
 		}
 
-		const auto& box = wall->GetBox();
+		const auto& box = aabb->GetBox();
 
 		Math::Vector3 boxCenter = box.Center;
 		Math::Vector3 boxExtents = box.Extents;
@@ -250,8 +277,50 @@ void TurtleShell::UpdateSpinAttackMove()
 		break;
 	}
 
+	for (auto weakObj : CollisionManager::Instance().GetObjects(CollisionLayer::Gate))
+	{
+		auto obstacle = dynamic_cast<const IObstacle*>(weakObj.lock().get());
+
+		if (!obstacle)
+		{
+			continue;
+		}
+
+		float toi = 0.0f;
+		Math::Vector3 normal = Math::Vector3::Zero;
+
+		bool hit = obstacle->SweepSphere(
+			GetBumpSphere().Center,
+			move,
+			GetBumpSphere().Radius,
+			toi,
+			normal);
+
+		if (!hit)
+		{
+			continue;
+		}
+
+		float dot = moveDir.Dot(normal);
+
+		if (dot < 0.0f)
+		{
+			Math::Vector3 reflectDir = moveDir - 2.0f * dot * normal;
+
+			if (reflectDir.LengthSquared() > 0.000001f)
+			{
+				reflectDir.Normalize();
+				moveDir = reflectDir;
+				SetMoveDir(moveDir);
+			}
+		}
+
+		break;
+	}
+
 	move = moveDir * spinSpeed * 60.0f * m_deltaTime;
 	AddPendingMove(move);
+
 }
 
 bool TurtleShell::SpinAttackRemaining()

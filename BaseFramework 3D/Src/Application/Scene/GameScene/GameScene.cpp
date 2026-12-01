@@ -133,6 +133,8 @@ void GameScene::Init()
 	// ゲーム中は、デバッグ線(当たり判定の球など)を描かない
 	// (シーンが切り替わる時に、SceneManager::ResetSystems() で元に戻る)
 	KdDebugWireFrame::SetEnable(ShowDebugWire);
+
+	KdDirect3D::Instance().SetBackBufferColor(kBlackColor);
 }
 
 bool GameScene::IsUpdateSkipped(const std::shared_ptr<KdGameObject>& obj) const

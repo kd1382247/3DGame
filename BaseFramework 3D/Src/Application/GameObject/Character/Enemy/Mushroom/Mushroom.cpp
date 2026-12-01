@@ -3,6 +3,7 @@
 #include"../../../../System/CollisionManager/CollisionManager.h"
 #include"../../../HPBar/EnemyHPBar/EnemyHPBarManager.h"
 
+#include"State/States/MushroomWaitingState.h"
 #include"State/States/MushroomNormalState.h"
 #include"State/States/MushroomDamageState.h"
 #include"State/States/MushroomDieState.h"
@@ -29,7 +30,7 @@ void Mushroom::Init()
 		m_animation.Init(m_spModel);
 
 		m_stateMachine.Start(this);
-		m_stateMachine.ChangeState<MushroomNormalState>();
+		m_stateMachine.ChangeState<MushroomWaitingState>();
 
 	}
 
@@ -43,16 +44,9 @@ void Mushroom::Init()
 
 void Mushroom::Update()
 {
-
 	UpdateGravity();
 
 	m_stateMachine.Update();
-
-
-	if (m_stateMachine.IsState<MushroomNormalState>())
-	{
-		UpdateAttack();
-	}
 }
 
 void Mushroom::PostUpdate()

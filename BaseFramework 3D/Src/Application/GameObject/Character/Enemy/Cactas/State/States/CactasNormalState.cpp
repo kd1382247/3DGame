@@ -14,6 +14,8 @@ void CactasNormalState::OnUpdate(Cactas * cactas)
 {
 
 	cactas->UpdateMove();
+	cactas->UpdateAttack();
+
 
 	if (cactas->IsLaunch())
 	{

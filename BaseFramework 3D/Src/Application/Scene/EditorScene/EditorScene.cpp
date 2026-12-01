@@ -78,6 +78,8 @@ void EditorScene::Event()
 void EditorScene::Init()
 {
 
+	KdDirect3D::Instance().SetBackBufferColor(kBlueColor);
+
 	m_spEditorCamera = std::make_shared<EditorCamera>();
 	m_spEditorCamera->Init();
 

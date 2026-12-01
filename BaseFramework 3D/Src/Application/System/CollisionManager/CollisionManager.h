@@ -34,7 +34,6 @@ public:
 	{
 		return m_registry.GetObjects(layer);
 	}
-
 	
 	void RemoveExpiredObjects()
 	{

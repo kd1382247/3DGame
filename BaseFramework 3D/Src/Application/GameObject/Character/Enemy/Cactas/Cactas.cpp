@@ -5,6 +5,7 @@
 #include"../../../HPBar/EnemyHPBar/EnemyHPBarManager.h"
 
 #include"State/States/CactasNormalState.h"
+#include"State/States//CactasWaitingState.h"
 #include"State/States/CactasDamageState.h"
 #include"State//States/CactasDieState.h"
 
@@ -23,7 +24,7 @@ void Cactas::Init()
 		m_animation.Init(m_spModel);
 
 		m_stateMachine.Start(this);
-		m_stateMachine.ChangeState<CactasNormalState>();
+		m_stateMachine.ChangeState<CactasWaitingState>();
 
 	}
 
@@ -40,11 +41,6 @@ void Cactas::Update()
 	UpdateGravity();
 
 	m_stateMachine.Update();
-
-	if(m_stateMachine.IsState<CactasNormalState>())
-	{
-		UpdateAttack();
-	}
 }
 
 void Cactas::PostUpdate()

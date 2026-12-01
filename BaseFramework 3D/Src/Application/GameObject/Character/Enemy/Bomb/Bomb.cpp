@@ -10,6 +10,7 @@
 
 #include"State/States/BombAttackState.h"
 #include"State/States/BombChargeState.h"
+#include"State/States/BombWaitingState.h"
 #include"State/States/BombNormalState.h"
 #include"State/States/BombDamageState.h"
 #include"State/States/BombDieState.h"
@@ -30,7 +31,7 @@ void Bomb::Init()
 		
 
 		m_stateMachine.Start(this);
-		m_stateMachine.ChangeState<BombNormalState>();
+		m_stateMachine.ChangeState<BombWaitingState>();
 	}
 
 	EnemyBase::Init();
@@ -49,12 +50,6 @@ void Bomb::Update()
 	UpdateGravity();
 
 	m_stateMachine.Update();
-
-	if (m_stateMachine.IsState<BombNormalState>())
-	{
-		UpdateAttack();
-	}
-
 }
 
 void Bomb::PostUpdate()

@@ -4,7 +4,7 @@
         "AttackPower": 10.0,
         "BumpSphereOffsetY": 0.5,
         "BumpSphereRadius": 0.5,
-        "GravityAcceleration": 55.0,
+        "GravityAcceleration": 30.0,
         "HitEndFrame": 28.0,
         "HitForwardOffset": 0.8,
         "HitRadius": 0.6,
@@ -13,8 +13,8 @@
         "MaxHP": 20,
         "MoveSpeed": 0.12,
         "ReachDistance": 1.5,
-        "ReachDistanceMargin": 2.0,
-        "TurnSpeed": 12.0
+        "ReachDistanceMargin": 0.3,
+        "TurnSpeed": 8.0
     },
     "AngryRate": 30.0,
     "Smile": {
@@ -31,7 +31,7 @@
         "MaxHP": 40,
         "MoveSpeed": 0.06,
         "ReachDistance": 1.5,
-        "ReachDistanceMargin": 2.0,
+        "ReachDistanceMargin": 0.3,
         "TurnSpeed": 8.0
     }
 }
