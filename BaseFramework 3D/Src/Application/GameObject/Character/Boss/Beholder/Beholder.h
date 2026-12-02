@@ -82,6 +82,9 @@ public:
 
 	void CreateHPBar();
 
+	// スポナーに生成を要求する
+	void RequestSummon();
+
 private:
 
 

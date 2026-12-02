@@ -105,7 +105,7 @@
             "Position": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 58.0
+                "z": 60.0
             },
             "Rotation": {
                 "x": 0.0,
@@ -125,7 +125,7 @@
             "Position": {
                 "x": 0.0,
                 "y": 6.0,
-                "z": 84.0
+                "z": 88.0
             },
             "Rotation": {
                 "x": 0.0,
@@ -338,7 +338,7 @@
             "Position": {
                 "x": 0.0,
                 "y": 13.4,
-                "z": 84.0
+                "z": 88.0
             },
             "RoomType": "Normal",
             "Rotation": {
@@ -379,7 +379,7 @@
             "Position": {
                 "x": 0.0,
                 "y": 6.0,
-                "z": 69.0
+                "z": 73.0
             },
             "Rotation": {
                 "x": 0.0,
@@ -390,6 +390,567 @@
                 "x": 2.2,
                 "y": 3.0,
                 "z": 0.5
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 18.0,
+                "y": 5.0,
+                "z": 18.0
+            },
+            "Name": "AreaVolume_0",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 34.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 18.0,
+                "y": 5.0,
+                "z": 18.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -12.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_1",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 22.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 12.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_2",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 46.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -6.0,
+                "y": 5.0,
+                "z": -12.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_3",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -6.0,
+                "y": 5.0,
+                "z": 22.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": -12.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_4",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 22.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -6.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_5",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -6.0,
+                "y": 5.0,
+                "z": 46.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_6",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 46.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 15.0,
+                "y": 5.0,
+                "z": 9.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "Name": "AreaVolume_7",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 15.0,
+                "y": 5.0,
+                "z": 43.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 15.0,
+                "y": 5.0,
+                "z": -9.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "Name": "AreaVolume_8",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 15.0,
+                "y": 5.0,
+                "z": 25.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -15.0,
+                "y": 5.0,
+                "z": -9.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "Name": "AreaVolume_9",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -15.0,
+                "y": 5.0,
+                "z": 25.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -15.0,
+                "y": 5.0,
+                "z": 9.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "Name": "AreaVolume_10",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -15.0,
+                "y": 5.0,
+                "z": 43.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -18.0,
+                "y": 5.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_11",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -18.0,
+                "y": 5.0,
+                "z": 34.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -12.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_12",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -12.0,
+                "y": 0.0,
+                "z": 34.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 12.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_13",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 12.0,
+                "y": 0.0,
+                "z": 34.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 18.0,
+                "y": 5.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_14",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 18.0,
+                "y": 5.0,
+                "z": 34.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "Cactas",
+            "LinkedRoom": "Room_0",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "Name": "Cactas_0",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 34.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
             }
         }
     ]

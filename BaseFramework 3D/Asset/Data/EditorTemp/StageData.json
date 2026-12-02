@@ -40,41 +40,6 @@
             "StageModel": "Room_7x7"
         },
         {
-            "Class": "Player",
-            "LocalPos": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "Player_0",
-            "ParentName": "Room_7x7_0",
-            "Position": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
             "Class": "StageObject",
             "Name": "Corridor_0",
             "Position": {
@@ -116,11 +81,11 @@
         },
         {
             "Class": "StageObject",
-            "Name": "CombatRoom_9x9_0",
+            "Name": "CombatRoom_21x15_0",
             "Position": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 28.0
+                "z": 34.0
             },
             "Rotation": {
                 "x": 0.0,
@@ -132,115 +97,15 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "StageModel": "CombatRoom_9x9"
-        },
-        {
-            "Class": "StageObject",
-            "Name": "Corridor_2",
-            "Position": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 40.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "StageModel": "Corridor"
-        },
-        {
-            "Class": "StageObject",
-            "Name": "Corridor_Corner_0",
-            "Position": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 46.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "StageModel": "Corridor_Corner"
-        },
-        {
-            "Class": "StageObject",
-            "Name": "Corridor_3",
-            "Position": {
-                "x": -6.0,
-                "y": 0.0,
-                "z": 46.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "StageModel": "Corridor"
-        },
-        {
-            "Class": "StageObject",
-            "Name": "Corridor_4",
-            "Position": {
-                "x": -12.0,
-                "y": 0.0,
-                "z": 46.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "StageModel": "Corridor"
-        },
-        {
-            "Class": "StageObject",
-            "Name": "CombatRoom_11x11_0",
-            "Position": {
-                "x": -26.0,
-                "y": 0.0,
-                "z": 46.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 270.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "StageModel": "CombatRoom_11x11"
+            "StageModel": "CombatRoom_21x15"
         },
         {
             "Class": "StageObject",
             "Name": "Corridor_Stair_0",
             "Position": {
-                "x": -26.0,
+                "x": 0.0,
                 "y": 0.0,
-                "z": 66.0
+                "z": 58.0
             },
             "Rotation": {
                 "x": 0.0,
@@ -256,9 +121,9 @@
         },
         {
             "Class": "StageObject",
-            "Name": "Room_5x7_0",
+            "Name": "CombatRoom_15x15_0",
             "Position": {
-                "x": -26.0,
+                "x": 0.0,
                 "y": 6.0,
                 "z": 84.0
             },
@@ -272,58 +137,31 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "StageModel": "Room_5x7"
+            "StageModel": "CombatRoom_15x15"
         },
         {
-            "Class": "CheckPoint",
-            "Name": "CheckPoint_0",
-            "Order": 0,
-            "Position": {
-                "x": -12.0,
-                "y": 0.0,
-                "z": 46.0
-            },
-            "Radius": 3.0,
-            "RespawnAngle": 0.0,
-            "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 2.0,
-                "y": 0.2,
-                "z": 2.0
-            }
-        },
-        {
-            "Class": "RoomGate",
-            "CloseDuration": 0.4,
-            "LinkedRoom": "Room_0",
+            "Class": "Player",
             "LocalPos": {
-                "x": 11.0,
+                "x": 0.0,
                 "y": 0.0,
                 "z": 0.0
             },
             "LocalRotation": {
                 "x": 0.0,
-                "y": -270.0,
+                "y": 0.0,
                 "z": 0.0
             },
             "LocalScale": {
-                "x": 5.0,
-                "y": 3.0,
-                "z": 0.35
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
             },
-            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
-            "Name": "RoomGate_0",
-            "OpenDuration": 1.5,
-            "OpenHeight": 3.0,
-            "ParentName": "CombatRoom_11x11_0",
+            "Name": "Player_0",
+            "ParentName": "Room_7x7_0",
             "Position": {
-                "x": -26.0,
+                "x": 0.0,
                 "y": 0.0,
-                "z": 57.0
+                "z": 0.0
             },
             "Rotation": {
                 "x": 0.0,
@@ -331,49 +169,9 @@
                 "z": 0.0
             },
             "Scale": {
-                "x": 5.0,
-                "y": 3.0,
-                "z": 0.35
-            }
-        },
-        {
-            "Class": "RoomGate",
-            "CloseDuration": 0.4,
-            "LinkedRoom": "Room_0",
-            "LocalPos": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": -11.0
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": -180.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 5.0,
-                "y": 3.0,
-                "z": 0.35
-            },
-            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
-            "Name": "RoomGate_1",
-            "OpenDuration": 1.5,
-            "OpenHeight": 3.0,
-            "ParentName": "CombatRoom_11x11_0",
-            "Position": {
-                "x": -15.0,
-                "y": 0.0,
-                "z": 46.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 5.0,
-                "y": 3.0,
-                "z": 0.35
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
             }
         },
         {
@@ -382,17 +180,17 @@
             "CoreOffset": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 1.0
+                "z": 1.5
             },
             "CoreSize": {
-                "x": 23.0,
-                "y": 12.0,
-                "z": 21.0
+                "x": 43.0,
+                "y": 15.0,
+                "z": 28.0
             },
             "IntroDuration": 2.0,
             "LocalPos": {
                 "x": 0.0,
-                "y": 5.8,
+                "y": 7.4,
                 "z": 0.0
             },
             "LocalRotation": {
@@ -401,17 +199,17 @@
                 "z": 0.0
             },
             "LocalScale": {
-                "x": 22.0,
-                "y": 12.0,
-                "z": 22.0
+                "x": 42.0,
+                "y": 15.0,
+                "z": 30.0
             },
             "Name": "Room_0",
             "OutroDuration": 2.0,
-            "ParentName": "CombatRoom_11x11_0",
+            "ParentName": "CombatRoom_21x15_0",
             "Position": {
-                "x": -26.0,
-                "y": 5.8,
-                "z": 46.0
+                "x": 0.0,
+                "y": 7.4,
+                "z": 34.0
             },
             "RoomType": "Normal",
             "Rotation": {
@@ -420,18 +218,19 @@
                 "z": 0.0
             },
             "Scale": {
-                "x": 22.0,
-                "y": 12.0,
-                "z": 22.0
+                "x": 42.0,
+                "y": 15.0,
+                "z": 30.0
             }
         },
         {
-            "Class": "CactasDummy",
-            "LinkedRoom": "",
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_0",
             "LocalPos": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 0.0
+                "z": -15.0
             },
             "LocalRotation": {
                 "x": 0.0,
@@ -439,35 +238,39 @@
                 "z": 0.0
             },
             "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
             },
-            "Name": "CactasDummy_0",
-            "ParentName": "",
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_0",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_21x15_0",
             "Position": {
-                "x": -6.0,
+                "x": 0.0,
                 "y": 0.0,
-                "z": 24.0
+                "z": 19.0
             },
             "Rotation": {
                 "x": 0.0,
-                "y": 90.0,
+                "y": 0.0,
                 "z": 0.0
             },
             "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
             }
         },
         {
-            "Class": "StarFishDummy",
-            "LinkedRoom": "",
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_0",
             "LocalPos": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 0.0
+                "z": 15.0
             },
             "LocalRotation": {
                 "x": 0.0,
@@ -475,34 +278,48 @@
                 "z": 0.0
             },
             "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
             },
-            "Name": "StarFishDummy_0",
-            "ParentName": "",
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_1",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_21x15_0",
             "Position": {
-                "x": -6.0,
+                "x": 0.0,
                 "y": 0.0,
-                "z": 32.0
+                "z": 49.0
             },
             "Rotation": {
                 "x": 0.0,
-                "y": 90.0,
+                "y": 0.0,
                 "z": 0.0
             },
             "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
             }
         },
         {
-            "Class": "CactasDummy",
-            "LinkedRoom": "",
-            "LocalPos": {
+            "BossDefeatDuration": 3.0,
+            "Class": "Room",
+            "CoreOffset": {
                 "x": 0.0,
                 "y": 0.0,
+                "z": 1.5
+            },
+            "CoreSize": {
+                "x": 31.0,
+                "y": 15.0,
+                "z": 28.0
+            },
+            "IntroDuration": 2.0,
+            "LocalPos": {
+                "x": 0.0,
+                "y": 7.4,
                 "z": 0.0
             },
             "LocalRotation": {
@@ -511,31 +328,72 @@
                 "z": 0.0
             },
             "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
+                "x": 30.0,
+                "y": 15.0,
+                "z": 30.0
             },
-            "Name": "CactasDummy_1",
-            "ParentName": "",
+            "Name": "Room_1",
+            "OutroDuration": 2.0,
+            "ParentName": "CombatRoom_15x15_0",
             "Position": {
-                "x": 6.0,
+                "x": 0.0,
+                "y": 13.4,
+                "z": 84.0
+            },
+            "RoomType": "Normal",
+            "Rotation": {
+                "x": 0.0,
                 "y": 0.0,
-                "z": 24.0
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 30.0,
+                "y": 15.0,
+                "z": 30.0
+            }
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_1",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -15.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_2",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_15x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 6.0,
+                "z": 69.0
             },
             "Rotation": {
                 "x": 0.0,
-                "y": -90.0,
+                "y": 0.0,
                 "z": 0.0
             },
             "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
             }
         },
         {
-            "Class": "CactasDummy",
-            "LinkedRoom": "",
+            "Class": "AreaVolume",
             "LocalPos": {
                 "x": 0.0,
                 "y": 0.0,
@@ -547,107 +405,34 @@
                 "z": 0.0
             },
             "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
+                "x": 18.0,
+                "y": 5.0,
+                "z": 18.0
             },
-            "Name": "CactasDummy_2",
-            "ParentName": "",
+            "Name": "AreaVolume_0",
+            "ParentName": "CombatRoom_21x15_0",
             "Position": {
-                "x": 6.0,
-                "y": 0.0,
-                "z": 26.0
-            },
-            "Rotation": {
                 "x": 0.0,
-                "y": -90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "CactasDummy",
-            "LinkedRoom": "",
-            "LocalPos": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "CactasDummy_3",
-            "ParentName": "",
-            "Position": {
-                "x": 6.0,
-                "y": 0.0,
-                "z": 22.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": -90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "StarFishDummy",
-            "LinkedRoom": "",
-            "LocalPos": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "StarFishDummy_1",
-            "ParentName": "",
-            "Position": {
-                "x": 6.0,
                 "y": 0.0,
                 "z": 34.0
             },
             "Rotation": {
                 "x": 0.0,
-                "y": -90.0,
+                "y": 0.0,
                 "z": 0.0
             },
             "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
+                "x": 18.0,
+                "y": 5.0,
+                "z": 18.0
             }
         },
         {
-            "Class": "StarFishDummy",
-            "LinkedRoom": "",
+            "Class": "AreaVolume",
             "LocalPos": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 0.0
+                "z": -12.0
             },
             "LocalRotation": {
                 "x": 0.0,
@@ -655,183 +440,494 @@
                 "z": 0.0
             },
             "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
             },
-            "Name": "StarFishDummy_2",
-            "ParentName": "",
+            "Name": "AreaVolume_1",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 22.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 12.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_2",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 46.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -6.0,
+                "y": 5.0,
+                "z": -12.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_3",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -6.0,
+                "y": 5.0,
+                "z": 22.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": -12.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_4",
+            "ParentName": "CombatRoom_21x15_0",
             "Position": {
                 "x": 6.0,
-                "y": 0.0,
-                "z": 32.0
+                "y": 5.0,
+                "z": 22.0
             },
             "Rotation": {
                 "x": 0.0,
-                "y": -90.0,
+                "y": 0.0,
                 "z": 0.0
             },
             "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -6.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_5",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -6.0,
+                "y": 5.0,
+                "z": 46.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_6",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 46.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 15.0,
+                "y": 5.0,
+                "z": 9.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "Name": "AreaVolume_7",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 15.0,
+                "y": 5.0,
+                "z": 43.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 15.0,
+                "y": 5.0,
+                "z": -9.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "Name": "AreaVolume_8",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 15.0,
+                "y": 5.0,
+                "z": 25.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -15.0,
+                "y": 5.0,
+                "z": -9.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "Name": "AreaVolume_9",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -15.0,
+                "y": 5.0,
+                "z": 25.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -15.0,
+                "y": 5.0,
+                "z": 9.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            },
+            "Name": "AreaVolume_10",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -15.0,
+                "y": 5.0,
+                "z": 43.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 12.0,
+                "y": 5.0,
+                "z": 12.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -18.0,
+                "y": 5.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_11",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -18.0,
+                "y": 5.0,
+                "z": 34.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": -12.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_12",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": -12.0,
+                "y": 0.0,
+                "z": 34.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 12.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_13",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 12.0,
+                "y": 0.0,
+                "z": 34.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            }
+        },
+        {
+            "Class": "AreaVolume",
+            "LocalPos": {
+                "x": 18.0,
+                "y": 5.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
+            },
+            "Name": "AreaVolume_14",
+            "ParentName": "CombatRoom_21x15_0",
+            "Position": {
+                "x": 18.0,
+                "y": 5.0,
+                "z": 34.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 6.0,
+                "y": 5.0,
+                "z": 6.0
             }
         },
         {
             "Class": "Cactas",
             "LinkedRoom": "Room_0",
             "LocalPos": {
-                "x": 6.7,
+                "x": 0.0,
                 "y": 0.0,
-                "z": -0.9
+                "z": 0.0
             },
             "LocalRotation": {
                 "x": 0.0,
-                "y": -180.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "Cactas_1",
-            "ParentName": "CombatRoom_11x11_0",
-            "Position": {
-                "x": -25.1,
                 "y": 0.0,
-                "z": 52.7
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "TurtleShell",
-            "LinkedRoom": "Room_0",
-            "LocalPos": {
-                "x": 6.2,
-                "y": 0.0,
-                "z": 5.3
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": -180.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "TurtleShell_1",
-            "ParentName": "CombatRoom_11x11_0",
-            "Position": {
-                "x": -31.3,
-                "y": 0.0,
-                "z": 52.2
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "TurtleShell",
-            "LinkedRoom": "Room_0",
-            "LocalPos": {
-                "x": -5.7,
-                "y": 0.0,
-                "z": 0.9
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": -180.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "TurtleShell_4",
-            "ParentName": "CombatRoom_11x11_0",
-            "Position": {
-                "x": -26.9,
-                "y": 0.0,
-                "z": 40.3
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "Cactas",
-            "LinkedRoom": "Room_0",
-            "LocalPos": {
-                "x": 3.8,
-                "y": 0.0,
-                "z": 1.4
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": -180.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "Cactas_3",
-            "ParentName": "CombatRoom_11x11_0",
-            "Position": {
-                "x": -27.4,
-                "y": 0.0,
-                "z": 49.8
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "Cactas",
-            "LinkedRoom": "Room_0",
-            "LocalPos": {
-                "x": -1.7,
-                "y": 0.0,
-                "z": -1.1
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": -180.0,
                 "z": 0.0
             },
             "LocalScale": {
@@ -840,195 +936,15 @@
                 "z": 1.0
             },
             "Name": "Cactas_0",
-            "ParentName": "CombatRoom_11x11_0",
+            "ParentName": "CombatRoom_21x15_0",
             "Position": {
-                "x": -24.9,
+                "x": 0.0,
                 "y": 0.0,
-                "z": 44.3
+                "z": 34.0
             },
             "Rotation": {
                 "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "Cactas",
-            "LinkedRoom": "Room_0",
-            "LocalPos": {
-                "x": 0.9,
                 "y": 0.0,
-                "z": 7.3
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": -180.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "Cactas_2",
-            "ParentName": "CombatRoom_11x11_0",
-            "Position": {
-                "x": -33.3,
-                "y": 0.0,
-                "z": 46.9
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "TurtleShell",
-            "LinkedRoom": "Room_0",
-            "LocalPos": {
-                "x": -3.7,
-                "y": 0.0,
-                "z": 6.2
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": -180.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "TurtleShell_0",
-            "ParentName": "CombatRoom_11x11_0",
-            "Position": {
-                "x": -32.2,
-                "y": 0.0,
-                "z": 42.3
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "Cactas",
-            "LinkedRoom": "Room_0",
-            "LocalPos": {
-                "x": -7.4,
-                "y": 0.0,
-                "z": 5.4
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": -180.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "Cactas_4",
-            "ParentName": "CombatRoom_11x11_0",
-            "Position": {
-                "x": -31.4,
-                "y": 0.0,
-                "z": 38.6
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "TurtleShell",
-            "LinkedRoom": "Room_0",
-            "LocalPos": {
-                "x": -1.3,
-                "y": 0.0,
-                "z": 2.1
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": -180.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "TurtleShell_2",
-            "ParentName": "CombatRoom_11x11_0",
-            "Position": {
-                "x": -28.1,
-                "y": 0.0,
-                "z": 44.7
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "TurtleShell",
-            "LinkedRoom": "Room_0",
-            "LocalPos": {
-                "x": 1.8,
-                "y": 0.0,
-                "z": -1.7
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": -180.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "TurtleShell_3",
-            "ParentName": "CombatRoom_11x11_0",
-            "Position": {
-                "x": -24.3,
-                "y": 0.0,
-                "z": 47.8
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
                 "z": 0.0
             },
             "Scale": {

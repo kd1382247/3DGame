@@ -355,7 +355,9 @@ void ChestMonster::ApplyParameter()
 
 	// 敵を呼び出す間隔(秒)
 	m_spawnInterval  = param.m_spawnInterval;
-	m_spawnCountDown = m_spawnInterval;
+
+	// 戦闘開始はすぐに敵を生成する
+	m_spawnCountDown = 0.5f;
 }
 
 void ChestMonster::SetSpawnTiming()

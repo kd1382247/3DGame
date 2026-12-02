@@ -88,14 +88,9 @@ void EnemySpawner::Update()
 		return;
 	}
 
-	// ボス部屋は、ウェーブではなく、ボスからの要求で敵を出す
-	// (ウェーブが無いスポナーはIsFinished()が常にtrueになるので、その判定より前に置く)
-	if (spRoom->GetRoomType() == Room::RoomType::Boss)
-	{
-		UpdateRequest(spRoom);
-		return;
-	}
-
+	// 外部から生成の要求があるか
+	UpdateRequest(spRoom);
+	
 	if (!spRoom->IsCombat()||IsFinished())
 	{
 		return;
@@ -222,7 +217,6 @@ void EnemySpawner::DrawInspectorHeader()
 	StageGimmick::DrawInspectorHeader();
 
 	ImGui::Separator();
-
 
 	// 紐づける部屋
 	const char* preview = m_linkedRoomName.empty() ? "(None)" : m_linkedRoomName.c_str();
@@ -561,7 +555,7 @@ void EnemySpawner::EraseEnemy()
 void EnemySpawner::UpdateRequest(const std::shared_ptr<Room>& room)
 {
 	// ボス戦が終わったら(倒された・部屋を出たなど)、残っている要求は捨てる
-	if (!room->IsBossCombat())
+	if (!room->IsCombat())
 	{
 		m_requestRemaining = 0;
 		return;
@@ -735,7 +729,7 @@ bool EnemySpawner::CanAcceptRequest()
 		return false;
 	}
 	
-	return spRoom->IsBossCombat() && static_cast<int>(m_spawnEnemyList.size()) < m_maxAlive;
+	return spRoom->IsCombat() && static_cast<int>(m_spawnEnemyList.size()) < m_maxAlive;
 }
 
 void EnemySpawner::UpdateEmergingEnemies()

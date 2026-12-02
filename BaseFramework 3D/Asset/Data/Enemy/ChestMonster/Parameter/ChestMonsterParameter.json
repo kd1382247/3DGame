@@ -4,22 +4,20 @@
     "BumpSphereRadius": 0.8,
     "GravityAcceleration": 30.0,
     "MaxHP": 100,
-    "MaxSpawnedAlive": 10,
+    "MaxSpawnedAlive": 9,
     "MaxTotalEnemies": 40,
     "MoveSpeed": 0.05,
     "ReachDistance": 1.5,
     "Scale": 2.0,
     "SpawnEndFrame": 60.0,
     "SpawnEnemies": [
-        "Mushroom",
-        "Slime",
-        "StarFish",
-        "TurtleShell"
+        "Bomb",
+        "Slime"
     ],
     "SpawnHeight": 2.0,
     "SpawnInterval": 2.0,
-    "SpawnLaunchPower": 0.13,
-    "SpawnLaunchSpeed": 0.03,
+    "SpawnLaunchPower": 0.14,
+    "SpawnLaunchSpeed": 0.04,
     "SpawnStartFrame": 40.0,
     "SpawnWaitFrame": 8.0,
     "TurnSpeed": 12.0

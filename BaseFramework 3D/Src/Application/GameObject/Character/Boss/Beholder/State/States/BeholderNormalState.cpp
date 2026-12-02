@@ -15,6 +15,7 @@ void BeholderNormalState::OnUpdate(Beholder* beholder)
 	beholder->UpdateFacingDirection();
 	beholder->UpdateMove();
 
+	beholder->UpdateAttack();
 
 	if (beholder->IsAttack())
 	{

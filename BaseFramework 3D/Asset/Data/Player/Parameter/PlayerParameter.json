@@ -33,7 +33,7 @@
     "GuardHitResetTime": 2.0,
     "GuardKnockBackRate": 0.3,
     "JumpPower": 0.3,
-    "MaxHP": 300,
+    "MaxHP": 10000,
     "MaxWalkableSlopeAngle": 45.0,
     "MoveSpeed": 0.13,
     "ParryHitStop": 0.3,

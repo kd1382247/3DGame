@@ -19,12 +19,13 @@ void BeholderDizzyState::OnUpdate(Beholder * owner)
 	if (owner->IsFloatRecovered())
 	{
 		m_pMachine->ChangeState<BeholderNormalState>();
+
+		owner->RequestSummon();
 	}
 }
 
 void BeholderDizzyState::OnExit(Beholder * owner)
 {
-
 	// 目の追従を始める
 	owner->SetEyeTracking(true);
 

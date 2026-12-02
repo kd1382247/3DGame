@@ -2,11 +2,11 @@
     "OBBCollisions": [
         {
             "CollisionType": "Walkable",
-            "ID": 0,
-            "Name": "OBBCollision_0",
+            "ID": 8,
+            "Name": "OBBCollision_8",
             "Position": {
                 "x": 0.0,
-                "y": 2.8,
+                "y": 2.9,
                 "z": 1.0
             },
             "Rotation": {
@@ -16,18 +16,18 @@
             },
             "Scale": {
                 "x": 6.0,
-                "y": 0.35,
+                "y": 0.29,
                 "z": 13.25
             }
         },
         {
             "CollisionType": "Walkable",
-            "ID": 1,
-            "Name": "OBBCollision_1",
+            "ID": 9,
+            "Name": "OBBCollision_9",
             "Position": {
                 "x": 0.0,
                 "y": 5.8,
-                "z": 9.0
+                "z": 10.0
             },
             "Rotation": {
                 "x": 0.0,
@@ -37,7 +37,7 @@
             "Scale": {
                 "x": 6.0,
                 "y": 0.35,
-                "z": 4.0
+                "z": 6.0
             }
         }
     ]

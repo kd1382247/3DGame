@@ -307,6 +307,7 @@
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Beholder\State\States\BeholderIntroState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Beholder\State\States\BeholderSparkAttackState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Beholder\State\States\BeholderNormalState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Boss\Beholder\State\States\BeholderWaitingState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\BossBase.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Golem\Animation\GolemAnimation.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Golem\Golem.h" />
@@ -601,6 +602,7 @@
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Beholder\State\States\BeholderIntroState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Beholder\State\States\BeholderSparkAttackState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Beholder\State\States\BeholderNormalState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Boss\Beholder\State\States\BeholderWaitingState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\BossBase.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Golem\Animation\GolemAnimation.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Golem\Golem.cpp" />

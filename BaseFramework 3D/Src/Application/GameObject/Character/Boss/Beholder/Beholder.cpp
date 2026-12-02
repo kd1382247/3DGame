@@ -3,11 +3,14 @@
 #include"../../../../System/CollisionManager/CollisionManager.h"
 #include"../../../../Scene/SceneManager.h"
 
+#include"../../../Gimmick/EnemySpawner/EnemySpawnerManager.h"
+
 #include"../../../HPBar/BossHPBar/BossHPBar.h"
 
 #include"../../Player/Player.h"
 
 #include"State/States/BeholderNormalState.h"
+#include"State/States/BeholderWaitingState.h"
 #include"State/States/BeholderDieState.h"
 #include"State/States/BeholderDamageState.h"
 #include"State/States/BeholderDizzyState.h"
@@ -43,7 +46,7 @@ void Beholder::Init()
 		m_animation.Init(m_spModel);
 
 		m_stateMachine.Start(this);
-		m_stateMachine.ChangeState<BeholderNormalState>();
+		m_stateMachine.ChangeState<BeholderWaitingState>();
 	}
 
 	BossBase::Init();
@@ -57,9 +60,8 @@ void Beholder::Init()
 void Beholder::Update()
 {
 
-	UpdateAttack();
-
 	m_stateMachine.Update();
+
 }
 
 void Beholder::PostUpdate()
@@ -89,8 +91,7 @@ void Beholder::OnHit(const AttackInfo attackInfo)
 	}
 	else
 	{
-		// 混乱中じゃなかったら
-		if(!m_stateMachine.IsState<BeholderDizzyState>())
+		if(m_stateMachine.IsState<BeholderNormalState>())
 		{
 			m_stateMachine.ChangeState<BeholderDamageState>();
 		}
@@ -241,15 +242,24 @@ void Beholder::CancelChargeSparkBullet()
 }
  Beholder::BeholderAttackPattern Beholder::SelectAttackPattern()
 {
-	 // 0か1の50%の確率で攻撃を決める
-	 int index = KdRandom::GetInt(0, 1);
+	 int random = KdRandom::GetInt(1, 100);
+
+	 int index = 0;
+
+	 if (random >= 70)
+	 {
+		 index = 1;
+	 }
 
 	 return static_cast<BeholderAttackPattern>(index);
-
 }
 
 void Beholder::StartDizzy()
 {
+
+	m_sparkAttack.CancelAll();
+	m_chargeShot.Cancel();
+
 	// 落下状態にする
 	m_dizzyState = DizzyState::Falling;
 
@@ -300,6 +310,17 @@ void Beholder::CreateHPBar()
 	hpBar->SetBoss(std::dynamic_pointer_cast<BossBase>(shared_from_this()));
 
 	SceneManager::Instance().AddObject(hpBar);
+}
+
+void Beholder::RequestSummon()
+{
+	EnemySpawnerRequest request;
+
+	request.count = 10;
+	request.interval = 0.2;
+
+	// 位置と生成のデータを渡す
+	EnemySpawnerManager::Instance().RequestSpawn(GetPos(), request);
 }
 
 void Beholder::ApplyParameter()

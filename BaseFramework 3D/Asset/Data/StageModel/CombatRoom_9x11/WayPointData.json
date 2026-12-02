@@ -1,3 +1,160 @@
 {
-    "WayPoints": []
+    "WayPoints": [
+        {
+            "ID": 0,
+            "Links": [
+                2,
+                10
+            ],
+            "Name": "WayPoint_0",
+            "Position": {
+                "x": -7.0,
+                "y": 0.0,
+                "z": 0.5
+            }
+        },
+        {
+            "ID": 1,
+            "Links": [
+                3,
+                11
+            ],
+            "Name": "WayPoint_1",
+            "Position": {
+                "x": 7.0,
+                "y": 0.0,
+                "z": 0.5
+            }
+        },
+        {
+            "ID": 2,
+            "Links": [
+                0,
+                5
+            ],
+            "Name": "WayPoint_2",
+            "Position": {
+                "x": -7.0,
+                "y": 1.8,
+                "z": 5.0
+            }
+        },
+        {
+            "ID": 3,
+            "Links": [
+                1,
+                4
+            ],
+            "Name": "WayPoint_3",
+            "Position": {
+                "x": 7.0,
+                "y": 1.8,
+                "z": 5.0
+            }
+        },
+        {
+            "ID": 4,
+            "Links": [
+                3,
+                9
+            ],
+            "Name": "WayPoint_4",
+            "Position": {
+                "x": 7.0,
+                "y": 3.0,
+                "z": 9.5
+            }
+        },
+        {
+            "ID": 5,
+            "Links": [
+                2,
+                6
+            ],
+            "Name": "WayPoint_5",
+            "Position": {
+                "x": -7.0,
+                "y": 3.0,
+                "z": 9.5
+            }
+        },
+        {
+            "ID": 6,
+            "Links": [
+                5,
+                7
+            ],
+            "Name": "WayPoint_6",
+            "Position": {
+                "x": -3.0,
+                "y": 3.0,
+                "z": 9.0
+            }
+        },
+        {
+            "ID": 7,
+            "Links": [
+                6,
+                8
+            ],
+            "Name": "WayPoint_7",
+            "Position": {
+                "x": -1.5,
+                "y": 3.0,
+                "z": 5.4
+            }
+        },
+        {
+            "ID": 8,
+            "Links": [
+                7,
+                9
+            ],
+            "Name": "WayPoint_8",
+            "Position": {
+                "x": 1.5,
+                "y": 3.0,
+                "z": 5.5
+            }
+        },
+        {
+            "ID": 9,
+            "Links": [
+                8,
+                4
+            ],
+            "Name": "WayPoint_9",
+            "Position": {
+                "x": 3.0,
+                "y": 3.0,
+                "z": 9.0
+            }
+        },
+        {
+            "ID": 10,
+            "Links": [
+                0,
+                11
+            ],
+            "Name": "WayPoint_10",
+            "Position": {
+                "x": -2.5,
+                "y": 0.0,
+                "z": 0.5
+            }
+        },
+        {
+            "ID": 11,
+            "Links": [
+                10,
+                1
+            ],
+            "Name": "WayPoint_11",
+            "Position": {
+                "x": 2.5,
+                "y": 0.0,
+                "z": 0.5
+            }
+        }
+    ]
 }

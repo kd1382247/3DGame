@@ -85,7 +85,6 @@ public:
 	// この敵を生成したスポナー(スポナー経由でない敵はnullptr)
 	std::shared_ptr<EnemySpawner> GetSpawner()const { return m_wpSpawner.lock(); }
 
-
 	//===============LinkRoom===============//
 
 	bool IsRoomHasLink()const { return m_roomLink.HasLink(); }

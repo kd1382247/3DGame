@@ -264,6 +264,19 @@ bool BossBase::IsBossIntroPlaying()
 	return spCamera->IsBossIntroPlaying();
 }
 
+bool BossBase::IsRoomCombat()
+{
+	// 部屋と紐づいているか
+	if (!IsRoomHasLink()) { return false; }
+
+	auto spRoom = m_roomLink.GetRoom();
+
+	if (!spRoom) { return false; }
+
+	// 戦闘中ならtrueを返す
+	return spRoom->IsCombat();
+}
+
 void BossBase::PlayDeathSmoke()
 {
 

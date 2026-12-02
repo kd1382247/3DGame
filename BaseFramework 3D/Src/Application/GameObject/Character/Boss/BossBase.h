@@ -60,6 +60,12 @@ public:
 	// 演出中ならtrueを返す
 	bool IsBossIntroPlaying();
 
+	//===============LinkRoom===============//
+
+	bool IsRoomHasLink()const { return m_roomLink.HasLink(); }
+	// リンクしている部屋が戦闘状態になったらtrueを返す
+	bool IsRoomCombat();
+
 
 	// =====================ボスの撃破演出(枠組み)=====================//
 	// 死亡アニメーションと同時に始まり、死亡アニメーションが終わると終わる。
