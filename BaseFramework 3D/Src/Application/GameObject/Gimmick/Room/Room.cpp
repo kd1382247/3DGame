@@ -184,6 +184,11 @@ void Room::DrawInspector()
 	// ボスを倒した演出は、ボス部屋だけで使う
 	if (m_roomType == RoomType::Boss)
 	{
+		if (ImGui::Checkbox("PlayBossDefeatDirection", &m_playBossDefeatDirection))
+		{
+			EditorManager::Instance().MarkDirty();
+		}
+
 		if (ImGui::DragFloat("BossDefeatDuration", &m_bossDefeatDuration, 0.05f, 0.0f, 30.0f))
 		{
 			EditorManager::Instance().MarkDirty();
@@ -243,6 +248,12 @@ nlohmann::json Room::SaveData() const
 	roomJson["OutroDuration"] = m_outroDuration;
 	roomJson["RoomType"] = GetRoomTypeName();
 
+	// ボスの撃破演出をするかは、ボス部屋だけ保存する
+	if (m_roomType == RoomType::Boss)
+	{
+		roomJson["PlayBossDefeatDirection"] = m_playBossDefeatDirection;
+	}
+
 	return roomJson;
 
 }
@@ -293,6 +304,12 @@ void Room::LoadData(const nlohmann::json& json)
 	if (json.contains("RoomType"))
 	{
 		SetRoomType(json["RoomType"].get<std::string>());
+	}
+
+	// キーが無い(古いデータ・ボス部屋以外)ときは、初期値(撃破演出をする)のまま
+	if (json.contains("PlayBossDefeatDirection"))
+	{
+		m_playBossDefeatDirection = json["PlayBossDefeatDirection"].get<bool>();
 	}
 
 }
@@ -417,7 +434,6 @@ bool Room::StartBossIntro()
 		}
 	}
 
-
 	return false;
 }
 
@@ -475,22 +491,17 @@ void Room::UpdateIntro()
 
 void Room::UpdateCombat()
 {
-	
-	bool isFinished = SpawnerFinished();
-	if (!isFinished)
-	{
-		return;
-	}
 
-	// 部屋の中の生きている敵が0体になったら、クリア後の演出に進む
-	if (CountAliveEnemies() == 0)
+	if(m_roomType==RoomType::Normal)
 	{
-		// ボス部屋は、先にボスを倒した演出を見せてから扉の演出に進む
-		if (m_roomType == RoomType::Boss)
+		bool isFinished = SpawnerFinished();
+		if (!isFinished)
 		{
-			ChangeState(RoomState::BossDefeat);
+			return;
 		}
-		else
+
+		// 部屋の中の生きている敵が0体になったら、クリア後の演出に進む
+		if (CountAliveEnemies() == 0)
 		{
 			ChangeState(RoomState::Outro);
 		}
@@ -502,6 +513,16 @@ void Room::StartBossDefeat()
 	// 戦闘中のボス部屋だけ受け付ける
 	if (m_roomState != RoomState::InCombat || m_roomType != RoomType::Boss)
 	{
+		return;
+	}
+
+	// 残っている敵を倒す
+	InRoomEnemyDestroy();
+
+	// 撃破演出をしない設定なら、何もしない(ボスがいなくなると、UpdateCombatがすぐ扉の演出へ進める)
+	if (!m_playBossDefeatDirection)
+	{
+		ChangeState(RoomState::Outro);
 		return;
 	}
 
@@ -665,7 +686,6 @@ void Room::UpdateRoomState()
 		break;
 	}
 
-
 }
 
 int Room::CountAliveEnemies() const
@@ -674,21 +694,15 @@ int Room::CountAliveEnemies() const
 
 	for (const auto& obj : SceneManager::Instance().GetObjList())
 	{
-		auto character = std::dynamic_pointer_cast<CharacterBase>(obj);
+		auto enemy = std::dynamic_pointer_cast<EnemyBase>(obj);
 
-		if (!character)
-		{
-			continue;
-		}
-
-		// プレイヤーは敵ではない
-		if (std::dynamic_pointer_cast<Player>(character))
+		if (!enemy)
 		{
 			continue;
 		}
 
 		// 部屋の外にいるものは数えない
-		if (!IsInside(character->GetPos()))
+		if (!IsInside(enemy->GetPos()))
 		{
 			continue;
 		}
@@ -697,4 +711,25 @@ int Room::CountAliveEnemies() const
 	}
 
 	return count;
+}
+
+void Room::InRoomEnemyDestroy()
+{
+	for (const auto& obj : SceneManager::Instance().GetObjList())
+	{
+		auto enemy = std::dynamic_pointer_cast<EnemyBase>(obj);
+
+		if (!enemy)
+		{
+			continue;
+		}
+
+		// 部屋の外にいるものは数えない
+		if (!IsInside(enemy->GetPos()))
+		{
+			continue;
+		}
+
+		enemy->ForceKill();
+	}
 }

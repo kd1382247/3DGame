@@ -38,6 +38,10 @@ private:
 
 	void UpdateEnd(Mage* mage);
 
+	// エフェクトの更新
+	void UpdateEffect(Mage* mage);
+
+
 	Phase m_phase = Phase::Cast;
 
 	// 詠唱開始時にParameterから受け取る設定(詠唱中・発射時は、Inspectorで値を変えても同じ値を使い続ける)

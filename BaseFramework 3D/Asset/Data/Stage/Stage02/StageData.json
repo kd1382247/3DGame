@@ -664,12 +664,13 @@
             "Name": "Room_2",
             "OutroDuration": 2.0,
             "ParentName": "CombatRoom_13x11_0",
+            "PlayBossDefeatDirection": false,
             "Position": {
                 "x": -4.0,
                 "y": 5.8,
                 "z": 76.0
             },
-            "RoomType": "Normal",
+            "RoomType": "Boss",
             "Rotation": {
                 "x": 0.0,
                 "y": 0.0,

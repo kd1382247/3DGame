@@ -81,6 +81,8 @@ public:
 	bool IsBossDefeat()const { return m_roomState == RoomState::BossDefeat && m_roomType == RoomType::Boss; }
 
 	RoomState GetRoomState()const { return m_roomState; }
+
+	// 部屋をクリアしているのか
 	bool IsCleared()const { return m_roomState == RoomState::Cleared; }
 
 	// クリア条件を満たしたか (戦闘を終えて、扉が開く演出中か、クリア済み)
@@ -96,6 +98,9 @@ public:
 		return m_roomState == RoomState::Outro || m_roomState == RoomState::Cleared;
 	}
 
+	// アウトロを始める
+	void StartOutro() { ChangeState(RoomState::Outro); }
+
 	// クリア済みの状態にする (チェックポイントから再開するとき、クリアしていた部屋に使う)
 	// 演出は飛ばして、部屋の中に置いてある敵は、倒した後なので消す
 	void RestoreCleared();
@@ -107,6 +112,9 @@ public:
 
 	// 戦闘前の演出が終わったことを知らせる(演出の仕組みができたら、そこから呼ぶ)
 	void FinishIntro();
+
+	// ボスを倒した時に、撃破演出をするか(ボス部屋だけで使う。OFFなら、すぐ扉が開く演出に進む)
+	bool IsBossDefeatDirectionEnabled()const { return m_playBossDefeatDirection; }
 
 	// ボスを倒したことを知らせる(ボス撃破の演出を始める。戦闘中のボス部屋だけ受け付ける)
 	// 部屋の中の敵は、ボスと同時に全員倒される
@@ -126,6 +134,9 @@ public:
 			|| m_roomState == RoomState::InCombat
 			|| m_roomState == RoomState::BossDefeat;
 	}
+
+	// 部屋の箱の中にいる、生きている敵の数を数える
+	int CountAliveEnemies()const;
 
 private:
 
@@ -149,8 +160,9 @@ private:
 
 	bool SpawnerFinished();
 
-	// 部屋の箱の中にいる、生きている敵の数を数える
-	int CountAliveEnemies()const;
+
+	// 部屋にいる敵を倒す
+	void InRoomEnemyDestroy();
 
 	std::weak_ptr<Player>m_wpPlayer;
 	std::weak_ptr<CameraBase>m_wpCamera;
@@ -185,5 +197,8 @@ private:
 
 	// ボスの撃破演出が終わる(FinishBossDefeatが呼ばれる)のを待っているか
 	bool  m_waitBossDefeat = false;
+
+	// ボスを倒した時に、撃破演出をするか(ボス部屋だけで使う。Inspectorで変えられて、ボス部屋だけJSONに保存する)
+	bool  m_playBossDefeatDirection = true;
 
 };

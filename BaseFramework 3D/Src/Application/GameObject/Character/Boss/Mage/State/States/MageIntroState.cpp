@@ -65,7 +65,6 @@ void MageIntroState::OnUpdate(Mage * mage)
 		// イントロ終了が終了したら
 		if(!mage->IsBossIntroPlaying())
 		{
-
 			m_pMachine->ChangeState<MageNormalState>();
 
 			// 現在いる部屋を取得

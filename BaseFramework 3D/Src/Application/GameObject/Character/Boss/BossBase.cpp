@@ -144,7 +144,6 @@ void BossBase::UpdateMove()
 			PlayWalkAnimation();
 		}
 	}
-	
 
 	float         moveSpeed = GetMoveSpeed();
 

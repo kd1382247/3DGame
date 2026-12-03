@@ -14,6 +14,10 @@
 #include"MageBolt/MageBoltManager.h"
 #include"MageBolt/MageBoltDesc.h"
 
+
+#include"../../../Gimmick/Room/Room.h"
+#include"../../../Gimmick/Room/RoomManager.h"
+
 #include"../../../HPBar/BossHPBar/BossHPBar.h"
 
 #include"State/States/MageNormalState.h"
@@ -280,13 +284,25 @@ MageAttackPattern Mage::SelectAttackPattern()
 		weights[static_cast<size_t>(MageAttackPattern::NovaCircle)] = 0.0f;
 		weights[static_cast<size_t>(MageAttackPattern::Beam)] = 0.0f;
 	}
+	else
+	{
+		weights[static_cast<size_t>(MageAttackPattern::Bolt)] = 0.0f;
+	}
 
 	// プレイヤーに到達していない場合は近接系の攻撃は抽選されない
 	if (!HasReachedTarget())
 	{
 		weights[static_cast<size_t>(MageAttackPattern::ForwardSector)] = 0.0f;
 	}
-	
+
+	// 敵が部屋にいる場合生成しない
+	if (auto room = RoomManager::Instance().GetCurrentRoom())
+	{
+		if (room->CountAliveEnemies() >= 1)
+		{
+			weights[static_cast<size_t>(MageAttackPattern::Summon)] = 0.0f;
+		}
+	}
 
 	int index = LotteryPattern(weights);
 
@@ -487,4 +503,17 @@ std::weak_ptr<KdEffekseerObject> Mage::PlayAttackEffect(const MageParameter::Eff
 		effect.m_startFrame,
 		effect.m_endFrame,
 		GetEffectRotation(effect.m_rotationY));
+}
+
+Math::Vector3 Mage::GetTargetDir()
+{
+	auto spPlayer = m_wpPlayer.lock();
+	if (!spPlayer)
+	{
+		return Math::Vector3::Zero;
+	}
+
+	Math::Vector3 dir = spPlayer->GetPos() - GetPos();
+
+	return dir;
 }

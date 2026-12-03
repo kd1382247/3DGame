@@ -550,7 +550,7 @@ bool GameScene::IsBossRoomCleared() const
 	{
 		const auto room = std::dynamic_pointer_cast<Room>(obj);
 
-		if (room && room->GetRoomType() == Room::RoomType::Boss && room->IsCleared())
+		if (room && room->GetRoomType() == Room::RoomType::Boss && room->IsCleared()&&room->IsBossDefeatDirectionEnabled())
 		{
 			return true;
 		}

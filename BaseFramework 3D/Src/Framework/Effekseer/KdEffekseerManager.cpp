@@ -153,6 +153,11 @@ void KdEffekseerManager::SetRotation(const int handle, const Math::Vector3& axis
 	m_efkManager->SetRotation(handle, efkAxis, angle);
 }
 
+void KdEffekseerManager::SetRotation(const int handle, const Math::Vector3& rotation)
+{
+	m_efkManager->SetRotation(handle, rotation.x, rotation.y, rotation.z);
+}
+
 void KdEffekseerManager::SetWorldMatrix(const int handle, const Math::Matrix& mWorld)
 {
 	Effekseer::Matrix43 mEfk{};
@@ -383,6 +388,13 @@ void KdEffekseerObject::SetPos(const Math::Vector3& pos)
 	m_info.Pos = pos;
 
 	KdEffekseerManager::Instance().SetPos(m_handle, pos);
+}
+
+void KdEffekseerObject::SetRotation(const Math::Vector3& rotarion)
+{
+	m_info.Rotate = rotarion;
+
+	KdEffekseerManager::Instance().SetRotation(m_handle, rotarion);
 }
 
 void KdEffekseerObject::SetScale(const Math::Vector3 scale)

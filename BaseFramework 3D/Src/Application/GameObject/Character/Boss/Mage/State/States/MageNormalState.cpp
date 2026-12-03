@@ -45,6 +45,9 @@ void MageNormalState::OnUpdate(Mage* mage)
 	case MageAttackPattern::Beam:
 		m_pMachine->ChangeState<MageBeamState>();
 		break;
+	default:
+		m_pMachine->ChangeState<MageBoltState>();
+		break;
 	}
 }
 

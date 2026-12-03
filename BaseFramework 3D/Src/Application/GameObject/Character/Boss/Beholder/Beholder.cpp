@@ -10,7 +10,7 @@
 #include"../../Player/Player.h"
 
 #include"State/States/BeholderNormalState.h"
-#include"State/States/BeholderWaitingState.h"
+#include"State/States/BeholderIntroState.h"
 #include"State/States/BeholderDieState.h"
 #include"State/States/BeholderDamageState.h"
 #include"State/States/BeholderDizzyState.h"
@@ -46,7 +46,7 @@ void Beholder::Init()
 		m_animation.Init(m_spModel);
 
 		m_stateMachine.Start(this);
-		m_stateMachine.ChangeState<BeholderWaitingState>();
+		m_stateMachine.ChangeState<BeholderIntroState>();
 	}
 
 	BossBase::Init();
@@ -59,9 +59,7 @@ void Beholder::Init()
 
 void Beholder::Update()
 {
-
 	m_stateMachine.Update();
-
 }
 
 void Beholder::PostUpdate()

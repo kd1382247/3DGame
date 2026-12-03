@@ -392,9 +392,8 @@ void Player::UpdateAttackMove()
 
 void Player::UpdateIntroLock()
 {
-	// 戦闘前の演出中(ミッションの文字・ボスの登場演出)は、操作できないようにする
-	if (!RoomManager::Instance().IsIntro()&&
-		!RoomManager::Instance().IsBossDefeat())
+	// 戦闘前の演出中(ボスの登場演出)は、操作できないようにする
+	if (!RoomManager::Instance().IsIntro())
 	{
 		return;
 	}

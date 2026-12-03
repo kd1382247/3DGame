@@ -84,6 +84,9 @@ public:
 	// 攻撃用エフェクトを、Parameterの設定どおりに再生する
 	std::weak_ptr<KdEffekseerObject> PlayAttackEffect(const MageParameter::EffectParam& effect)const;
 	
+	// プレイヤーへのベクトルを返す
+	Math::Vector3 GetTargetDir();
+
 private:
 
 	// パラメータの適用

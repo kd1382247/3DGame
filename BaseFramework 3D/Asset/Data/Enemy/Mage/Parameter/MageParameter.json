@@ -48,7 +48,7 @@
     "ForwardSectorRadius": 6.5,
     "ForwardSectorTelegraph": 0.8,
     "GravityAcceleration": 55.0,
-    "MaxHP": 200,
+    "MaxHP": 700,
     "MoveSpeed": 0.085,
     "NovaCircleCastDelay": 0.6,
     "NovaCircleDamage": 10.0,
@@ -67,7 +67,7 @@
     "ReachDistanceMargin": 6.0,
     "Scale": 1.5,
     "SummonCastDelay": 0.4,
-    "SummonCount": 5,
+    "SummonCount": 12,
     "SummonSpawnInterval": 0.2,
     "TargetCircleCastDelay": 0.15,
     "TargetCircleDamage": 10.0,
@@ -84,5 +84,5 @@
     "TargetCircleShotCount": 4,
     "TargetCircleShotInterval": 1.0,
     "TargetCircleTelegraph": 0.8,
-    "TurnSpeed": 8.0
+    "TurnSpeed": 6.0
 }

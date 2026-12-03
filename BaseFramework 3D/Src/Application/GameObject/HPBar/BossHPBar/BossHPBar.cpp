@@ -53,12 +53,6 @@ void BossHPBar::Update()
 void BossHPBar::DrawSprite()
 {
 
-	auto spBoss = m_wpBoss.lock();
-	if (!spBoss)
-	{
-		return;
-	}
-
 	if(m_isIntro)
 	{
 		if (m_alpha < 1.0f)
@@ -74,8 +68,18 @@ void BossHPBar::DrawSprite()
 
 	if (m_isOutro)
 	{
-
+		if (m_alpha >0.0f)
+		{
+			m_alpha -= 0.05f;
+			
+			if (m_alpha <= 0)
+			{
+				Destroy();
+				m_isOutro = false;
+			}
+		}
 	}
+
 
 	DrawNamePrate();
 

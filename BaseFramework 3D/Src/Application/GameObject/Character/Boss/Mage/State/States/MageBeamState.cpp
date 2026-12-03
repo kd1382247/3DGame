@@ -68,12 +68,27 @@ void MageBeamState::UpdateCast(Mage* mage)
 {
 	m_castTimer += mage->GetDeltaTime();
 
+	// 詠唱時間の進んだ割合を求める
+	float castRate = std::clamp( m_castTimer / m_param.m_castDelay,0.0f,1.0f);
+
+	// 一定の割合以下はプレイヤーに追従する
+	if (castRate <= 0.8f)
+	{
+		mage->SetMoveDir(mage->GetTargetDir());
+		mage->UpdateFacingDirection();
+
+		// 詠唱開始時点で座標・方向を確定させる(テレグラフ表示とBeam生成で同じ値を使うため)
+		mage->GetBeamPose(m_param, m_beamPos, m_beamDir);
+	}
+
 	if (m_castTimer >= m_param.m_castDelay)
 	{
 		StartActive(mage);
 
 		return;
 	}
+
+	UpdateEffect(mage);
 
 	// 詠唱時間が0の場合は、最初から予告が満ちているものとして扱う
 	float progress = (m_param.m_castDelay > 0.0f) ? (m_castTimer / m_param.m_castDelay) : 1.0f;
@@ -130,4 +145,21 @@ void MageBeamState::UpdateEnd(Mage* mage)
 	{
 		m_pMachine->ChangeState<MageNormalState>();
 	}
+}
+
+void MageBeamState::UpdateEffect(Mage* mage)
+{
+	auto spEffect = m_wpEffekseerObj.lock();
+
+	if (!spEffect)
+	{
+		return;
+	}
+
+	// エフェクトの回転
+	spEffect->SetRotation({ 0.0f,DirectX::XMConvertToRadians(mage->GetRotation().y),0.0f });
+
+	// エフェクトの位置
+	spEffect->SetPos(mage->GetAttackEffectPos(m_param.m_beamEffect));
+
 }

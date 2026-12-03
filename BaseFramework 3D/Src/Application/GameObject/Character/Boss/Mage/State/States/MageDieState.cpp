@@ -17,9 +17,7 @@ void MageDieState::OnStart(Mage* mage)
 
 	// 部屋に、ボスを倒したことを知らせる
 	// (部屋が撃破演出に入り、部屋の中の敵が、ボスと同時に全員倒される)
-	auto room = RoomManager::Instance().GetCurrentRoom();
-
-	if (room)
+	if (auto room = RoomManager::Instance().GetCurrentRoom())
 	{
 		room->StartBossDefeat();
 	}

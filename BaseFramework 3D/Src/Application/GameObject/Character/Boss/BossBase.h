@@ -79,8 +79,6 @@ public:
 
 	void PlayDeathSmoke();
 
-
-
 protected:
 
 	// パラメータクラスのインスペクター描画。各Enemyが実装する

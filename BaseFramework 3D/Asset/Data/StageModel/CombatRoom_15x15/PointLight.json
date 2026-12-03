@@ -70,7 +70,7 @@
             "Name": "PointLight_56",
             "Position": {
                 "x": 0.0,
-                "y": 8.0,
+                "y": 5.0,
                 "z": -14.5
             },
             "Range": 3.0
@@ -85,7 +85,7 @@
             "Name": "PointLight_57",
             "Position": {
                 "x": 12.0,
-                "y": 8.0,
+                "y": 5.0,
                 "z": 14.5
             },
             "Range": 3.0
@@ -100,7 +100,7 @@
             "Name": "PointLight_58",
             "Position": {
                 "x": -12.0,
-                "y": 8.0,
+                "y": 5.0,
                 "z": -14.5
             },
             "Range": 3.0
@@ -115,7 +115,7 @@
             "Name": "PointLight_59",
             "Position": {
                 "x": -14.5,
-                "y": 8.0,
+                "y": 5.0,
                 "z": -12.0
             },
             "Range": 3.0
@@ -130,7 +130,7 @@
             "Name": "PointLight_60",
             "Position": {
                 "x": -14.5,
-                "y": 8.0,
+                "y": 5.0,
                 "z": -6.0
             },
             "Range": 3.0
@@ -145,7 +145,7 @@
             "Name": "PointLight_61",
             "Position": {
                 "x": -14.5,
-                "y": 8.0,
+                "y": 5.0,
                 "z": 0.0
             },
             "Range": 3.0
@@ -160,7 +160,7 @@
             "Name": "PointLight_62",
             "Position": {
                 "x": -14.5,
-                "y": 8.0,
+                "y": 5.0,
                 "z": 6.0
             },
             "Range": 3.0
@@ -175,7 +175,7 @@
             "Name": "PointLight_63",
             "Position": {
                 "x": -14.5,
-                "y": 8.0,
+                "y": 5.0,
                 "z": 12.0
             },
             "Range": 3.0
@@ -190,7 +190,7 @@
             "Name": "PointLight_64",
             "Position": {
                 "x": -12.0,
-                "y": 8.0,
+                "y": 5.0,
                 "z": 14.5
             },
             "Range": 3.0
@@ -205,7 +205,7 @@
             "Name": "PointLight_65",
             "Position": {
                 "x": -6.0,
-                "y": 8.0,
+                "y": 5.0,
                 "z": 14.5
             },
             "Range": 3.0
@@ -220,7 +220,7 @@
             "Name": "PointLight_66",
             "Position": {
                 "x": 0.0,
-                "y": 8.0,
+                "y": 5.0,
                 "z": 14.5
             },
             "Range": 3.0
@@ -235,7 +235,7 @@
             "Name": "PointLight_67",
             "Position": {
                 "x": 6.0,
-                "y": 8.0,
+                "y": 5.0,
                 "z": 14.5
             },
             "Range": 3.0
@@ -250,7 +250,7 @@
             "Name": "PointLight_68",
             "Position": {
                 "x": 14.5,
-                "y": 8.0,
+                "y": 5.0,
                 "z": 12.0
             },
             "Range": 3.0
@@ -265,7 +265,7 @@
             "Name": "PointLight_69",
             "Position": {
                 "x": 14.5,
-                "y": 8.0,
+                "y": 5.0,
                 "z": 6.0
             },
             "Range": 3.0
@@ -280,7 +280,7 @@
             "Name": "PointLight_70",
             "Position": {
                 "x": 14.5,
-                "y": 8.0,
+                "y": 5.0,
                 "z": 0.0
             },
             "Range": 3.0
@@ -295,7 +295,7 @@
             "Name": "PointLight_71",
             "Position": {
                 "x": 14.5,
-                "y": 8.0,
+                "y": 5.0,
                 "z": -6.0
             },
             "Range": 3.0
@@ -310,7 +310,7 @@
             "Name": "PointLight_72",
             "Position": {
                 "x": 14.5,
-                "y": 8.0,
+                "y": 5.0,
                 "z": -12.0
             },
             "Range": 3.0
@@ -325,7 +325,7 @@
             "Name": "PointLight_73",
             "Position": {
                 "x": 12.0,
-                "y": 8.0,
+                "y": 5.0,
                 "z": -14.5
             },
             "Range": 3.0
@@ -340,7 +340,7 @@
             "Name": "PointLight_74",
             "Position": {
                 "x": 6.0,
-                "y": 8.0,
+                "y": 5.0,
                 "z": -14.5
             },
             "Range": 3.0
@@ -355,7 +355,7 @@
             "Name": "PointLight_75",
             "Position": {
                 "x": -6.0,
-                "y": 8.0,
+                "y": 5.0,
                 "z": -14.5
             },
             "Range": 3.0

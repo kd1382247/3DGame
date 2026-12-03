@@ -24,6 +24,9 @@ public:
 
 	void OnHit(const AttackInfo attackInfo)override;
 
+	// 登場演出を始める
+	void StartIntro()override { m_introRequested = true; }
+
 	float GetTurnSpeed()const override { return m_parameter.GetParam().m_turnSpeed; }
 	float GetMoveSpeed()const override { return m_parameter.GetParam().m_moveSpeed; }
 
