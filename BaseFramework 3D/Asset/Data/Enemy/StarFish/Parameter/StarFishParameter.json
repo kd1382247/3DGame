@@ -13,8 +13,8 @@
     "BumpSphereRadius": 0.5,
     "GravityAcceleration": 30.0,
     "MaxHP": 30,
-    "MoveSpeed": 0.08,
-    "ReachDistance": 5.0,
+    "MoveSpeed": 0.05,
+    "ReachDistance": 6.5,
     "ReachDistanceMargin": 0.5,
     "TurnSpeed": 8.0
 }

@@ -1443,6 +1443,12 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellWaitingState.h">
       <Filter>Src\Application\GameObject\Character\Enemy\TurtleShell\State\States</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\System\StageDataManager\StageProgress.h">
+      <Filter>Src\Application\System\StageDataManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDamageState.h">
+      <Filter>Src\Application\GameObject\Character\Boss\Mage\State\States</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Pch.cpp">
@@ -2227,6 +2233,9 @@
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\TurtleShell\State\States\TurtleShellWaitingState.cpp">
       <Filter>Src\Application\GameObject\Character\Enemy\TurtleShell\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDamageState.cpp">
+      <Filter>Src\Application\GameObject\Character\Boss\Mage\State\States</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

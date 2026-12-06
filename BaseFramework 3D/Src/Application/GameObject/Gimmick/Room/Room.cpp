@@ -6,6 +6,7 @@
 #include"../../../System/GameObjectFinder/GameObjectFinder.h"
 #include"../../../System/TimeManager/TimeManager.h"
 #include"../../../Scene/SceneManager.h"
+#include"../../../Scene/GameScene/GameScene.h"
 #include"../../Gimmick/EnemySpawner/EnemySpawner.h"
 
 #include"../../Stage/StageObject.h"
@@ -76,10 +77,10 @@ void Room::Update()
 			// 初めて入ったときだけ、戦闘前の演出に進む
 			if (m_roomState == RoomState::Unvisited)
 			{
-				// 安全部屋はクリア状態にする
-				if (m_roomType == RoomType::Safe)
+				// 次のステージに進む部屋は、演出も戦闘もせず、ステージの切り替えを頼む
+				if (m_roomType == RoomType::NextState)
 				{
-					ChangeState(RoomState::Cleared);
+					RequestNextStage();
 				}
 				// 通常部屋はイントロをせずすぐ戦闘開始
 				else if (m_roomType == RoomType::Normal)
@@ -217,6 +218,22 @@ void Room::DrawInspector()
 		}
 		ImGui::EndCombo();
 	}
+
+	// 次に進むステージ名を入れる
+	if (m_roomType == RoomType::NextState)
+	{
+		// 入力欄には、毎フレーム今の名前を入れる (読み込んだ名前が表示される)
+		char inputName[128] = {};
+		strncpy_s(inputName, m_nextStageName.c_str(), _TRUNCATE);
+
+		// 書き換えた時だけ反映する
+		if (ImGui::InputText("NextStageName", inputName, sizeof(inputName)))
+		{
+			m_nextStageName = inputName;
+
+			EditorManager::Instance().MarkDirty();
+		}
+	}
 }
 
 void Room::SetUpReference()
@@ -252,6 +269,12 @@ nlohmann::json Room::SaveData() const
 	if (m_roomType == RoomType::Boss)
 	{
 		roomJson["PlayBossDefeatDirection"] = m_playBossDefeatDirection;
+	}
+
+	// 次に進むステージ名を保存
+	if (m_roomType == RoomType::NextState)
+	{
+		roomJson["NextStageName"] = m_nextStageName;
 	}
 
 	return roomJson;
@@ -312,6 +335,10 @@ void Room::LoadData(const nlohmann::json& json)
 		m_playBossDefeatDirection = json["PlayBossDefeatDirection"].get<bool>();
 	}
 
+	if (json.contains("NextStageName"))
+	{
+		m_nextStageName = json["NextStageName"].get<std::string>();
+	}
 }
 
 DirectX::BoundingBox Room::GetBox()const
@@ -408,6 +435,28 @@ static const char* GetRoomStateName(const Room::RoomState state)
 	}
 
 	return "";
+}
+
+void Room::RequestNextStage()
+{
+	if (m_nextStageName.empty())
+	{
+		KdDebugGUI::Instance().AddErrorLog("Room : NextStageName is empty : %s\n", GetObjectName().c_str());
+
+		return;
+	}
+
+	const auto gameScene = SceneManager::Instance().GetCurrentScene<GameScene>();
+
+	// エディタのPlayではGameSceneがないので、ログだけ出す
+	if (!gameScene)
+	{
+		KdDebugGUI::Instance().AddLog("Room : next stage : %s\n", m_nextStageName.c_str());
+
+		return;
+	}
+
+	gameScene->RequestNextStage(m_nextStageName);
 }
 
 bool Room::StartBossIntro()
@@ -601,8 +650,8 @@ void Room::RestoreCleared()
 void Room::DebugForceClear()
 {
 	// ボス部屋は、クリアがゲームクリア(リザルト)になるので、対象外
-	// Safe部屋は、戦闘がないので、対象外
-	if (m_roomType == RoomType::Boss || m_roomType == RoomType::Safe)
+	// 次のステージに進む部屋は、戦闘がないので、対象外
+	if (m_roomType == RoomType::Boss || m_roomType == RoomType::NextState)
 	{
 		return;
 	}

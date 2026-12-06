@@ -332,6 +332,7 @@
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\MageState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageBeamState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageBoltState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDamageState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDieState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageForwardSectorState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageIntroState.h" />
@@ -520,6 +521,7 @@
     <ClInclude Include="Src\Application\System\Mouse\Mouse.h" />
     <ClInclude Include="Src\Application\System\ReferenceManager\ReferenceManager.h" />
     <ClInclude Include="Src\Application\System\StageDataManager\StageDataManager.h" />
+    <ClInclude Include="Src\Application\System\StageDataManager\StageProgress.h" />
     <ClInclude Include="Src\Application\System\StageLoder\StageLoder.h" />
     <ClInclude Include="Src\Application\System\TimeManager\TimeManager.h" />
     <ClInclude Include="Src\Framework\Direct3D\KdMaterial.h" />
@@ -619,6 +621,7 @@
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\Parameter\MageParameter.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageBeamState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageBoltState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDamageState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDieState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageForwardSectorState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageIntroState.cpp" />

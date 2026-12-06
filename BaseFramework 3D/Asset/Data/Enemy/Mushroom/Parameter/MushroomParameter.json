@@ -11,7 +11,7 @@
         "HitStartFrame": 24.0,
         "KnockBackPower": 0.05,
         "MaxHP": 20,
-        "MoveSpeed": 0.12,
+        "MoveSpeed": 0.1,
         "ReachDistance": 1.5,
         "ReachDistanceMargin": 0.3,
         "TurnSpeed": 8.0
@@ -29,7 +29,7 @@
         "HitStartFrame": 28.0,
         "KnockBackPower": 0.05,
         "MaxHP": 40,
-        "MoveSpeed": 0.06,
+        "MoveSpeed": 0.065,
         "ReachDistance": 1.5,
         "ReachDistanceMargin": 0.3,
         "TurnSpeed": 8.0

@@ -4,6 +4,7 @@
 #include"../Setting/Setting.h"
 #include"../../BGMManager/BGMManager.h"
 #include"../../GameObject/Gimmick/Checkpoint/CheckPointManager.h"
+#include"../../System/StageDataManager/StageProgress.h"
 
 void TitleScene::Event()
 {
@@ -14,6 +15,9 @@ void TitleScene::Init()
 {
 	// タイトルから始めるゲームは最初からなので、チェックポイントの記録を消す
 	CheckPointManager::Instance().Reset();
+
+	// 次に始めるゲームは、最初のステージから
+	StageProgress::Instance().Reset();
 
 	// タイトルのBGMを流す(シーンが切り替わるときにBGMManager::Reset()で解除される)
 	BGMManager::Instance().SetOverride(BGMManager::BGMType::Title);

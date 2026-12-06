@@ -37,8 +37,10 @@ public:
 
 	// 球の範囲にいるキャラクターへダメージを与える
 	// 自分自身・退場中のキャラ・すでに当たった相手は対象外
-	void Check(const CharacterBase& attacker, const DirectX::BoundingSphere& sphere,
-		const PlayerParameter::HitParam& hitParam)
+	void Check(
+		const CharacterBase& attacker, const DirectX::BoundingSphere& sphere,
+		const PlayerParameter::HitParam& hitParam,const Math::Matrix& playerMat=Math::Matrix::Identity,
+		const bool isSpinAttack = false,float t = 0.0f)
 	{
 		const auto& characters =
 			CollisionManager::Instance().GetObjects(CollisionLayer::CharacterBump);
@@ -95,7 +97,38 @@ public:
 				AttackInfo attackInfo;
 				attackInfo.m_knockBackDir        = knockBackDir;
 				attackInfo.m_damage              = hitParam.m_attackPower;
-				attackInfo.m_knockBackDist       = hitParam.m_knockBackDist;
+
+				// 回転切の場合
+				if(isSpinAttack)
+				{
+					// プレイヤーの行列から座標を取得
+					Math::Vector3 playerPos = playerMat.Translation();
+
+					// プレイヤーから目標のベクトルを計算
+					Math::Vector3 targetDir = target->GetPos() - playerPos;
+
+					targetDir.y = 0.0f;
+					targetDir.Normalize();
+
+					float dot = std::clamp(playerMat.Backward().Dot(targetDir),-1.0f,1.0f);
+
+					float deg = DirectX::XMConvertToDegrees(std::acos(dot));
+
+					if (abs(deg) <= 30.0f)
+					{
+						attackInfo.m_knockBackDist = hitParam.m_knockBackDist * t;
+					}
+					else
+					{
+						attackInfo.m_knockBackDist = hitParam.m_knockBackDist;
+					}
+					
+				}
+				else
+				{
+					attackInfo.m_knockBackDist = hitParam.m_knockBackDist;
+				}
+
 				attackInfo.m_knockBackHeight     = hitParam.m_knockBackHeight;
 				attackInfo.m_hitStop             = hitParam.m_hitStop;
 				attackInfo.m_killHitStop         = hitParam.m_killHitStop;

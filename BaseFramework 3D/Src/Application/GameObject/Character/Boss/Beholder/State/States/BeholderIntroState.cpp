@@ -93,5 +93,5 @@ void BeholderIntroState::OnExit(Beholder * beholder)
 
 	beholder->CreateHPBar();
 
-	beholder->SetEyeTracking(false);
+	beholder->SetEyeTracking(true);
 }

@@ -87,6 +87,9 @@ public:
 	// プレイヤーへのベクトルを返す
 	Math::Vector3 GetTargetDir();
 
+	// 攻撃のクールダウン更新(0になったら攻撃フラグを立てる)
+	void UpdateAttack();
+
 private:
 
 	// パラメータの適用
@@ -97,8 +100,6 @@ private:
 	// デバッグキーで攻撃パターンを固定する(4〜9キー:固定 / 0キー:通常の抽選に戻す)
 	void UpdateDebugPatternKey();
 
-	// 攻撃のクールダウン更新(0になったら攻撃フラグを立てる)
-	void UpdateAttack();
 
 	void DrawParameterInspector() override;
 

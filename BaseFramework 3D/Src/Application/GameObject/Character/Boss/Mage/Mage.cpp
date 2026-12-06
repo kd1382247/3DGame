@@ -14,7 +14,6 @@
 #include"MageBolt/MageBoltManager.h"
 #include"MageBolt/MageBoltDesc.h"
 
-
 #include"../../../Gimmick/Room/Room.h"
 #include"../../../Gimmick/Room/RoomManager.h"
 
@@ -23,6 +22,7 @@
 #include"State/States/MageNormalState.h"
 #include"State/States/MageIntroState.h"
 #include"State/States/MageDieState.h"
+#include"State/States/MageDamageState.h"
 
 namespace
 {
@@ -90,8 +90,6 @@ void Mage::Update()
 
 	UpdateGravity();
 
-	UpdateAttack();
-
 	m_stateMachine.Update();
 }
 
@@ -114,7 +112,7 @@ void Mage::CreateHPBar()
 {
 	std::shared_ptr<BossHPBar>hpBar = std::make_shared<BossHPBar>();
 
-	hpBar->SetNamePrateParam(GetFactoryClassName(), 227, 50);
+	hpBar->SetNamePrateParam(GetFactoryClassName(), 229, 30);
 	hpBar->Init();
 	hpBar->SetBoss(std::dynamic_pointer_cast<BossBase>(shared_from_this()));
 
@@ -188,6 +186,20 @@ void Mage::OnHit(const AttackInfo attackInfo)
 	if (ApplyDamage(attackInfo))
 	{
 		m_stateMachine.ChangeState<MageDieState>();
+	}
+	else
+	{
+		// ひるみ中に被弾したときは、アニメーションを最初から再生し直す
+		if (m_stateMachine.IsState<MageDamageState>())
+		{
+			RePlayAnimation(MageAnimationType::GetHit);
+			return;
+		}
+
+		if(m_stateMachine.IsState<MageNormalState>())
+		{
+			m_stateMachine.ChangeState<MageDamageState>();
+		}
 	}
 }
 
@@ -281,7 +293,6 @@ MageAttackPattern Mage::SelectAttackPattern()
 	// HP50%を超えている間は、後半専用パターンを除外する
 	if (!IsSecondPhase())
 	{
-		weights[static_cast<size_t>(MageAttackPattern::NovaCircle)] = 0.0f;
 		weights[static_cast<size_t>(MageAttackPattern::Beam)] = 0.0f;
 	}
 	else
@@ -293,6 +304,12 @@ MageAttackPattern Mage::SelectAttackPattern()
 	if (!HasReachedTarget())
 	{
 		weights[static_cast<size_t>(MageAttackPattern::ForwardSector)] = 0.0f;
+	}
+
+	// プレイヤーとの距離が近ければ選ばれない
+	if (GetTargetDir().Length() <= m_parameter.GetParam().m_reachDistance)
+	{
+		weights[static_cast<size_t>(MageAttackPattern::Bolt)] = 0.0f;
 	}
 
 	// 敵が部屋にいる場合生成しない

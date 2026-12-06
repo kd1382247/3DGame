@@ -230,6 +230,9 @@ void BeholderSparkBullet::HitPlayer(const KdCollider::SphereInfo& sphereInfo)
 	}
 	else
 	{
+
+		KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/Boss/Beholder/Bullet/Vanish.wav");
+
 		Vanish();
 	}
 }
@@ -242,25 +245,15 @@ void BeholderSparkBullet::HitOwner(const KdCollider::SphereInfo& sphereInfo)
 
 	if (!spOwner->Intersects(sphereInfo, nullptr)) { return; }
 
-	// ノックバックの方向を作る
-	Math::Vector3 knockBackDir = spOwner->GetPos() - GetPos();
-	knockBackDir.y = 0;
-
-	if (knockBackDir.LengthSquared() > 0.000001f)
-	{
-		knockBackDir.Normalize();
-	}
-
 	AttackInfo attackInfo;
-
-	attackInfo.m_knockBackDir   = knockBackDir;
-	attackInfo.m_knockBackDist = m_desc.knockBackPower;
-	attackInfo.m_damage         = m_desc.damage;
-	attackInfo.m_canReflect     = true;
+	
+	attackInfo.m_damage = m_desc.damage;
 
 	spOwner->OnHit(attackInfo);
 
 	spOwner->DizzyCountUp();
+
+	KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/Boss/Beholder/Bullet/Vanish.wav");
 
 	Vanish();
 }

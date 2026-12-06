@@ -297,22 +297,48 @@ void Player::UpdateAttackCollision(const AttackType type)
 	// スフィアとダメージを決める
 	DirectX::BoundingSphere sphere;
 	
-	const PlayerParameter::HitParam* hitParam = nullptr;
+	PlayerParameter::HitParam hitParam = {};
 
 	if(type==AttackType::NormalAttack)
 	{
 		sphere = CreateAttackSphere();
-		hitParam = &m_playerAttack.GetHitParam();
+		hitParam = m_playerAttack.GetHitParam();
+
+		// 当たった相手へダメージを与える
+		m_hitChecker.Check(*this, sphere, hitParam);
 	}
 	else
 	{
 		sphere = CreateSpinAttackSphere();
-		hitParam = &m_playerSpinAttack.GetHitParam();
-	}
+		hitParam = m_playerSpinAttack.GetHitParam();
 
+
+		Math::Vector3 prePos = m_playerSpinAttack.GetPrePos();
+		prePos.y = 0.0f;
+
+		Math::Vector3 move = m_playerSpinAttack.GetMoveDir() * ((m_parameter.GetSpinAttack().m_moveSpeed * 60) * 0.29f);
+
+		Math::Vector3 goalPos = prePos + move;
+		goalPos.y = 0.0f;
+
+		Math::Vector3 nowPos = GetPos();
+		nowPos.y = 0.0f;
+
+		float distA = (goalPos - nowPos).Length();
+
+		float distB = (goalPos - prePos).Length();
+
+		float t = 1.0f;
+
+		if(distA>=0.0001&& distB >= 0.0001f)
+		{
+			t += std::clamp(distA / distB, 0.0f, 1.0f);
+		}
 
 		// 当たった相手へダメージを与える
-	m_hitChecker.Check(*this, sphere,*hitParam);
+		m_hitChecker.Check(*this, sphere, hitParam, GetMatrix(), true, t);
+	}
+
 	
 	m_pDebugWire->AddDebugSphere(sphere.Center, sphere.Radius, kGreenColor);
 
@@ -750,6 +776,9 @@ void Player::StartSpinAttack()
 
 	m_playerSwordTrail.StartTrail();
 	ApplyActionTiming(m_playerSpinAttack.GetTiming());
+
+	// 移動前の位置を入れる
+	m_playerSpinAttack.SetPrePos(GetPos());
 
 	m_animFrame = 0.0f;
 }

@@ -32,7 +32,11 @@ public :
 	// プレイヤーの更新の途中で呼ばれるので、実際の処理は次のフレームで行う
 	void NotifyGameOver();
 
-	// ゲームを始めてからの時間 (秒)。チェックポイントが、着いた時点の時間を覚えるために読む
+	// 次のステージへ進むことを頼む (NextStageの部屋から呼ぶ)
+	// 部屋の更新の途中で呼ばれるので、実際の処理は次のフレームで行う
+	void RequestNextStage(const std::string& stageName);
+
+	// 部屋で戦闘していた時間の合計 (秒)。チェックポイントが、着いた時点の時間を覚えるために読む
 	float GetPlayTime()const { return m_playTime; }
 
 	// ステージの読み込みと、敵の先読みが終わっていないか
@@ -82,6 +86,9 @@ private:
 	// ポーズメニューの開閉に合わせて、ゲームを止める / 動かす (時間・カーソル・カメラ)
 	void SetPaused(bool isPaused);
 
+	// 次のステージへの切り替えを始める
+	void StartNextStage();
+
 	// 状態ごとの毎フレームの処理
 	void UpdatePlaying();
 	void UpdateGameOver();
@@ -107,6 +114,12 @@ private:
 	// 次のシーンへ進むことを、もう頼んだか
 	bool m_isNextSceneRequested = false;
 
+	// 次に進むステージ名 (空なら、頼まれていない)
+	std::string m_requestedStageName = {};
+
+	// 次のステージへの暗転中か (オブジェクトの更新を止める)
+	bool m_isStageChanging = false;
+
 	// ステージの読み込みと、敵の先読みを行ったか
 	// (読み込みは、シーンが切り替わった後の最初のフレームで行う。終わるまでは IsLoading() が true)
 	bool m_isStageLoaded = false;
@@ -124,8 +137,8 @@ private:
 	// 前フレームでTabキーが押されていたか (「押した瞬間」を取るため)
 	bool m_isPrevTabKey = false;
 
-	// ゲームを始めてからの時間 (秒)。ボスを倒すと止まり、クリアタイムになる
-	// (設定画面を開いている間や、ゲームオーバーの演出中は進まない)
+	// 部屋で戦闘していた時間の、全ステージの合計 (秒)。クリアタイムになる
+	// (部屋の状態が戦闘中の間だけ進む)
 	float m_playTime = 0.0f;
 
 	// ゲームオーバーのUI (オブジェクトリストにも入っている。選択結果を聞くために持っておく)

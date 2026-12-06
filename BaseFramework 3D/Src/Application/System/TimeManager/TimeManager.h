@@ -17,7 +17,6 @@ public:
 	void  SetPause(const bool isPause) { m_isPaused = isPause; }
 	bool  IsPaused() const { return m_isPaused; }
 
-
 	bool  IsHitStop() const { return m_isHitStop; }
 	void  StartHitStop(const float duration);
 	void  UpdateHitStop();

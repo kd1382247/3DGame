@@ -6,7 +6,6 @@
 #include"../../../../../Gimmick/Room/Room.h"
 #include"../../../../../Gimmick/Room/RoomManager.h"
 
-
 void MageIntroState::OnStart(Mage* mage)
 {
 	mage->PlayAnimation(MageAnimationType::Idle);
@@ -83,8 +82,5 @@ void MageIntroState::OnUpdate(Mage * mage)
 
 void MageIntroState::OnExit(Mage * mage)
 {
-	// 攻撃のカウントが進んでいるのでカウントをリセット
-	mage->EndAttack();
-
 	mage->CreateHPBar();
 }

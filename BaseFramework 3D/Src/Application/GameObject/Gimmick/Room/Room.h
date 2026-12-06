@@ -12,9 +12,9 @@ public:
 
 	enum class RoomType
 	{
-		Normal, // 通常部屋  
-		Boss,   // ボス部屋
-		Safe    // 安全部屋
+		Normal,   // 通常部屋  
+		Boss,     // ボス部屋
+		NextState // 次のステージに進む 
 	};
 
 	// 部屋の状態
@@ -46,6 +46,9 @@ public:
 	void LoadData(const nlohmann::json& json) override;
 
 	DirectX::BoundingBox GetBox()const;
+
+	// 次に進むステージ名を返す
+	const std::string& GetNextStageName()const { return m_nextStageName; }
 
 	// 箱の中にいるか
 	bool IsInside(const Math::Vector3& pos)const;
@@ -85,19 +88,6 @@ public:
 	// 部屋をクリアしているのか
 	bool IsCleared()const { return m_roomState == RoomState::Cleared; }
 
-	// クリア条件を満たしたか (戦闘を終えて、扉が開く演出中か、クリア済み)
-	// ・ボス部屋は、条件を満たした時点でゲームクリアになるので、対象外
-	// ・Safe部屋は、戦闘がないので、対象外
-	bool IsClearConditionMet()const
-	{
-		if (m_roomType == RoomType::Boss || m_roomType == RoomType::Safe)
-		{
-			return false;
-		}
-
-		return m_roomState == RoomState::Outro || m_roomState == RoomState::Cleared;
-	}
-
 	// アウトロを始める
 	void StartOutro() { ChangeState(RoomState::Outro); }
 
@@ -107,7 +97,7 @@ public:
 
 	// デバッグ用 : この部屋を、すぐにクリアにする (Playerのデバッグキーから呼ぶ)
 	// 部屋の中の敵は倒れて、扉が開く演出に進む。戦闘中ではなくなるので、スポナーも止まる
-	// ボス部屋(クリアがゲームクリアになる)と、戦闘のないSafe部屋は、何もしない
+	// ボス部屋(クリアがゲームクリアになる)と、戦闘のない次のステージに進む部屋は、何もしない
 	void DebugForceClear();
 
 	// 戦闘前の演出が終わったことを知らせる(演出の仕組みができたら、そこから呼ぶ)
@@ -141,6 +131,9 @@ public:
 private:
 
 	void UpdateRoomState();
+
+	// 次のステージへの切り替えを、GameSceneに頼む
+	void RequestNextStage();
 
 
 	// ボスに登場演出の開始を伝える
@@ -180,7 +173,7 @@ private:
 
 	RoomType m_roomType = RoomType::Normal;
 
-	const std::string m_roomTypeName[3] = { { "Normal" },{ "Boss" },{ "Safe" } };
+	const std::string m_roomTypeName[3] = { { "Normal" },{ "Boss" },{ "NextStage" } };
 
 
 	RoomState m_roomState = RoomState::Unvisited;
@@ -200,5 +193,8 @@ private:
 
 	// ボスを倒した時に、撃破演出をするか(ボス部屋だけで使う。Inspectorで変えられて、ボス部屋だけJSONに保存する)
 	bool  m_playBossDefeatDirection = true;
+
+	// 次に進むステージ名 (次のステージに進む部屋だけで使う)
+	std::string m_nextStageName = {};
 
 };

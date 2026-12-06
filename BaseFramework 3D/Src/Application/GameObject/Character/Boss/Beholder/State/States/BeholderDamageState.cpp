@@ -5,9 +5,6 @@
 void BeholderDamageState::OnStart(Beholder* owner)
 {
 	owner->PlayAnimation(BeholderAnimationType::GetHit);
-
-	owner->CancelChargeSparkBullet();
-	owner->CancelSparkBullet();
 }
 
 void BeholderDamageState::OnUpdate(Beholder * owner)

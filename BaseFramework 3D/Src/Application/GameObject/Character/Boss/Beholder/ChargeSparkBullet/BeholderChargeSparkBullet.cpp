@@ -165,21 +165,9 @@ void BeholderChargeSparkBullet::HitOwner(const KdCollider::SphereInfo& sphereInf
 
 	if (!spOwner->Intersects(sphereInfo, nullptr)) { return; }
 
-	// ノックバックの方向を作る
-	Math::Vector3 knockBackDir = spOwner->GetPos() - GetPos();
-	knockBackDir.y = 0;
-
-	if (knockBackDir.LengthSquared() > 0.000001f)
-	{
-		knockBackDir.Normalize();
-	}
-
 	AttackInfo attackInfo;
 
-	attackInfo.m_knockBackDir = knockBackDir;
-	attackInfo.m_knockBackDist = m_desc.knockBackPower;
 	attackInfo.m_damage = m_desc.damage;
-	attackInfo.m_canReflect = true;
 
 	spOwner->OnHit(attackInfo);
 
@@ -347,6 +335,8 @@ void BeholderChargeSparkBullet::Vanish()
 	{
 		spEffect->StopEffect();
 	}
+
+	KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/Boss/Beholder/Bullet/Vanish.wav");
 
 	KdEffekseerManager::Instance().Play("Boss/Beholder/Spark/SparkBreak.efkefc", GetPos(), 1.0f, 1.0f, false, 30, 60);
 

@@ -1,6 +1,6 @@
 {
     "AttackCooldown": 2.0,
-    "BumpSphereOffsetY": 0.6,
+    "BumpSphereOffsetY": 0.7,
     "BumpSphereRadius": 0.7,
     "ChargeSparkBulletChargeTime": 2.0,
     "ChargeSparkBulletDamage": 30.0,
@@ -31,5 +31,5 @@
     "SparkBulletSpeed": 0.12,
     "SparkBulletTrackingStopDistance": 2.0,
     "SparkBulletVanishT": 1.5,
-    "TurnSpeed": 8.0
+    "TurnSpeed": 12.0
 }

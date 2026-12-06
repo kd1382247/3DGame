@@ -199,6 +199,8 @@ void Beholder::CreateSparkBullet()
 	// 弾の生成
 	m_sparkAttack.CreateSparkBullet(
 		std::dynamic_pointer_cast<CharacterBase>(shared_from_this()), spark);
+
+	KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/Boss/Beholder/Bullet/SparkBullet.wav");
 }
 
 void Beholder::FireSparkBullet()
@@ -222,6 +224,9 @@ void Beholder::CreateChargeSparkBullet()
 
 	m_chargeShot.CreateChargeSparkBullet(
 		std::dynamic_pointer_cast<CharacterBase>(shared_from_this()), param);
+
+
+	KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/Boss/Beholder/Bullet/ChargeBullet.wav");
 }
 
 void Beholder::FireChargeSparkBullet()
@@ -303,7 +308,7 @@ void Beholder::CreateHPBar()
 {
 	std::shared_ptr<BossHPBar>hpBar = std::make_shared<BossHPBar>();
 
-	hpBar->SetNamePrateParam(GetFactoryClassName(), 227, 50);
+	hpBar->SetNamePrateParam(GetFactoryClassName(), 384, 30);
 	hpBar->Init();
 	hpBar->SetBoss(std::dynamic_pointer_cast<BossBase>(shared_from_this()));
 

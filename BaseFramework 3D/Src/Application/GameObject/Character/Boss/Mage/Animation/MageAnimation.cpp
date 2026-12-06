@@ -33,11 +33,11 @@ void MageAnimation::Animations(MageAnimationType animType)
 	case MageAnimationType::None:
 		break;
 	case MageAnimationType::Attack1:
-		m_spAnimator->SetAnimation(m_spModel->GetAnimation("Attack1"), false,0.21f);
+		m_spAnimator->SetAnimation(m_spModel->GetAnimation("Attack1"), false, 0.21f);
 		m_animSpeed = 1.4f;
 		break;
 	case MageAnimationType::Attack2:
-		m_spAnimator->SetAnimation(m_spModel->GetAnimation("Attack2"), false,0.25f);
+		m_spAnimator->SetAnimation(m_spModel->GetAnimation("Attack2"), false, 0.25f);
 		m_animSpeed = 1.0f;
 		break;
 	case MageAnimationType::BeamChant:
@@ -57,16 +57,16 @@ void MageAnimation::Animations(MageAnimationType animType)
 		m_animSpeed = 1.0f;
 		break;
 	case MageAnimationType::AreaWideMagic:
-		m_spAnimator->SetAnimation(m_spModel->GetAnimation("AreaWideMagic"), false, 0.25f);
-		m_animSpeed = 1.0f;
+		m_spAnimator->SetAnimation(m_spModel->GetAnimation("AreaWideMagic"), false, 0.20f);
+		m_animSpeed = 1.2f;
 		break;
-		case MageAnimationType::EnemySpawnChant:
-			m_spAnimator->SetAnimation(m_spModel->GetAnimation("EnemySpawnChant"), false, 0.25f);
-		m_animSpeed = 1.0f;
+	case MageAnimationType::EnemySpawnChant:
+		m_spAnimator->SetAnimation(m_spModel->GetAnimation("EnemySpawnChant"), false, 0.20f);
+		m_animSpeed = 1.2f;
 		break;
 	case MageAnimationType::GetHit:
-		m_spAnimator->SetAnimation(m_spModel->GetAnimation("GetHit"), true, 0.21f);
-		m_animSpeed = 1.0f;
+		m_spAnimator->SetAnimation(m_spModel->GetAnimation("GetHit"), false, 0.21f);
+		m_animSpeed = 0.8f;
 		break;
 	case MageAnimationType::Roar:
 		m_spAnimator->SetAnimation(m_spModel->GetAnimation("Roar"), false, 0.25f);
@@ -76,7 +76,6 @@ void MageAnimation::Animations(MageAnimationType animType)
 		m_spAnimator->SetAnimation(m_spModel->GetAnimation("Die"), false, 0.25f);
 		m_animSpeed = 0.6f;
 		break;
-
 	case MageAnimationType::Idle:
 		m_spAnimator->SetAnimation(m_spModel->GetAnimation("Idle"), true, 0.21f);
 		m_animSpeed = 1.0f;

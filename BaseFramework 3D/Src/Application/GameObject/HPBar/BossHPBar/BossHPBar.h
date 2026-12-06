@@ -56,13 +56,13 @@ private:
 	const Math::Vector2 pivot = { 0.0f,0.5f };
 
 	// Barの位置
-	Math::Vector2 m_barOffset = { -380.0f,300.0f };
+	Math::Vector2 m_barOffset = { -380.0f,310.0f };
 
 	const std::string FilePath = "Asset/Textures/UI/HUD/HP/Boss/";
 
 	std::string m_bossName = {};
 
-	Math::Vector2 m_namePlatePos = { 0.0f,335.0f };
+	Math::Vector2 m_namePlatePos = { 0.0f,340.0f };
 	float m_namePrateWidth = 0.0f;
 	float m_namePrateHeight = 0.0f;
 

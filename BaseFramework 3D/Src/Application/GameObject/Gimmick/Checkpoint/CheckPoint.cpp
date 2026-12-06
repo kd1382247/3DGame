@@ -185,7 +185,7 @@ void CheckPoint::SaveProgress() const
 	{
 		const auto room = std::dynamic_pointer_cast<Room>(obj);
 
-		if (room && room->IsClearConditionMet())
+		if (room && room->IsCleared())
 		{
 			clearedRoomNames.push_back(room->GetObjectName());
 		}

@@ -255,26 +255,6 @@
             "StageModel": "Corridor_Stair"
         },
         {
-            "Class": "StageObject",
-            "Name": "Room_5x7_0",
-            "Position": {
-                "x": -26.0,
-                "y": 6.0,
-                "z": 88.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "StageModel": "Room_5x7"
-        },
-        {
             "Class": "CheckPoint",
             "Name": "CheckPoint_0",
             "Order": 0,
@@ -1035,6 +1015,76 @@
                 "x": 1.0,
                 "y": 1.0,
                 "z": 1.0
+            }
+        },
+        {
+            "Class": "StageObject",
+            "Name": "Room_5x5_0",
+            "Position": {
+                "x": -26.0,
+                "y": 6.0,
+                "z": 86.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "StageModel": "Room_5x5"
+        },
+        {
+            "BossDefeatDuration": 3.0,
+            "Class": "Room",
+            "CoreOffset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 2.5
+            },
+            "CoreSize": {
+                "x": 11.0,
+                "y": 10.0,
+                "z": 6.0
+            },
+            "IntroDuration": 2.0,
+            "LocalPos": {
+                "x": 0.0,
+                "y": 4.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 10.0,
+                "y": 10.0,
+                "z": 10.0
+            },
+            "Name": "Room_1",
+            "NextStageName": "Stage02",
+            "OutroDuration": 2.0,
+            "ParentName": "Room_5x5_0",
+            "Position": {
+                "x": -26.0,
+                "y": 10.0,
+                "z": 86.0
+            },
+            "RoomType": "NextStage",
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 10.0,
+                "y": 10.0,
+                "z": 10.0
             }
         }
     ]

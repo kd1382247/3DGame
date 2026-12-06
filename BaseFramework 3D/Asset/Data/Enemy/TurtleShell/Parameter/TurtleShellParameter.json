@@ -7,7 +7,7 @@
     "GravityAcceleration": 30.0,
     "KnockBackPower": 0.3,
     "MaxHP": 30,
-    "MoveSpeed": 0.065,
+    "MoveSpeed": 0.06,
     "ReachDistance": 4.0,
     "ReachDistanceMargin": 0.3,
     "SpinDuration": 5.0,

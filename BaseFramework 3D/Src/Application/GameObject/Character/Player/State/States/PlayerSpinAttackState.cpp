@@ -15,6 +15,7 @@ void PlayerSpinAttackState::OnStart(Player* owner)
 
 void PlayerSpinAttackState::OnUpdate(Player * owner)
 {
+
 	owner->UpdateAttackFrame();
 	owner->UpdateSpinAttack();
 

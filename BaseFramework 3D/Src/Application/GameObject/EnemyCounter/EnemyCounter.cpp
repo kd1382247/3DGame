@@ -54,9 +54,9 @@ bool EnemyCounter::IsDrawCounter() const
 		return false;
 	}
 
-	// ボス部屋とSafeの部屋では表示しない
+	// ボス部屋とNextStageの部屋では表示しない
 	const Room::RoomType roomType = spRoom->GetRoomType();
-	if (roomType == Room::RoomType::Boss || roomType == Room::RoomType::Safe)
+	if (roomType == Room::RoomType::Boss || roomType==Room::RoomType::NextState)
 	{
 		return false;
 	}

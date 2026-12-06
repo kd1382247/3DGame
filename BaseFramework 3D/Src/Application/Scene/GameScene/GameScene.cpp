@@ -7,6 +7,7 @@
 #include"../Setting/PauseMenu.h"
 
 #include"../../System/StageDataManager/StageDataManager.h"
+#include"../../System/StageDataManager/StageProgress.h"
 #include"../../System/ReferenceManager/ReferenceManager.h"
 #include"../../System/GameObjectFinder/GameObjectFinder.h"
 #include"../../BGMManager/BGMManager.h"
@@ -27,10 +28,6 @@
 
 namespace
 {
-	// ゲームで読み込むステージ名 (Asset/Data/Stage/ の中のフォルダー名)
-	// ステージ選択を作るまでは、ここで固定する
-	const std::string StageName = "Stage02";
-
 	// 演出が始まる時の効果音のファイル名 (素材ができたら入れる。空のままなら鳴らさない)
 	const std::string GameOverSE = "";
 
@@ -65,6 +62,17 @@ void GameScene::NotifyGameOver()
 	}
 
 	m_isGameOverRequested = true;
+}
+
+void GameScene::RequestNextStage(const std::string& stageName)
+{
+	// ゲームオーバーの演出中や、シーンを移動する時は受け付けない
+	if (m_gameState != GameState::Playing || m_isNextSceneRequested)
+	{
+		return;
+	}
+
+	m_requestedStageName = stageName;
 }
 
 void GameScene::SetupObjectReferences()
@@ -145,6 +153,13 @@ bool GameScene::IsUpdateSkipped(const std::shared_ptr<KdGameObject>& obj) const
 		return obj != m_spSetting && obj != m_spPauseMenu;
 	}
 
+	// 次のステージへの暗転中は、全部止める
+	// (記録を消した後に、前のステージのチェックポイントが記録されないようにする)
+	if (m_isStageChanging)
+	{
+		return true;
+	}
+
 	if (m_gameState != GameState::GameOver)
 	{
 		return false;
@@ -166,12 +181,20 @@ bool GameScene::IsUpdateSkipped(const std::shared_ptr<KdGameObject>& obj) const
 
 void GameScene::LoadStage()
 {
+	const StageProgress& stageProgress = StageProgress::Instance();
+
+	const std::string& stageName = stageProgress.GetCurrentStageName();
+
+	// このステージを始めた時点の時間から数える
+	// (チェックポイントを通っていたら、後の RestoreFromCheckPoint() で上書きする)
+	m_playTime = stageProgress.GetStageStartPlayTime();
+
 	// ステージのJsonを読み込んで、オブジェクトを生成する
-	if (!StageDataManager::Instance().Load(StageName))
+	if (!StageDataManager::Instance().Load(stageName))
 	{
 		// 読み込みに失敗したらタイトルへ戻る
 		// (ここで SetNextScene を呼んでも、暗転の最中なので受け付けられない。Event() が、受け付けられるまで頼み直す)
-		KdDebugGUI::Instance().AddErrorLog("Stage load failed : '%s'\n", StageName.c_str());
+		KdDebugGUI::Instance().AddErrorLog("Stage load failed : '%s'\n", stageName.c_str());
 
 		m_isLoadFailed = true;
 
@@ -423,11 +446,10 @@ void GameScene::SetPaused(bool isPaused)
 
 void GameScene::UpdatePlaying()
 {
-	// クリアタイムを計る (ボスを倒した瞬間に止める)
+	// クリアタイムは、部屋で戦闘している間だけ進める (ボス戦も含む。演出中は進まない)
 	// ・設定画面を開いている間は、この関数が呼ばれないので、進まない
-	// ・部屋に入った時の演出中(ミッションの文字・ボスの登場演出)は、進めない
 	// ・ヒットストップやスローの影響を受けないように、実時間の経過を使う
-	if (!RoomManager::Instance().IsIntro() && !RoomManager::Instance().IsBossDefeat())
+	if (RoomManager::Instance().IsCombat())
 	{
 		m_playTime += TimeManager::Instance().GetUnscaleeDeltaTime();
 	}
@@ -436,6 +458,14 @@ void GameScene::UpdatePlaying()
 	if (m_isGameOverRequested)
 	{
 		StartGameOver();
+
+		return;
+	}
+
+	// NextStageの部屋に入った
+	if (!m_isNextSceneRequested && !m_requestedStageName.empty())
+	{
+		StartNextStage();
 
 		return;
 	}
@@ -451,6 +481,23 @@ void GameScene::UpdatePlaying()
 
 		SceneManager::Instance().SetNextScene(SceneManager::SceneType::Result);
 	}
+}
+
+void GameScene::StartNextStage()
+{
+	m_isNextSceneRequested = true;
+	m_isStageChanging = true;
+
+	// 次のステージ名と、ここまでの時間を残す
+	StageProgress::Instance().Advance(m_requestedStageName, m_playTime);
+
+	// 前のステージのチェックポイントの記録は消す
+	CheckPointManager::Instance().Reset();
+
+	SetCameraRotateLock(true);
+
+	// GameSceneを作り直す (暗転 → 次のステージの読み込み → 明転)
+	SceneManager::Instance().SetNextScene(SceneManager::SceneType::Game);
 }
 
 void GameScene::UpdateGameOver()

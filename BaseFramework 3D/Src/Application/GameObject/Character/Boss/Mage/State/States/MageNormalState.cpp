@@ -20,6 +20,8 @@ void MageNormalState::OnUpdate(Mage* mage)
 	mage->UpdateFacingDirection();
 	mage->UpdateMove();
 
+	mage->UpdateAttack();
+
 	if (!mage->IsAttack())
 	{
 		return;

@@ -13,7 +13,9 @@ public:
 	void Init(const PlayerParameter::SpinAttackParam& param) { m_pParam = &param; }
 
 	// 突進する方向をセットする(必殺技の開始時に、カメラの前方向などを渡す)
-	void SetMoveDir(const Math::Vector3& dir) { m_specialMoveDir = dir; }
+	void SetMoveDir(const Math::Vector3& dir) { m_spinMoveDir = dir; }
+	const Math::Vector3& GetMoveDir()const { return m_spinMoveDir; }
+
 
 	// 突進の1フレームぶんの移動量
 	Math::Vector3 CalcMoveVector(const float deltaTime) const;
@@ -26,12 +28,18 @@ public:
 	// 多段ヒットの間隔(フレーム数)
 	float GetHitCooldownDuration() const { return m_pParam->m_hitCooldownDuration; }
 
+	// 回転切の移動前の位置
+	void SetPrePos(const Math::Vector3& prePos) { m_prePos = prePos; }
+	const Math::Vector3& GetPrePos()const { return m_prePos; }
+
 
 private:
 
 	// パラメータ(Playerが持つPlayerParameterの中身を参照する)
 	const PlayerParameter::SpinAttackParam* m_pParam = nullptr;
 
-	Math::Vector3   m_specialMoveDir = {};
+	Math::Vector3   m_spinMoveDir = {};
+
+	Math::Vector3   m_prePos = {};
 
 };
