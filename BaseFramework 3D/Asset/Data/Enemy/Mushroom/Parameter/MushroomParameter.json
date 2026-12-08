@@ -1,6 +1,6 @@
 {
     "Angry": {
-        "AttackCooldown": 0.3,
+        "AttackCooldown": 0.5,
         "AttackPower": 10.0,
         "BumpSphereOffsetY": 0.5,
         "BumpSphereRadius": 0.5,
@@ -18,7 +18,7 @@
     },
     "AngryRate": 30.0,
     "Smile": {
-        "AttackCooldown": 0.8,
+        "AttackCooldown": 0.9,
         "AttackPower": 10.0,
         "BumpSphereOffsetY": 0.5,
         "BumpSphereRadius": 0.5,

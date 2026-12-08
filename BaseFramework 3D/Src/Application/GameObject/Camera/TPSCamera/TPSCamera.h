@@ -44,7 +44,9 @@ public:
 	void Init()				override;
 	void PostUpdate()		override;
 
-	void StartBossIntro(const Math::Vector3& pos, const BossIntroParam& param);
+	// ボスの登場演出(ボスの座標と、ボスの前方向を渡す)
+	// カメラはボスの前方向(正面)へ回り込み、ボスの方を向く
+	void StartBossIntro(const Math::Vector3& pos, const Math::Vector3& bossForward, const BossIntroParam& param);
 
 	// ボスの撃破演出(ボスの座標を渡す)
 	// カメラはプレイヤーの後ろに付いたまま、ボスの方を向き続ける(プレイヤーが動いてもボスを映す)
@@ -80,6 +82,18 @@ public:
 	void SetIsTargetGrounded(const bool flg) { m_isTargetGrounded=flg; }
 
 	void SetFovWide(const bool flg) { m_isFovWide = flg; }
+
+	// ワールドのZ軸の追従を止める / 再開する
+	// 止める瞬間のZ座標で固定して、X・Yだけ追う。再開すると、なめらかに追いつく
+	void SetFollowLockZ(const bool isLock)
+	{
+		if (isLock && !m_isFollowLockZ)
+		{
+			m_followLockedZ = m_smoothTargetPos.z;
+		}
+
+		m_isFollowLockZ = isLock;
+	}
 
 private:
 
@@ -126,6 +140,10 @@ private:
 	Math::Vector3 m_smoothTargetPos = {};
 
 	bool          m_isSmoothTargetInit = false;
+
+	// Z軸の追従を止めているか / 止めている間のZ座標
+	bool          m_isFollowLockZ = false;
+	float         m_followLockedZ = 0.0f;
 
 	// 追従する対象が地面に着いているか
 	bool          m_isTargetGrounded = true;

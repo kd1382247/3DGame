@@ -484,10 +484,12 @@ void CharacterBase::UpdateCurrentAreaID()
 
 void CharacterBase::AddKnockBack(const Math::Vector3& dir, const float dist, float height)
 {
-	
+
 	// 上に飛ばす量が0以下かつ、地面についていなかったら
 	if (height <=0||!IsGrounded())
 	{
+		// ノックバックの方向と距離入れる
+		m_knockBack += dir * dist;
 		return;
 	}
 

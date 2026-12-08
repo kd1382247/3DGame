@@ -406,258 +406,6 @@
             }
         },
         {
-            "Class": "CactasDummy",
-            "LinkedRoom": "",
-            "LocalPos": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "CactasDummy_0",
-            "ParentName": "",
-            "Position": {
-                "x": -6.0,
-                "y": 0.0,
-                "z": 24.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "StarFishDummy",
-            "LinkedRoom": "",
-            "LocalPos": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "StarFishDummy_0",
-            "ParentName": "",
-            "Position": {
-                "x": -6.0,
-                "y": 0.0,
-                "z": 32.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": 90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "CactasDummy",
-            "LinkedRoom": "",
-            "LocalPos": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "CactasDummy_1",
-            "ParentName": "",
-            "Position": {
-                "x": 6.0,
-                "y": 0.0,
-                "z": 24.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": -90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "CactasDummy",
-            "LinkedRoom": "",
-            "LocalPos": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "CactasDummy_2",
-            "ParentName": "",
-            "Position": {
-                "x": 6.0,
-                "y": 0.0,
-                "z": 26.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": -90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "CactasDummy",
-            "LinkedRoom": "",
-            "LocalPos": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "CactasDummy_3",
-            "ParentName": "",
-            "Position": {
-                "x": 6.0,
-                "y": 0.0,
-                "z": 22.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": -90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "StarFishDummy",
-            "LinkedRoom": "",
-            "LocalPos": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "StarFishDummy_1",
-            "ParentName": "",
-            "Position": {
-                "x": 6.0,
-                "y": 0.0,
-                "z": 34.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": -90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
-            "Class": "StarFishDummy",
-            "LinkedRoom": "",
-            "LocalPos": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-            },
-            "LocalScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            },
-            "Name": "StarFishDummy_2",
-            "ParentName": "",
-            "Position": {
-                "x": 6.0,
-                "y": 0.0,
-                "z": 32.0
-            },
-            "Rotation": {
-                "x": 0.0,
-                "y": -90.0,
-                "z": 0.0
-            },
-            "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-            }
-        },
-        {
             "Class": "Cactas",
             "LinkedRoom": "Room_0",
             "LocalPos": {
@@ -1043,12 +791,12 @@
             "CoreOffset": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 2.5
+                "z": 3.0
             },
             "CoreSize": {
                 "x": 11.0,
                 "y": 10.0,
-                "z": 6.0
+                "z": 5.0
             },
             "IntroDuration": 2.0,
             "LocalPos": {
@@ -1067,6 +815,16 @@
                 "z": 10.0
             },
             "Name": "Room_1",
+            "NextStageBoxOffset": {
+                "x": 0.0,
+                "y": -2.7,
+                "z": 5.0
+            },
+            "NextStageBoxSize": {
+                "x": 2.0,
+                "y": 3.0,
+                "z": 2.0
+            },
             "NextStageName": "Stage02",
             "OutroDuration": 2.0,
             "ParentName": "Room_5x5_0",
@@ -1086,6 +844,190 @@
                 "y": 10.0,
                 "z": 10.0
             }
+        },
+        {
+            "BossDefeatDuration": 3.0,
+            "Class": "Room",
+            "CoreOffset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0
+            },
+            "CoreSize": {
+                "x": 19.0,
+                "y": 12.0,
+                "z": 17.0
+            },
+            "IntroDuration": 2.0,
+            "LocalPos": {
+                "x": 0.0,
+                "y": 5.8,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 18.0,
+                "y": 12.0,
+                "z": 18.0
+            },
+            "Name": "Room_2",
+            "OutroDuration": 2.0,
+            "ParentName": "CombatRoom_9x9_0",
+            "Position": {
+                "x": 0.0,
+                "y": 5.8,
+                "z": 28.0
+            },
+            "RoomType": "Tutorial",
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 18.0,
+                "y": 12.0,
+                "z": 18.0
+            }
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_2",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -9.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_2",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_9x9_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 19.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            }
+        },
+        {
+            "Class": "RoomGate",
+            "CloseDuration": 0.6,
+            "LinkedRoom": "Room_2",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 9.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            },
+            "ModelPath": "Asset/Models/Gimmick/RoomGate.gltf",
+            "Name": "RoomGate_3",
+            "OpenDuration": 1.5,
+            "OpenHeight": 3.0,
+            "ParentName": "CombatRoom_9x9_0",
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 37.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 2.2,
+                "y": 3.0,
+                "z": 0.5
+            }
+        },
+        {
+            "Class": "TutorialManager",
+            "ComboCount": 3,
+            "ComboDummyOffset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 2.0
+            },
+            "LinkedRoom": "Room_2",
+            "LocalPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "LocalScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "Name": "TutorialManager_0",
+            "ParentName": "CombatRoom_9x9_0",
+            "ParryCount": 3,
+            "ParryDummyOffset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 4.0
+            },
+            "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 28.0
+            },
+            "Rotation": {
+                "x": 0.0,
+                "y": 180.0,
+                "z": 0.0
+            },
+            "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            "SpinCount": 3,
+            "SpinDummyOffset": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 2.0
+            },
+            "SpinDummySpacing": 3.0
         }
     ]
 }

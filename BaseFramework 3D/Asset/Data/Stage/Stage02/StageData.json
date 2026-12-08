@@ -1120,7 +1120,7 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "MaxAlive": 10,
+            "MaxAlive": 5,
             "Name": "EnemySpawner_0",
             "ParentName": "CombatRoom_13x11_0",
             "Position": {
@@ -1166,7 +1166,7 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "MaxAlive": 10,
+            "MaxAlive": 5,
             "Name": "EnemySpawner_1",
             "ParentName": "CombatRoom_13x11_0",
             "Position": {
@@ -1570,12 +1570,12 @@
             "CoreOffset": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 2.5
+                "z": 3.0
             },
             "CoreSize": {
                 "x": 11.0,
                 "y": 10.0,
-                "z": 6.0
+                "z": 5.0
             },
             "IntroDuration": 2.0,
             "LocalPos": {
@@ -1594,6 +1594,16 @@
                 "z": 10.0
             },
             "Name": "Room_3",
+            "NextStageBoxOffset": {
+                "x": 0.0,
+                "y": -2.7,
+                "z": 5.0
+            },
+            "NextStageBoxSize": {
+                "x": 2.0,
+                "y": 3.0,
+                "z": 2.0
+            },
             "NextStageName": "Stage03",
             "OutroDuration": 2.0,
             "ParentName": "Room_5x5_0",

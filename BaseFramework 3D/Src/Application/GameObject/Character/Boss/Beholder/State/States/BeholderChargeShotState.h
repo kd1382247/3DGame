@@ -17,4 +17,5 @@ private:
 
 	bool m_isFire = false;
 
+	bool m_isStanby = false;
 };

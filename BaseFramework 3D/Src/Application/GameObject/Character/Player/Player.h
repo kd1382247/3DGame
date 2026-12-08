@@ -105,6 +105,12 @@ public:
 	// 攻撃判定を実行する(攻撃判定のフレーム区間の中だけ有効)
 	void UpdateAttackCollision(const AttackType type);
 
+	// 今している攻撃の種類 (攻撃のステートの間だけ None 以外。ダミーが「何で当てられたか」を調べるために使う)
+	AttackType GetCurrentAttackType()const { return m_currentAttackType; }
+
+	// 回転切りを使うたびに増える番号 (1回の回転切りで複数の相手に当たっても、同じ番号になる)
+	int GetSpinAttackId()const { return m_spinAttackId; }
+
 	// ジャンプの開始
 	void StartJump();
 
@@ -201,6 +207,12 @@ private:
 
 	// 攻撃判定(当たった相手の記録もここで持つ)
 	PlayerHitChecker  m_hitChecker;
+
+	// 今している攻撃の種類
+	AttackType        m_currentAttackType = AttackType::None;
+
+	// 回転切りの番号 (回転切りを始めるたびに+1。0は、まだ使っていない)
+	int               m_spinAttackId = 0;
 
 	// 剣の軌跡
 	PlayerSwordTrail  m_playerSwordTrail;

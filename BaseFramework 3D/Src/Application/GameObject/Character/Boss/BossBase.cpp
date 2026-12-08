@@ -136,7 +136,9 @@ void BossBase::UpdateMove()
 		if (distance < m_reachDistance * sizeScale)
 		{
 			m_hasReachedTarget = true;
+
 			PlayIdleAnimation();
+
 			return;
 		}
 		else
@@ -145,7 +147,7 @@ void BossBase::UpdateMove()
 		}
 	}
 
-	float         moveSpeed = GetMoveSpeed();
+	float moveSpeed = GetMoveSpeed();
 
 	if (distance < moveSpeed)
 	{
@@ -192,8 +194,11 @@ void BossBase::StartCameraIntro()
 		return;
 	}
 
+	// ボスの正面(キャラの前方向は、ワールド行列のBackward)へカメラが回り込む
+	Math::Vector3 bossForward = Math::Vector3::TransformNormal(Math::Vector3::Backward, m_mWorld);
+
 	TPSCamera::BossIntroParam param;
-	spCamera->StartBossIntro(GetPos(), param);
+	spCamera->StartBossIntro(GetPos(), bossForward, param);
 }
 
 void BossBase::StartDefeatDirection()

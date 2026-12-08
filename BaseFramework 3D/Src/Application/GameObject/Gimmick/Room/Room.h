@@ -14,7 +14,8 @@ public:
 	{
 		Normal,   // 通常部屋  
 		Boss,     // ボス部屋
-		NextState // 次のステージに進む 
+		NextState, // 次のステージに進む 
+		Tutorial   // チュートリアル(演出なしですぐ戦闘中になり、チュートリアルが終わるまで続く)
 	};
 
 	// 部屋の状態
@@ -23,6 +24,7 @@ public:
 		Unvisited,	// 未訪問
 		Intro,		// 戦闘前の演出中(ボス部屋に限らず、全部の部屋で通る)
 		InCombat,	// 戦闘中
+		Tutorial,  // チュートリアル
 		BossDefeat,	// ボスを倒した演出中(ボス部屋だけ通る)
 		Outro,		// クリア後の演出中(扉が開く演出。全部の部屋で通る)
 		Cleared		// クリア済み
@@ -57,6 +59,14 @@ public:
 	// 内側の箱。marginの分だけ、X/Zを両側から縮める(体の半径を入れる)
 	DirectX::BoundingBox GetCoreBox(float margin)const;
 
+	// 次のステージに進む箱 (NextStageの部屋だけで使う。この箱に入ると、次のステージへ進む)
+	// 部屋の中心からのずれと大きさを、親ステージの回転に合わせて回した箱を返す
+	DirectX::BoundingBox GetNextStageBox()const;
+
+	// 部屋の中心からのずれ(部屋の向きを基準にした値)を、親ステージの回転に合わせて回したワールド位置にして返す
+	// (部屋に置くものの位置を決めるために使う。チュートリアルのダミーの位置など)
+	Math::Vector3 GetPosFromRoomOffset(const Math::Vector3& localOffset)const;
+
 	void SetRoomType(const RoomType type) { m_roomType = type; }
 	RoomType GetRoomType()const { return m_roomType; }
 
@@ -69,6 +79,9 @@ public:
 	// 戦闘開始かどうか
 	bool IsCombat()const { return m_roomState == RoomState::InCombat; }
 	
+	// チュートリアルかどうか
+	bool IsTutorial()const { return m_roomState == RoomState::Tutorial; }
+
 	// ボス戦かどうか
 	bool IsBossCombat()const { return m_roomState == RoomState::InCombat && m_roomType == RoomType::Boss; }
 
@@ -122,6 +135,7 @@ public:
 	{
 		return m_roomState == RoomState::Intro
 			|| m_roomState == RoomState::InCombat
+		    || m_roomState == RoomState::Tutorial
 			|| m_roomState == RoomState::BossDefeat;
 	}
 
@@ -134,6 +148,12 @@ private:
 
 	// 次のステージへの切り替えを、GameSceneに頼む
 	void RequestNextStage();
+
+	// NextStageの部屋の毎フレームの処理 (Coreに入った後、次に進む箱に入ったかを調べる)
+	void UpdateNextStage();
+
+	// Coreに入った後の、カメラのZ軸の追従を止める / 再開する
+	void SetCameraFollowLockZ(bool isLock);
 
 
 	// ボスに登場演出の開始を伝える
@@ -173,7 +193,7 @@ private:
 
 	RoomType m_roomType = RoomType::Normal;
 
-	const std::string m_roomTypeName[3] = { { "Normal" },{ "Boss" },{ "NextStage" } };
+	const std::string m_roomTypeName[4] = { { "Normal" },{ "Boss" },{ "NextStage" },{ "Tutorial" } };
 
 
 	RoomState m_roomState = RoomState::Unvisited;
@@ -196,5 +216,12 @@ private:
 
 	// 次に進むステージ名 (次のステージに進む部屋だけで使う)
 	std::string m_nextStageName = {};
+
+	// 次に進む箱の、部屋の中心からのずれと、大きさ(幅・高さ・奥行き)
+	Math::Vector3 m_nextStageBoxOffset = Math::Vector3::Zero;
+	Math::Vector3 m_nextStageBoxSize   = { 4.0f,4.0f,4.0f };
+
+	// Coreに入ったか (入った後だけ、次に進む箱が有効になる。部屋の外に出ると戻る)
+	bool m_isNextStageEntered = false;
 
 };

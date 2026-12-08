@@ -11,6 +11,7 @@
 #include"State/States/StarFishDummyNormalState.h"
 #include"State/States/StarFishDummyDamageState.h"
 #include"State/States/StarFishDummyDownState.h"
+#include"State/States/StarFishDummyDieState.h"
 
 void StarFishDummy::Init()
 {
@@ -41,6 +42,16 @@ void StarFishDummy::Update()
 {
 	// 元の位置と向きを記録する
 	UpdateHomePos();
+
+	// 出てくる間は、大きくなるだけ (落ちている途中なら、重力だけは続ける)
+	if (IsSpawning())
+	{
+		UpdateSpawn();
+
+		UpdateGravity();
+
+		return;
+	}
 
 	// HPが減ったまま時間が経ったら、全回復する
 	UpdateAutoHeal();
@@ -101,6 +112,11 @@ void StarFishDummy::OnHit(const AttackInfo attackInfo)
 		m_stateMachine.ChangeState<StarFishDummyDamageState>();
 		RePlayAnimation(StarFishAnimationType::GetHit);
 	}
+}
+
+void StarFishDummy::OnStartVanish()
+{
+	m_stateMachine.ChangeState<StarFishDummyDieState>();
 }
 
 void StarFishDummy::PlayAnimation(StarFishAnimationType type)

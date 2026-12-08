@@ -35,5 +35,5 @@ void StarFishDummyNormalState::OnUpdate(StarFishDummy* starFish)
 
 void StarFishDummyNormalState::OnExit(StarFishDummy* starFish)
 {
-
+	starFish->EndAttack();
 }

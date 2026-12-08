@@ -15,6 +15,7 @@
 #include"../../Character/Boss/BossBase.h"
 #include"../../Character/Enemy/EnemyBase.h"
 #include"../../Camera/CameraBase.h"
+#include"../../Camera/TPSCamera/TPSCamera.h"
 
 void Room::Init()
 {
@@ -77,15 +78,22 @@ void Room::Update()
 			// 初めて入ったときだけ、戦闘前の演出に進む
 			if (m_roomState == RoomState::Unvisited)
 			{
-				// 次のステージに進む部屋は、演出も戦闘もせず、ステージの切り替えを頼む
+				// 次のステージに進む部屋は、演出も戦闘もしない
+				// Coreに入ったら、カメラのZ軸の追従を止めて、次に進む箱に入るのを待つ
 				if (m_roomType == RoomType::NextState)
 				{
-					RequestNextStage();
+					m_isNextStageEntered = true;
+
+					SetCameraFollowLockZ(true);
 				}
-				// 通常部屋はイントロをせずすぐ戦闘開始
+				// 通常部屋は、イントロをせずすぐ戦闘開始
 				else if (m_roomType == RoomType::Normal)
 				{
 					ChangeState(RoomState::InCombat);
+				}
+				else if (m_roomType == RoomType::Tutorial)
+				{
+					ChangeState(RoomState::Tutorial);
 				}
 				else
 				{
@@ -100,6 +108,11 @@ void Room::Update()
 		}
 
 		m_isPlayerInCore = isPlayerInCore;
+	}
+
+	if (m_roomType == RoomType::NextState)
+	{
+		UpdateNextStage();
 	}
 
 	UpdateRoomState();
@@ -147,6 +160,19 @@ void Room::DrawDebug()
 		Math::Vector3::Zero,
 		true,
 		kGreenColor + kBlueColor);
+
+	// 次に進む箱を、オレンジで表示する
+	if (m_roomType == RoomType::NextState)
+	{
+		const DirectX::BoundingBox nextBox = GetNextStageBox();
+
+		m_pDebugWire->AddDebugBox(
+			Math::Matrix::CreateTranslation(nextBox.Center),
+			nextBox.Extents,
+			Math::Vector3::Zero,
+			true,
+			Math::Color(1.0f, 0.5f, 0.0f, 1.0f));
+	}
 
 	KdGameObject::DrawDebug();
 }
@@ -233,6 +259,17 @@ void Room::DrawInspector()
 
 			EditorManager::Instance().MarkDirty();
 		}
+
+		// 次に進む箱の位置と大きさ
+		if (ImGui::DragFloat3("NextStageBoxOffset", &m_nextStageBoxOffset.x, 0.05f))
+		{
+			EditorManager::Instance().MarkDirty();
+		}
+
+		if (ImGui::DragFloat3("NextStageBoxSize", &m_nextStageBoxSize.x, 0.05f, 0.1f, 1000.0f))
+		{
+			EditorManager::Instance().MarkDirty();
+		}
 	}
 }
 
@@ -275,6 +312,20 @@ nlohmann::json Room::SaveData() const
 	if (m_roomType == RoomType::NextState)
 	{
 		roomJson["NextStageName"] = m_nextStageName;
+
+		roomJson["NextStageBoxOffset"] =
+		{
+			{"x",m_nextStageBoxOffset.x},
+			{"y",m_nextStageBoxOffset.y},
+			{"z",m_nextStageBoxOffset.z}
+		};
+
+		roomJson["NextStageBoxSize"] =
+		{
+			{"x",m_nextStageBoxSize.x},
+			{"y",m_nextStageBoxSize.y},
+			{"z",m_nextStageBoxSize.z}
+		};
 	}
 
 	return roomJson;
@@ -339,6 +390,21 @@ void Room::LoadData(const nlohmann::json& json)
 	{
 		m_nextStageName = json["NextStageName"].get<std::string>();
 	}
+
+	// キーが無い(古いデータ)ときは、初期値のまま
+	if (json.contains("NextStageBoxOffset"))
+	{
+		m_nextStageBoxOffset.x = json["NextStageBoxOffset"]["x"].get<float>();
+		m_nextStageBoxOffset.y = json["NextStageBoxOffset"]["y"].get<float>();
+		m_nextStageBoxOffset.z = json["NextStageBoxOffset"]["z"].get<float>();
+	}
+
+	if (json.contains("NextStageBoxSize"))
+	{
+		m_nextStageBoxSize.x = json["NextStageBoxSize"]["x"].get<float>();
+		m_nextStageBoxSize.y = json["NextStageBoxSize"]["y"].get<float>();
+		m_nextStageBoxSize.z = json["NextStageBoxSize"]["z"].get<float>();
+	}
 }
 
 DirectX::BoundingBox Room::GetBox()const
@@ -402,6 +468,52 @@ DirectX::BoundingBox Room::GetCoreBox(float margin) const
 	return box;
 }
 
+Math::Vector3 Room::GetPosFromRoomOffset(const Math::Vector3& localOffset) const
+{
+	// 親のステージの回転数 (GetCoreBox と同じ考え方)
+	int quarterCount = 0;
+
+	if (auto spParent = GetParent())
+	{
+		quarterCount = spParent->GetYawQuarterCount();
+	}
+
+	const Math::Matrix rotMat =
+		Math::Matrix::CreateRotationY(DirectX::XMConvertToRadians(quarterCount * 90.0f));
+
+	return GetPos() + Math::Vector3::Transform(localOffset, rotMat);
+}
+
+DirectX::BoundingBox Room::GetNextStageBox() const
+{
+	// 親のステージの回転数 (GetCoreBox と同じ考え方)
+	int quarterCount = 0;
+
+	if (auto spParent = GetParent())
+	{
+		quarterCount = spParent->GetYawQuarterCount();
+	}
+
+	const Math::Matrix rotMat =
+		Math::Matrix::CreateRotationY(DirectX::XMConvertToRadians(quarterCount * 90.0f));
+
+	DirectX::BoundingBox box;
+
+	box.Center = GetPos() + Math::Vector3::Transform(m_nextStageBoxOffset, rotMat);
+
+	Math::Vector3 size = m_nextStageBoxSize;
+
+	// 奇数回転なら、幅と奥行きを入れ替える
+	if (quarterCount % 2 != 0)
+	{
+		std::swap(size.x, size.z);
+	}
+
+	box.Extents = { size.x * 0.5f,size.y * 0.5f,size.z * 0.5f };
+
+	return box;
+}
+
 void Room::SetRoomType(const std::string& typeName)
 {
 	// 古い保存データ:Normalは無くなったので、Waveとして読む
@@ -435,6 +547,52 @@ static const char* GetRoomStateName(const Room::RoomState state)
 	}
 
 	return "";
+}
+
+void Room::UpdateNextStage()
+{
+	// Coreに入っていなければ、次に進む箱に入っても進まない
+	if (!m_isNextStageEntered)
+	{
+		return;
+	}
+
+	auto spPlayer = m_wpPlayer.lock();
+
+	if (!spPlayer)
+	{
+		return;
+	}
+
+	const Math::Vector3 pos = spPlayer->GetPos();
+
+	// 次に進む箱に入ったら、ステージの切り替えを頼む
+	if (GetNextStageBox().Contains(DirectX::XMLoadFloat3(&pos)) == DirectX::CONTAINS)
+	{
+		RequestNextStage();
+
+		return;
+	}
+
+	// 入ってきた方へ戻って、部屋から出たら、元に戻す
+	if (!m_isPlayerInside)
+	{
+		m_isNextStageEntered = false;
+
+		SetCameraFollowLockZ(false);
+	}
+}
+
+void Room::SetCameraFollowLockZ(bool isLock)
+{
+	auto spCamera = std::dynamic_pointer_cast<TPSCamera>(m_wpCamera.lock());
+
+	if (!spCamera)
+	{
+		return;
+	}
+
+	spCamera->SetFollowLockZ(isLock);
 }
 
 void Room::RequestNextStage()
@@ -543,8 +701,7 @@ void Room::UpdateCombat()
 
 	if(m_roomType==RoomType::Normal)
 	{
-		bool isFinished = SpawnerFinished();
-		if (!isFinished)
+		if (!SpawnerFinished())
 		{
 			return;
 		}

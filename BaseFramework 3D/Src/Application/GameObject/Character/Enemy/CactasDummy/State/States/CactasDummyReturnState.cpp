@@ -21,5 +21,5 @@ void CactasDummyReturnState::OnUpdate(CactasDummy* cactas)
 
 void CactasDummyReturnState::OnExit(CactasDummy* cactas)
 {
-
+	cactas->EndAttack();
 }

@@ -177,7 +177,6 @@ void EnergyBullet::IsPlayerHit(const KdCollider::SphereInfo& sphereInfo)
 		if (spPlayer->GetParry().GetIsParrySuccess())
 		{
 			
-
 			m_isReflect = true;
 			m_lifeTime += m_lifeTimeDuration;
 
@@ -220,7 +219,7 @@ void EnergyBullet::IsOwnerHit(const KdCollider::SphereInfo& sphereInfo)
 
 		attackInfo.m_knockBackDir = knockBackDir;
 		attackInfo.m_knockBackDist = m_knockBackPower;
-		attackInfo.m_damage = m_damage;
+		attackInfo.m_damage = 10.0f;
 		attackInfo.m_canReflect = true;
 
 		spOwner->OnHit(attackInfo);

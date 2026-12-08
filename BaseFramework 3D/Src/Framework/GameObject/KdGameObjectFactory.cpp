@@ -38,6 +38,7 @@
 #include"../../Application/GameObject/Gimmick/RoomGate/RoomGate.h"
 #include"../../Application/GameObject/Gimmick/AreaVolume/AreaVolume.h"
 #include"../../Application/GameObject/Gimmick/Checkpoint/CheckPoint.h"
+#include"../../Application/GameObject/Gimmick/Tutorial/TutorialManager.h"
 
 // エフェクト
 #include"../../Application/GameObject/Effect/Stun/StunEffect.h"
@@ -120,6 +121,9 @@ void KdGameObjectFactory::Init()
 
 	// 各部屋
 	Register<Room>        ("Room",         KdGameObject::ObjectCategory::Gimmick);
+
+	// チュートリアルの進行役(Tutorialタイプの部屋に紐づける)
+	Register<TutorialManager>("TutorialManager", KdGameObject::ObjectCategory::Gimmick);
 
 	// 部屋に対応するゲート
 	Register<RoomGate>    ("RoomGate",     KdGameObject::ObjectCategory::Gimmick);

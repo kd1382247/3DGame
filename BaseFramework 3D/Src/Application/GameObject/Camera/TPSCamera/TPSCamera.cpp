@@ -92,6 +92,7 @@ void TPSCamera::Init()
 
 	m_smoothTargetPos = {};
 	m_isSmoothTargetInit = false;
+	m_isFollowLockZ = false;
 
 	m_introState = BossIntroState::None;
 	m_introBlend = 0.0f;
@@ -132,7 +133,7 @@ void TPSCamera::PostUpdate()
 
 }
 
-void TPSCamera::StartBossIntro(const Math::Vector3& pos, const BossIntroParam& param)
+void TPSCamera::StartBossIntro(const Math::Vector3& pos, const Math::Vector3& bossForward, const BossIntroParam& param)
 {
 	const std::shared_ptr<const KdGameObject> spTarget = m_wpTarget.lock();
 	
@@ -150,10 +151,11 @@ void TPSCamera::StartBossIntro(const Math::Vector3& pos, const BossIntroParam& p
 	m_isDefeat = false;
 
 	// カメラの位置を計算
-	Math::Vector3 bossDir = spTarget->GetPos() - m_bossPos ;
+	// ボスの前方向(正面)に置く。プレイヤーがどこにいても、ボスの真正面から映す
+	Math::Vector3 bossDir = bossForward;
 
 	bossDir.y = 0.0f;
-	// 長さがほぼ0なら、借りの方向に差し替える
+	// 長さがほぼ0なら、仮の方向に差し替える
 	if (bossDir.LengthSquared() <= 0.000001f)
 	{
 		bossDir = Math::Vector3(0.0f, 0.0f, -1.0f);
@@ -161,7 +163,7 @@ void TPSCamera::StartBossIntro(const Math::Vector3& pos, const BossIntroParam& p
 
 	bossDir.Normalize();
 
-	// カメラの位置をボスから見たプレイヤーの位置の方向に
+	// カメラの位置をボスの正面方向に
 	// distance分離れた位置に持っていく
 	m_introCamPos = m_bossPos + bossDir * m_introParam.distance + Math::Vector3(0.0f, m_introParam.height, 0.0f);
 
@@ -541,6 +543,12 @@ void TPSCamera::UpdateCameraMatrix(const std::shared_ptr<const KdGameObject>& sp
 				float windowBottom = targetY - kFollowWindowHeight;
 
 				m_smoothTargetPos.y = std::clamp(keepY, windowBottom, targetY);
+			}
+
+			// Z軸の追従を止めている間は、Zを固定する
+			if (m_isFollowLockZ)
+			{
+				m_smoothTargetPos.z = m_followLockedZ;
 			}
 
 		}

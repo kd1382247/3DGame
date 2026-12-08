@@ -356,6 +356,7 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\Parameter\CactasDummyParameter.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyAttackState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDamageState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDieState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDownState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyNormalState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyReturnState.h" />
@@ -404,6 +405,7 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\StarFishDummy.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyAttackState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDamageState.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDieState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDownState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyNormalState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyReturnState.h" />
@@ -480,6 +482,8 @@
     <ClInclude Include="Src\Application\GameObject\Gimmick\Room\RoomLink.h" />
     <ClInclude Include="Src\Application\GameObject\Gimmick\Room\RoomManager.h" />
     <ClInclude Include="Src\Application\GameObject\Gimmick\StageGimmick.h" />
+    <ClInclude Include="Src\Application\GameObject\Gimmick\Tutorial\TutorialManager.h" />
+    <ClInclude Include="Src\Application\GameObject\Gimmick\Tutorial\TutorialUI.h" />
     <ClInclude Include="Src\Application\GameObject\HPBar\BossHPBar\BossHPBar.h" />
     <ClInclude Include="Src\Application\GameObject\HPBar\EnemyHPBar\EnemyHPBar.h" />
     <ClInclude Include="Src\Application\GameObject\HPBar\EnemyHPBar\EnemyHPBarManager.h" />
@@ -644,6 +648,7 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\Parameter\CactasDummyParameter.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyAttackState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDamageState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDieState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDownState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyNormalState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyReturnState.cpp" />
@@ -688,6 +693,7 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\StarFishDummy.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyAttackState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDamageState.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDieState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDownState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyNormalState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyReturnState.cpp" />
@@ -752,6 +758,8 @@
     <ClCompile Include="Src\Application\GameObject\Gimmick\Room\Room.cpp" />
     <ClCompile Include="Src\Application\GameObject\Gimmick\Room\RoomManager.cpp" />
     <ClCompile Include="Src\Application\GameObject\Gimmick\StageGimmick.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Gimmick\Tutorial\TutorialManager.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Gimmick\Tutorial\TutorialUI.cpp" />
     <ClCompile Include="Src\Application\GameObject\HPBar\BossHPBar\BossHPBar.cpp" />
     <ClCompile Include="Src\Application\GameObject\HPBar\EnemyHPBar\EnemyHPBar.cpp" />
     <ClCompile Include="Src\Application\GameObject\HPBar\EnemyHPBar\EnemyHPBarManager.cpp" />

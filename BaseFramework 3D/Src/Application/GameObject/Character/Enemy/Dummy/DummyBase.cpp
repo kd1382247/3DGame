@@ -4,6 +4,8 @@
 
 #include"../../Player/Player.h"
 
+#include"../../../../System/TimeManager/TimeManager.h"
+
 void DummyBase::UpdateHomePos()
 {
 	// プレイ中は最初の1回だけ記録する(エディタ編集中は、動かした位置に追従させる)
@@ -70,8 +72,8 @@ void DummyBase::UpdateReach()
 
 void DummyBase::UpdateFacing()
 {
-	// 基本は元の向き
-	Math::Vector3 targetDir = m_homeFacingDir;
+	// 基本は元の向きの逆 (プレイヤーを向いていない時の向き)
+	Math::Vector3 targetDir = -m_homeFacingDir;
 
 	auto spPlayer = m_wpPlayer.lock();
 
@@ -85,11 +87,49 @@ void DummyBase::UpdateFacing()
 		{
 			targetDir = toPlayer;
 		}
+		// プレイヤーを向いていなくて、元の位置から離れている(飛ばされた)時は、向きを変えない
+		// (元の位置に戻ってから、元の向きに戻る)
+		else if (GetDistanceFromHome() > GetReturnStartDistance())
+		{
+			return;
+		}
 	}
 
 	SetMoveDir(targetDir);
 
 	UpdateFacingDirection();
+}
+
+void DummyBase::RecordHit()
+{
+	auto spPlayer = m_wpPlayer.lock();
+
+	if (!spPlayer)
+	{
+		return;
+	}
+
+	switch (spPlayer->GetCurrentAttackType())
+	{
+	case Player::AttackType::NormalAttack:
+
+		// コンボの最後(三段目)だけ数える
+		if (spPlayer->GetAttack().IsLastCombo())
+		{
+			++m_finisherHitCount;
+		}
+
+		break;
+
+	case Player::AttackType::SpinAttack:
+
+		m_lastSpinHitId = spPlayer->GetSpinAttackId();
+
+		break;
+
+	default:
+		break;
+	}
 }
 
 void DummyBase::StartDown()
@@ -115,6 +155,63 @@ bool DummyBase::UpdateDown()
 	m_health.Init(m_health.GetMaxHP());
 
 	return true;
+}
+
+void DummyBase::StartSpawn()
+{
+	m_isSpawning = true;
+	m_spawnTimer = 0.0f;
+
+	// 大きさ0から始める (描画だけ。当たり判定には影響しない)
+	m_drawScaleRate = 0.0f;
+
+	PlayWhiteSmokeEffect();
+}
+
+void DummyBase::UpdateSpawn()
+{
+	if (!m_isSpawning)
+	{
+		return;
+	}
+
+	// スローモーションやヒットストップの影響を受けないように、実時間で進める
+	m_spawnTimer += TimeManager::Instance().GetUnscaleeDeltaTime();
+
+	// 0〜1の進み具合
+	const float rate = std::clamp(m_spawnTimer / kSpawnDuration, 0.0f, 1.0f);
+
+	// 足元の位置は変わらず、足元から大きくなる
+	m_drawScaleRate = rate;
+
+	if (rate >= 1.0f)
+	{
+		m_isSpawning = false;
+	}
+}
+
+void DummyBase::StartVanish()
+{
+	if (m_isVanishing)
+	{
+		return;
+	}
+
+	// 出てくる途中でも、そこから消える
+	m_isSpawning = false;
+
+	m_isVanishing = true;
+	m_hasReachedTarget = false;
+
+	// 攻撃の途中だった場合に備えて、攻撃関係の状態を元に戻す
+	ResetAttackPulse();
+	EndAttack();
+
+	// 残っているノックバックで動かないようにする
+	SetKnockBack(Math::Vector3::Zero);
+
+	// やられ状態へ (煙とSEは、やられモーションが終わった時に、DieStateが出す)
+	OnStartVanish();
 }
 
 bool DummyBase::UpdateAwayTimer()
@@ -165,6 +262,18 @@ bool DummyBase::UpdateReturn()
 	UpdateFacingDirection();
 
 	return rate >= 1.0f;
+}
+
+void DummyBase::PlayPurpleSmokeEffect()
+{
+	KdEffekseerManager::Instance().
+		Play("Common/Smoke/Smoke_purple.efkefc", GetPos(), m_smokeEffectScale, 0.7f, false);
+}
+
+void DummyBase::PlayWhiteSmokeEffect()
+{
+	KdEffekseerManager::Instance().
+		Play("Common/Smoke/Smoke_white.efkefc", GetPos(), m_smokeEffectScale, 0.7f, false);
 }
 
 void DummyBase::UpdateAutoHeal()

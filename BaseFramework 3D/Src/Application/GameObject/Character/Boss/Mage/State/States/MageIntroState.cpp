@@ -13,10 +13,8 @@ void MageIntroState::OnStart(Mage* mage)
 
 void MageIntroState::OnUpdate(Mage * mage)
 {
-	if(m_introPhase!=Phase::WaitStart)
-	{
-		mage->UpdateFacingDirection();
-	}
+	// 演出中は、ボスはプレイヤーのほうを向かない
+	// (カメラは最初のボスの正面に回り込むので、向きが変わると正面から外れる)
 
 	switch (m_introPhase)
 	{
@@ -47,7 +45,10 @@ void MageIntroState::OnUpdate(Mage * mage)
 			// 咆哮SEを再生
 			KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/Boss/Mage/Roar/Roar.wav");
 
-			KdEffekseerManager::Instance().Play("Boss/Mage/Roar/Roar.efkefc",mage->GetPos()+Math::Vector3(0.0f,1.4f,1.5f), 1.0f, 0.3f);
+			// 口の前の位置は、ボスの向きに合わせて回す
+			Math::Vector3 roarPos = Math::Vector3::Transform(Math::Vector3(0.0f, 1.4f, 1.5f), mage->GetMatrix());
+
+			KdEffekseerManager::Instance().Play("Boss/Mage/Roar/Roar.efkefc", roarPos, 1.0f, 0.3f);
 
 			m_isRoar = true;
 		}

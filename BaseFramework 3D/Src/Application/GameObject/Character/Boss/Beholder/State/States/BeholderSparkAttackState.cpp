@@ -7,7 +7,8 @@ void BeholderSparkAttackState::OnStart(Beholder* owner)
 	// 弾を作る
 	owner->CreateSparkBullet();
 
-	m_startFire = false;
+	m_isStanby = false;
+	m_isFire   = false;
 }
 
 void BeholderSparkAttackState::OnUpdate(Beholder * owner)
@@ -15,29 +16,33 @@ void BeholderSparkAttackState::OnUpdate(Beholder * owner)
 	owner->SetTargetDir();
 	owner->UpdateFacingDirection();
 	
-	if (m_startFire)
-	{
-		if (owner->AnimProgress() >= 0.7f)
-		{
-			owner->FireSparkBullet();
-		}
 
-		// 発射アニメーションが終わったら飛ばす
-		if (owner->IsAnimationFinished())
-		{
-			owner->FireSparkBullet();
-
-			m_pMachine->ChangeState<BeholderNormalState>();
-		}
-	}
-	else
+	if (!m_isStanby)
 	{
 		// 弾が待機状態になったら
 		if (owner->IsStandbySparkBullet())
 		{
 			owner->PlayAnimation(BeholderAnimationType::EnergyAttack);
 
-			m_startFire = true;
+			m_isStanby = true;
+		}
+	}
+	else
+	{
+		if (!m_isFire)
+		{
+			if (owner->AnimProgress() >= 0.7f)
+			{
+				owner->FireSparkBullet();
+
+				m_isFire = true;
+			}
+		}
+
+		// 発射アニメーションが終わったら飛ばす
+		if (owner->IsAnimationFinished())
+		{
+			m_pMachine->ChangeState<BeholderNormalState>();
 		}
 	}
 }

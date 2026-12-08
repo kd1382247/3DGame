@@ -17,20 +17,21 @@ void BeholderNormalState::OnUpdate(Beholder* beholder)
 
 	beholder->UpdateAttack();
 
-	if (beholder->IsAttack())
+	if (!beholder->IsAttack())
 	{
-		switch (beholder->SelectAttackPattern())
-		{
-		case Beholder::BeholderAttackPattern::SparkAttack:
-			m_pMachine->ChangeState<BeholderSparkAttackState>();
-
-			break;
-		case Beholder::BeholderAttackPattern::ChargeShot:
-			m_pMachine->ChangeState<BeholderChargeShotState>();
-
-			break;
-		}
+		return;
 	}
+
+	switch (beholder->SelectAttackPattern())
+	{
+	case Beholder::BeholderAttackPattern::SparkAttack:
+		m_pMachine->ChangeState<BeholderSparkAttackState>();
+		break;
+	case Beholder::BeholderAttackPattern::ChargeShot:
+		m_pMachine->ChangeState<BeholderChargeShotState>();
+		break;
+	}
+
 }
 
 void BeholderNormalState::OnExit(Beholder* beholder)

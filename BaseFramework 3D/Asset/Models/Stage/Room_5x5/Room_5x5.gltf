@@ -14,7 +14,8 @@
 				107,
 				108,
 				109,
-				122
+				122,
+				123
 			]
 		}
 	],
@@ -1694,6 +1695,21 @@
 				0,
 				5
 			]
+		},
+		{
+			"mesh":27,
+			"name":"Door",
+			"rotation":[
+				0,
+				0.6125652194023132,
+				0,
+				0.7904200553894043
+			],
+			"translation":[
+				-1,
+				0,
+				-5
+			]
 		}
 	],
 	"materials":[
@@ -1943,6 +1959,45 @@
 					1,
 					0.9822508096694946,
 					0.029556844383478165,
+					1
+				],
+				"metallicFactor":0
+			}
+		},
+		{
+			"doubleSided":true,
+			"name":"dark grey.002",
+			"pbrMetallicRoughness":{
+				"baseColorFactor":[
+					0.09530749171972275,
+					0.11697071045637131,
+					0.18782080709934235,
+					1
+				],
+				"metallicFactor":0
+			}
+		},
+		{
+			"doubleSided":true,
+			"name":"brown",
+			"pbrMetallicRoughness":{
+				"baseColorFactor":[
+					0.18782080709934235,
+					0.033104777336120605,
+					0.03560132905840874,
+					1
+				],
+				"metallicFactor":0
+			}
+		},
+		{
+			"doubleSided":true,
+			"name":"dark brown",
+			"pbrMetallicRoughness":{
+				"baseColorFactor":[
+					0.08437623083591461,
+					0.019382359459996223,
+					0.017641957849264145,
 					1
 				],
 				"metallicFactor":0
@@ -2902,6 +2957,38 @@
 					},
 					"indices":293,
 					"material":17
+				}
+			]
+		},
+		{
+			"name":"Door",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":294,
+						"NORMAL":295,
+						"TEXCOORD_0":296
+					},
+					"indices":297,
+					"material":18
+				},
+				{
+					"attributes":{
+						"POSITION":298,
+						"NORMAL":299,
+						"TEXCOORD_0":300
+					},
+					"indices":301,
+					"material":19
+				},
+				{
+					"attributes":{
+						"POSITION":302,
+						"NORMAL":303,
+						"TEXCOORD_0":304
+					},
+					"indices":305,
+					"material":20
 				}
 			]
 		}
@@ -5680,6 +5767,108 @@
 			"componentType":5123,
 			"count":72,
 			"type":"SCALAR"
+		},
+		{
+			"bufferView":294,
+			"componentType":5126,
+			"count":616,
+			"max":[
+				1.9236440658569336,
+				1.804341435432434,
+				0.17561759054660797
+			],
+			"min":[
+				0,
+				0.5883440375328064,
+				-0.27497637271881104
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":295,
+			"componentType":5126,
+			"count":616,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":296,
+			"componentType":5126,
+			"count":616,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":297,
+			"componentType":5123,
+			"count":948,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":298,
+			"componentType":5126,
+			"count":168,
+			"max":[
+				2.014460563659668,
+				2.788079261779785,
+				0.04064539819955826
+			],
+			"min":[
+				0.01279130857437849,
+				0,
+				-0.13950484991073608
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":299,
+			"componentType":5126,
+			"count":168,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":300,
+			"componentType":5126,
+			"count":168,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":301,
+			"componentType":5123,
+			"count":252,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":302,
+			"componentType":5126,
+			"count":48,
+			"max":[
+				1.543562412261963,
+				2.7526655197143555,
+				0.004462355747818947
+			],
+			"min":[
+				0.4836895167827606,
+				0.03541361913084984,
+				-0.10332180559635162
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":303,
+			"componentType":5126,
+			"count":48,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":304,
+			"componentType":5126,
+			"count":48,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":305,
+			"componentType":5123,
+			"count":72,
+			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
@@ -7446,11 +7635,83 @@
 			"byteLength":144,
 			"byteOffset":4117068,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":7392,
+			"byteOffset":4117212,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":7392,
+			"byteOffset":4124604,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":4928,
+			"byteOffset":4131996,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1896,
+			"byteOffset":4136924,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":2016,
+			"byteOffset":4138820,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":2016,
+			"byteOffset":4140836,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1344,
+			"byteOffset":4142852,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":504,
+			"byteOffset":4144196,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":576,
+			"byteOffset":4144700,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":576,
+			"byteOffset":4145276,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":384,
+			"byteOffset":4145852,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":144,
+			"byteOffset":4146236,
+			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":4117212,
+			"byteLength":4146380,
 			"uri":"Room_5x5.bin"
 		}
 	]

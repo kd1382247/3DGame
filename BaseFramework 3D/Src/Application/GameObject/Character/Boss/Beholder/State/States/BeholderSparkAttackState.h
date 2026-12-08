@@ -15,6 +15,8 @@ public:
 
 private:
 
-	bool m_startFire=false;
+	bool m_isStanby = false;
+
+	bool m_isFire=false;
 
 };

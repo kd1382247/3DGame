@@ -7,6 +7,7 @@
 #include"State/States/CactasDummyNormalState.h"
 #include"State/States/CactasDummyDamageState.h"
 #include"State/States/CactasDummyDownState.h"
+#include"State/States/CactasDummyDieState.h"
 
 void CactasDummy::Init()
 {
@@ -37,6 +38,16 @@ void CactasDummy::Update()
 {
 	// 元の位置を記録する
 	UpdateHomePos();
+
+	// 出てくる間は、大きくなるだけ (落ちている途中なら、重力だけは続ける)
+	if (IsSpawning())
+	{
+		UpdateSpawn();
+
+		UpdateGravity();
+
+		return;
+	}
 
 	// HPが減ったまま時間が経ったら、全回復する
 	UpdateAutoHeal();
@@ -72,6 +83,11 @@ void CactasDummy::DrawParameterInspector()
 
 	// 到達距離・攻撃などの変更もすぐに反映
 	ApplyParameter();
+}
+
+void CactasDummy::OnStartVanish()
+{
+	m_stateMachine.ChangeState<CactasDummyDieState>();
 }
 
 void CactasDummy::PlayAnimation(CactasAnimationType type)
@@ -128,6 +144,9 @@ void CactasDummy::OnHit(const AttackInfo attackInfo)
 	{
 		return;
 	}
+
+	// どの攻撃で当てられたかを記録する (HPを減らす前に行う。倒された時の攻撃も数えるため)
+	RecordHit();
 
 	// 被弾したら、離れている時間はやり直し
 	ResetAwayTimer();

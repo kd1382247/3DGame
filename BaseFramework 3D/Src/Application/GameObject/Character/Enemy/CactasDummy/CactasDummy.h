@@ -51,6 +51,9 @@ public:
 
 private:
 
+	// 消え始める時に、やられ状態へ切り替える
+	void OnStartVanish()override;
+
 	void ApplyParameter();
 
 	void UpdateAnimation();

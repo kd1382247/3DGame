@@ -526,6 +526,9 @@
     <Filter Include="Src\Application\GameObject\Stage\Collision\StageParts">
       <UniqueIdentifier>{8788b7b6-a91d-45de-aeda-eaea21fed65c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\GameObject\Gimmick\Tutorial">
+      <UniqueIdentifier>{e5480715-262e-42ff-8ee8-ecabf3d76dcb}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Pch.h">
@@ -1449,6 +1452,18 @@
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDamageState.h">
       <Filter>Src\Application\GameObject\Character\Boss\Mage\State\States</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Gimmick\Tutorial\TutorialManager.h">
+      <Filter>Src\Application\GameObject\Gimmick\Tutorial</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDieState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDieState.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Gimmick\Tutorial\TutorialUI.h">
+      <Filter>Src\Application\GameObject\Gimmick\Tutorial</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Pch.cpp">
@@ -2236,6 +2251,18 @@
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDamageState.cpp">
       <Filter>Src\Application\GameObject\Character\Boss\Mage\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Gimmick\Tutorial\TutorialManager.cpp">
+      <Filter>Src\Application\GameObject\Gimmick\Tutorial</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\StarFishDummy\State\States\StarFishDummyDieState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\StarFishDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CactasDummy\State\States\CactasDummyDieState.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\CactasDammy\State\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Gimmick\Tutorial\TutorialUI.cpp">
+      <Filter>Src\Application\GameObject\Gimmick\Tutorial</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

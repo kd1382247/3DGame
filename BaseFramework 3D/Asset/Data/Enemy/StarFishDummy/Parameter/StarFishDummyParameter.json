@@ -1,5 +1,5 @@
 {
-    "AttackCooldown": 0.7,
+    "AttackCooldown": 1.2,
     "AttackPower": 0.0,
     "BulletAimHeight": 0.8,
     "BulletFireFrame": 16.0,
@@ -15,7 +15,7 @@
     "GravityAcceleration": 30.0,
     "HealWaitTime": 3.0,
     "MaxHP": 30,
-    "ReachDistance": 5.0,
+    "ReachDistance": 6.5,
     "ReachDistanceMargin": 0.5,
     "ReturnDuration": 1.0,
     "ReturnStartDistance": 0.3,

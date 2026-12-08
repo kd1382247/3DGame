@@ -7,9 +7,12 @@ void BeholderChargeShotState::OnStart(Beholder* owner)
 	owner->PlayAnimation(BeholderAnimationType::EnergyChargeST);
 
 	owner->CreateChargeSparkBullet();
+
+	m_isStanby = false;
+	m_isFire = false;
 }
 
-void BeholderChargeShotState::OnUpdate(Beholder * owner)
+void BeholderChargeShotState::OnUpdate(Beholder* owner)
 {
 
 	owner->SetTargetDir();
@@ -25,30 +28,38 @@ void BeholderChargeShotState::OnUpdate(Beholder * owner)
 		}
 	}
 
-	if(!m_isFire)
+	if (!m_isStanby)
 	{
 		// 待機状態になったら
 		if (owner->IsStandbyChargeSparkBullet())
 		{
 			owner->PlayAnimation(BeholderAnimationType::EnergyShot);
 
-			m_isFire = true;
+			m_isStanby = true;
 		}
 	}
 	else
 	{
-		// アニメーションがある程度進んだら弾を発射
-		if (owner->AnimProgress() >= 0.6)
+		if(!m_isFire)
 		{
-			owner->FireChargeSparkBullet();
+			// アニメーションがある程度進んだら弾を発射
+			if (owner->AnimProgress() >= 0.6)
+			{
+				owner->FireChargeSparkBullet();
 
+				m_isFire = true;
+			}
+		}
+
+		// 発射アニメーションが終了したら戻る
+		if (owner->IsAnimationFinished())
+		{
 			m_pMachine->ChangeState<BeholderNormalState>();
 		}
 	}
-
 }
 
-void BeholderChargeShotState::OnExit(Beholder * owner)
+void BeholderChargeShotState::OnExit(Beholder* owner)
 {
 	owner->EndAttack();
 }

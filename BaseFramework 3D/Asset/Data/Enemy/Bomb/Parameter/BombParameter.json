@@ -1,5 +1,5 @@
 {
-    "AttackCooldown": 0.3,
+    "AttackCooldown": 0.7,
     "AttackPower": 10.0,
     "BumpSphereOffsetY": 0.5,
     "BumpSphereRadius": 0.5,

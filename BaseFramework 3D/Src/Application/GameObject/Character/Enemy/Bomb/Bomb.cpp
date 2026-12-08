@@ -196,7 +196,17 @@ void Bomb::HideExplosionRange()
 
 void Bomb::OnHit(const AttackInfo attackInfo)
 {
-	if (ApplyDamage(attackInfo))
+	AttackInfo info = attackInfo;
+
+	// チャージ中または攻撃中は上方向の吹き飛ばしをしない
+	if (m_stateMachine.IsState<BombAttackState>() ||
+		m_stateMachine.IsState<BombChargeState>())
+	{
+		// 上方向の吹き飛ばしを無効化
+		info.m_knockBackHeight = 0.0f;
+	}
+
+	if (ApplyDamage(info))
 	{
 		m_stateMachine.ChangeState<BombDieState>();
 	}

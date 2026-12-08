@@ -244,38 +244,6 @@ void Player::UpdateDebugCommand()
 		isRoomClearKey = false;
 	}
 
-	auto spTpsCamera = std::dynamic_pointer_cast<TPSCamera>( m_wpCamera.lock());
-
-	if (!spTpsCamera)
-	{
-		return;
-	}
-
-	if (GetAsyncKeyState('Y') & 0x8000)
-	{
-
-		TPSCamera::BossIntroParam param;
-		spTpsCamera->StartBossIntro(GetPos() + Math::Vector3(0.0f, 0.0f, 10.0f), param);
-	}
-
-	if (GetAsyncKeyState('U') & 0x8000)
-	{
-		spTpsCamera->StartRoar();
-	}
-
-	if (GetAsyncKeyState('I') & 0x8000)
-	{
-		// ボスの撃破演出(確認用に、ボスの座標は仮の値)
-		TPSCamera::BossIntroParam param;
-		spTpsCamera->StartBossDefeat(GetPos() + Math::Vector3(0.0f, 0.0f, 10.0f), param);
-	}
-
-	if (GetAsyncKeyState('O') & 0x8000)
-	{
-		// 撃破演出の終了(確認用。本番はボスが完全に消えた時に呼ぶ。カメラはボスを映したまま留まる)
-		spTpsCamera->EndBossDefeat();
-	}
-
 }
 
 //================================
@@ -658,12 +626,12 @@ void Player::OnHit(const AttackInfo attackInfo)
 		if(m_playerGuard.IsGuardHit())
 		{
 			KdEffekseerManager::Instance().Play("Player/Guard/Guard.efkefc", effectPos, 0.6f, 1.0f, false, 0, 20, GetRotation());
-			KdAudioManager::Instance().Play("Asset/Data/Sound/SE/Player/Guard/Guard.wav");
+			KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/Player/Guard/Guard.wav");
 		}
 		if (m_playerGuard.IsGuardBreak())
 		{
 			KdEffekseerManager::Instance().Play("Player/GuardBreak/GuardBreak.efkefc", effectPos, 0.3f, 0.6f, false);
-			KdAudioManager::Instance().Play("Asset/Data/Sound/SE/Player/Guard/GuardBreak.wav");
+			KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/Player/Guard/GuardBreak.wav");
 		}
 
 		// ノックバック量を減らす
@@ -738,6 +706,8 @@ void Player::StartJump()
 
 void Player::StartCurrentAttack()
 {
+	m_currentAttackType = AttackType::NormalAttack;
+
 	// 前の攻撃で当たった相手の記録を消す
 	m_hitChecker.Clear();
 
@@ -756,11 +726,16 @@ void Player::StartCurrentAttack()
 
 void Player::EndAttack()
 {
+	m_currentAttackType = AttackType::None;
+
 	m_playerSwordTrail.EndTrail();
 }
 
 void Player::StartSpinAttack()
 {
+	m_currentAttackType = AttackType::SpinAttack;
+	++m_spinAttackId;
+
 	m_playerAttack.ResetCombo();
 
 	// 攻撃がHitした敵リストをクリア
@@ -798,12 +773,17 @@ void Player::UpdateSpinAttack()
 
 void Player::EndSpinAttack()
 {
+	m_currentAttackType = AttackType::None;
+
 	m_playerAttack.ResetCombo();
 	m_playerSwordTrail.EndTrail();
 }
 
 void Player::OnParrySuccess()
 {
+	// 成功した回数を数える (チュートリアルが読む)
+	m_playerParry.AddSuccessCount();
+
 	// パリィの効果範囲のスフィアを生成
 	DirectX::BoundingSphere sphere = CreateParrySphere();
 

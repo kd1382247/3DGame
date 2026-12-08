@@ -1,6 +1,6 @@
 {
     "Large": {
-        "AttackCooldown": 0.5,
+        "AttackCooldown": 1.0,
         "AttackPower": 10.0,
         "BumpSphereOffsetY": 0.5,
         "BumpSphereRadius": 0.5,
@@ -18,7 +18,7 @@
         "TurnSpeed": 8.0
     },
     "Small": {
-        "AttackCooldown": 0.45,
+        "AttackCooldown": 1.0,
         "AttackPower": 10.0,
         "BumpSphereOffsetY": 0.5,
         "BumpSphereRadius": 0.5,

@@ -21,6 +21,10 @@ public:
 	void SetIsParrySuccess(const bool flg) { m_isParrySuccess = flg; }
 	bool GetIsParrySuccess()const          { return m_isParrySuccess; }
 
+	// パリィに成功した回数 (ゲームを始めてからの合計。減らない)
+	void AddSuccessCount()      { ++m_successCount; }
+	int  GetSuccessCount()const { return m_successCount; }
+
 	bool IsParryActive()const { return m_isParryActive; }
 
 	void EndParry() { m_isParryActive = false; }
@@ -38,6 +42,9 @@ private:
 	float m_parryTimer = 0.0f;
 	bool  m_isParryActive = false;
 	bool  m_isParrySuccess = false;
+
+	// パリィに成功した回数
+	int   m_successCount = 0;
 
 
 
