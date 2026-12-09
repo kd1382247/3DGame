@@ -381,7 +381,7 @@ void TutorialManager::SpawnDummy(const std::string& className, const Math::Vecto
 	// 位置は、シーンに追加する前に決める (ダミーは、最初の更新で今の位置を元の位置として覚える)
 	dummy->SetPos(pos);
 	dummy->SetPrevPos(pos);
-
+	dummy->SetRotation({ 0.0f,180.0f,0.0f });
 	// 足元から大きくなって出てくる
 	dummy->StartSpawn();
 

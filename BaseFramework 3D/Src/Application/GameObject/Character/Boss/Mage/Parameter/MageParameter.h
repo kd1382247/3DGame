@@ -69,21 +69,7 @@ public:
 		EffectParam m_effect{ "Boss/Mage/Sword/Sword.efkefc", 2.5f, 1.2f, 0, 80, -60.0f };
 	};
 
-	// 4. プレイヤーへ単発魔法弾
-	struct Bolt
-	{
-		float m_castDelay = 0.4f;     // [秒] 詠唱開始から魔法弾を撃つまでの時間
-		int   m_shotCount = 3;        // [個/回] 連続で撃つ回数
-		float m_speed = 0.12f;        // [m/F] 魔法弾の速さ
-		float m_radius = 0.2f;        // [m] 魔法弾の半径
-		float m_damage = 10.0f;       // 魔法弾のダメージ
-		float m_knockBack = 0.15f;    // 魔法弾が当たった時のノックバックの強さ
-		float m_lifeTime = 4.0f;      // [秒] 魔法弾が消えるまでの時間
-		float m_spawnHeight = 1.0f;   // [m] 魔法弾を出す高さ
-		float m_aimHeight = 0.8f;     // [m] 狙う位置の高さ(プレイヤーの足元からの高さ)
-	};
-
-	// 5. ボス中心から半径数メートルの範囲攻撃(HP50%以下限定)
+	// 4. ボス中心から半径数メートルの範囲攻撃(HP50%以下限定)
 	struct NovaCircle
 	{
 		float m_castDelay = 0.6f;   // [秒] 詠唱開始から全方位魔法が出るまでの時間
@@ -99,7 +85,7 @@ public:
 		std::string m_sePath = "Asset/Data/Sound/SE/Boss/Mage/Attack/WideAreaAttack.wav";
 	};
 
-	// 6. レーザー(ビーム)
+	// 5. レーザー(ビーム)
 	struct Beam
 	{
 		float m_castDelay = 0.6f;       // [秒] 詠唱開始からビームが出るまでの時間
@@ -144,7 +130,6 @@ public:
 		//---- 攻撃ごと ----
 		TargetCircle  m_targetCircle;
 		ForwardSector m_forwardSector;
-		Bolt          m_bolt;
 		NovaCircle    m_novaCircle;
 		Beam          m_beam;
 		Summon        m_summon;

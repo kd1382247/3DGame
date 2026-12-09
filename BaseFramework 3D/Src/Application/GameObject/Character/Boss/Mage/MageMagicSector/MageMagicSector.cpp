@@ -74,11 +74,6 @@ void MageMagicSector::Update()
 		return;
 	}
 
-	if (!m_isPlaySE)
-	{
-		m_isPlaySE = true;
-		KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/Boss/Mage/Attack/SectorAttack.wav");
-	}
 
 	float deltaTime = TimeManager::Instance().GetDeltaTime();
 
@@ -93,6 +88,12 @@ void MageMagicSector::Update()
 	else
 	{
 		m_telegraphIndicator.Hide();
+	}
+
+	if (!m_isPlaySE)
+	{
+		m_isPlaySE = true;
+		KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/Boss/Mage/Attack/SectorAttack.wav");
 	}
 
 	if (m_effectHandle < 0)

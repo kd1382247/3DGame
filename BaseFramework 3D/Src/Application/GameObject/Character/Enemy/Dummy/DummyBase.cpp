@@ -73,7 +73,7 @@ void DummyBase::UpdateReach()
 void DummyBase::UpdateFacing()
 {
 	// 基本は元の向きの逆 (プレイヤーを向いていない時の向き)
-	Math::Vector3 targetDir = -m_homeFacingDir;
+	Math::Vector3 targetDir = m_homeFacingDir;
 
 	auto spPlayer = m_wpPlayer.lock();
 

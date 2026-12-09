@@ -42,9 +42,10 @@ private:
 		SE
 	};
 
-	// 選べる項目 (キー操作で選ぶ。画面の上から ×、MASTER、BGM、SE の順に並んでいる)
+	// 選べる項目 (画面の上から ×、MASTER、BGM、SE の順に並んでいる)
 	enum class MenuItem
 	{
+		None,	// どれにもカーソルが乗っていない
 		Close,
 		Master,
 		BGM,
@@ -89,10 +90,7 @@ private:
 	bool m_isHoverClose = false;
 
 	// 今選ばれている項目
-	MenuItem m_selectedItem = MenuItem::Master;
-
-	// 前フレームの入力 (「押した瞬間」「マウスが動いた」を取るため)
-	POINT m_prevMousePos   = {};
+	MenuItem m_selectedItem = MenuItem::None;
 
 	// ドラッグ中のスライダー
 	SliderType m_dragSlider = SliderType::None;

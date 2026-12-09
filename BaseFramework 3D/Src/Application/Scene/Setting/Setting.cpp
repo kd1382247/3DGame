@@ -90,7 +90,7 @@ void Setting::Init()
 	m_isJustOpened    = false;
 	m_isHoverClose    = false;
 	m_dragSlider      = SliderType::None;
-	m_selectedItem    = MenuItem::Master;
+	m_selectedItem    = MenuItem::None;
 
 	// テクスチャの読み込み
 	InitTexture(m_spPanelTex,          "SettingsPanel.png");
@@ -113,10 +113,8 @@ void Setting::Update()
 	const POINT mousePos    = Mouse::Instance().Get2DMousePos();
 
 	const bool isMouseTrigger = isMouseDown && !m_isPrevMouseDown;
-	const bool isMouseMoved   = mousePos.x != m_prevMousePos.x || mousePos.y != m_prevMousePos.y;
 
 	m_isPrevMouseDown = isMouseDown;
-	m_prevMousePos    = mousePos;
 
 	if (!m_isOpen)
 	{
@@ -140,8 +138,8 @@ void Setting::Update()
 		return;
 	}
 
-	// マウスが動いた時は、乗っている項目を選ぶ (ドラッグ中は選び直さない)
-	if (isMouseMoved && m_dragSlider == SliderType::None)
+	// 乗っている項目を選ぶ。どれにも乗っていなければ選択を外す (ドラッグ中は選び直さない)
+	if (m_dragSlider == SliderType::None)
 	{
 		if (m_isHoverClose)
 		{
@@ -159,9 +157,11 @@ void Setting::Update()
 		{
 			Select(MenuItem::SE);
 		}
+		else
+		{
+			Select(MenuItem::None);
+		}
 	}
-
-
 
 	// スライダーをつかむ (押した瞬間に、どのスライダーの上にいるかを調べる)
 	if (isMouseTrigger)
@@ -259,7 +259,7 @@ void Setting::Open()
 	m_isJustOpened    = true;
 	m_isHoverClose    = false;
 	m_dragSlider      = SliderType::None;
-	m_selectedItem    = MenuItem::Master;
+	m_selectedItem    = MenuItem::None;
 
 	// SEを再生
 	KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/System/Confirm.wav", false);
@@ -283,10 +283,13 @@ void Setting::Select(MenuItem item)
 		return;
 	}
 
-	// SEを再生
-	KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/System/Select.wav", false);
-
 	m_selectedItem = item;
+
+	// 選択を外した時は、SEを鳴らさない
+	if (item != MenuItem::None)
+	{
+		KdAudioManager::Instance().PlaySE("Asset/Data/Sound/SE/System/Select.wav", false);
+	}
 }
 
 Setting::SliderType Setting::GetSelectedSlider() const
@@ -495,7 +498,7 @@ void Setting::DrawCloseButton()
 {
 	KdSpriteShader& sprite = KdShaderManager::Instance().m_spriteShader;
 
-	// マウスが乗っている時や、キーで選ばれている時は、少し大きく描く (タイトルのボタンと同じ)
+	// マウスが乗っている時は、少し大きく描く (タイトルのボタンと同じ)
 	const bool isBig = m_isHoverClose || m_selectedItem == MenuItem::Close;
 
 	const int size = isBig ? CloseButtonHoverSize : CloseButtonHalf * 2;

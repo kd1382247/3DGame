@@ -65,11 +65,9 @@ public:
 	std::shared_ptr<MageMagicCircle> CastTargetCircle();
 	// 3. 前方に扇形の範囲攻撃
 	std::shared_ptr<MageMagicSector> CastForwardSector();
-	// 4. プレイヤーへ単発魔法弾
-	void FireBolt();
-	// 5. ボス中心から半径数メートルの範囲攻撃(HP50%以下限定)
+	// 4. ボス中心から半径数メートルの範囲攻撃(HP50%以下限定)
 	std::shared_ptr<MageMagicCircle> CastNovaCircle();
-	// 6. レーザーを放つ(生成したMageBeamを返す)
+	// 5. レーザーを放つ(生成したMageBeamを返す)
 	std::shared_ptr<MageBeam> FireBeam(const MageParameter::Beam& param);
 
 	// ビームの発射座標・方向を求める(予告表示とビーム生成で同じ値を使うために、共通の関数にしている)
@@ -120,6 +118,7 @@ private:
 	// デバッグキーで固定した攻撃パターン(空なら、通常の抽選をする)
 	std::optional<MageAttackPattern> m_debugFixedPattern;
 
-
+	// 生成をしたのか
+	bool m_isSummon = false;
 
 };

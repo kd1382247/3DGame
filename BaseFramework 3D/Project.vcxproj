@@ -319,9 +319,6 @@
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\MageBeam\MageBeam.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\MageBeam\MageBeamDesc.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\MageBeam\MageBeamManager.h" />
-    <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\MageBolt\MageBolt.h" />
-    <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\MageBolt\MageBoltDesc.h" />
-    <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\MageBolt\MageBoltManager.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\MageMagicCircle\MageMagicCircle.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\MageMagicCircle\MageMagicCircleDesc.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\MageMagicCircle\MageMagicCircleManager.h" />
@@ -331,7 +328,6 @@
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\Parameter\MageParameter.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\MageState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageBeamState.h" />
-    <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageBoltState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDamageState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDieState.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageForwardSectorState.h" />
@@ -616,15 +612,12 @@
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\Mage.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\MageBeam\MageBeam.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\MageBeam\MageBeamManager.cpp" />
-    <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\MageBolt\MageBolt.cpp" />
-    <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\MageBolt\MageBoltManager.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\MageMagicCircle\MageMagicCircle.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\MageMagicCircle\MageMagicCircleManager.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\MageMagicSector\MageMagicSector.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\MageMagicSector\MageMagicSectorManager.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\Parameter\MageParameter.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageBeamState.cpp" />
-    <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageBoltState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDamageState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageDieState.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Boss\Mage\State\States\MageForwardSectorState.cpp" />

@@ -74,18 +74,6 @@ namespace
 		json["ForwardSectorHitEndProgress"] = InspectorUI::CeilToDigits(forwardSector.m_hitEndProgress, 3);
 		WriteEffect(json, "ForwardSectorEffect", forwardSector.m_effect);
 
-		//---- Bolt ----
-		const auto& bolt = param.m_bolt;
-		json["BoltCastDelay"] = InspectorUI::CeilToDigits(bolt.m_castDelay, 2);
-		json["BoltShotCount"] = bolt.m_shotCount;
-		json["BoltSpeed"] = InspectorUI::CeilToDigits(bolt.m_speed, 3);
-		json["BoltRadius"] = InspectorUI::CeilToDigits(bolt.m_radius, 2);
-		json["BoltDamage"] = InspectorUI::CeilToDigits(bolt.m_damage, 1);
-		json["BoltKnockBack"] = InspectorUI::CeilToDigits(bolt.m_knockBack, 3);
-		json["BoltLifeTime"] = InspectorUI::CeilToDigits(bolt.m_lifeTime, 2);
-		json["BoltSpawnHeight"] = InspectorUI::CeilToDigits(bolt.m_spawnHeight, 2);
-		json["BoltAimHeight"] = InspectorUI::CeilToDigits(bolt.m_aimHeight, 2);
-
 		//---- NovaCircle ----
 		const auto& novaCircle = param.m_novaCircle;
 		json["NovaCircleCastDelay"] = InspectorUI::CeilToDigits(novaCircle.m_castDelay, 2);
@@ -140,7 +128,6 @@ namespace
 			const float legacyAttackPow = json["AttackPower"].get<float>();
 
 			param.m_targetCircle.m_damage = legacyAttackPow;
-			param.m_bolt.m_damage = legacyAttackPow;
 			param.m_novaCircle.m_damage = legacyAttackPow;
 			param.m_beam.m_damage = legacyAttackPow;
 		}
@@ -167,18 +154,6 @@ namespace
 		ParameterJson::Read(json, "ForwardSectorHitDelay", forwardSector.m_hitDelay);
 		ParameterJson::Read(json, "ForwardSectorHitEndProgress", forwardSector.m_hitEndProgress);
 		ReadEffect(json, "ForwardSectorEffect", forwardSector.m_effect);
-
-		//---- Bolt ----
-		auto& bolt = param.m_bolt;
-		ParameterJson::Read(json, "BoltCastDelay", bolt.m_castDelay);
-		ParameterJson::Read(json, "BoltShotCount", bolt.m_shotCount);
-		ParameterJson::Read(json, "BoltSpeed", bolt.m_speed);
-		ParameterJson::Read(json, "BoltRadius", bolt.m_radius);
-		ParameterJson::Read(json, "BoltDamage", bolt.m_damage);
-		ParameterJson::Read(json, "BoltKnockBack", bolt.m_knockBack);
-		ParameterJson::Read(json, "BoltLifeTime", bolt.m_lifeTime);
-		ParameterJson::Read(json, "BoltSpawnHeight", bolt.m_spawnHeight);
-		ParameterJson::Read(json, "BoltAimHeight", bolt.m_aimHeight);
 
 		//---- NovaCircle ----
 		auto& novaCircle = param.m_novaCircle;
@@ -310,23 +285,6 @@ namespace
 			InspectorUI::Seconds("HitDelay", forwardSector.m_hitDelay);
 			ImGui::DragFloat("HitEndProgress", &forwardSector.m_hitEndProgress, 0.01f, 0.0f, 1.0f);
 			DrawEffect_("Effect", forwardSector.m_effect, true, false);
-
-			InspectorUI::EndGroup();
-		}
-
-		if (InspectorUI::BeginGroup("Bolt"))
-		{
-			auto& bolt = param.m_bolt;
-
-			InspectorUI::Seconds("CastDelay", bolt.m_castDelay);
-			InspectorUI::Count("ShotCount", bolt.m_shotCount);
-			InspectorUI::MeterPerFrame("Speed", bolt.m_speed);
-			InspectorUI::Meter("Radius", bolt.m_radius);
-			InspectorUI::Damage("Damage", bolt.m_damage);
-			InspectorUI::Power("KnockBack", bolt.m_knockBack);
-			InspectorUI::Seconds("LifeTime", bolt.m_lifeTime);
-			InspectorUI::Meter("SpawnHeight", bolt.m_spawnHeight);
-			InspectorUI::Meter("AimHeight", bolt.m_aimHeight);
 
 			InspectorUI::EndGroup();
 		}

@@ -27,6 +27,15 @@ namespace
 	// 選ばれているボタンの大きさの倍率
 	constexpr float ButtonSelectScale = 1.1f;
 
+	// 操作説明の×ボタン (パネル 720x470 の右上)
+	constexpr int CloseButtonX         = 360 - 40;
+	constexpr int CloseButtonY         = 235 - 40;
+	constexpr int CloseButtonHalf      = 24;
+	constexpr int CloseButtonHoverSize = 56;	// マウスが乗った時の大きさ
+
+	// ×ボタンの画像 (設定画面と同じものを使う)
+	const std::string CloseButtonTexPath = "Asset/Textures/UI/Setting/Volume/CloseButton.png";
+
 	// 効果音のファイル名
 	const std::string MoveSE   = "Asset/Data/Sound/SE/System/Select.wav";	// 選んでいる項目が変わった時
 	const std::string DecideSE = "Asset/Data/Sound/SE/System/Confirm.wav";	// 決定した時
@@ -58,8 +67,12 @@ void PauseMenu::Init()
 	m_spControlsPanelTex = std::make_shared<KdTexture>();
 	m_spControlsPanelTex->Load(TexFilePath + "ControlsPanel.png");
 
+	m_spCloseButtonTex = std::make_shared<KdTexture>();
+	m_spCloseButtonTex->Load(CloseButtonTexPath);
+
 	m_page          = Page::Closed;
-	m_selected      = Item::Controls;
+	m_selected      = Item::None;
+	m_isHoverClose  = false;
 	m_isIgnoreInput = false;
 	m_isTitleRequested = false;
 }
@@ -72,10 +85,8 @@ void PauseMenu::Update()
 	const POINT mousePos    = Mouse::Instance().Get2DMousePos();
 
 	const bool isMouseTrigger = isMouseDown && !m_isPrevMouseDown;
-	const bool isMouseMoved   = mousePos.x != m_prevMousePos.x || mousePos.y != m_prevMousePos.y;
 
 	m_isPrevMouseDown = isMouseDown;
-	m_prevMousePos    = mousePos;
 
 	// 設定画面を、×ボタンなどで閉じたら、メニューへ戻る
 	if (m_page == Page::Setting)
@@ -104,7 +115,11 @@ void PauseMenu::Update()
 
 	if (m_page == Page::Menu)
 	{
-		UpdateMenu(isMouseTrigger, isMouseMoved, mousePos);
+		UpdateMenu(isMouseTrigger, mousePos);
+	}
+	else if (m_page == Page::Controls)
+	{
+		UpdateControls(isMouseTrigger, mousePos);
 	}
 }
 
@@ -126,6 +141,9 @@ void PauseMenu::DrawSprite()
 		// 操作説明のパネル
 		sprite.DrawTex(m_spControlsPanelTex, 0, 0);
 
+		// ×ボタン
+		DrawCloseButton();
+
 		return;
 	}
 
@@ -137,8 +155,6 @@ void PauseMenu::DrawSprite()
 
 void PauseMenu::Open()
 {
-	// 開く時は、いつも CONTROLS を選んだ状態から始める
-	m_selected         = Item::Controls;
 	m_isTitleRequested = false;
 
 	ChangePage(Page::Menu);
@@ -175,30 +191,43 @@ void PauseMenu::Back()
 	}
 }
 
-void PauseMenu::UpdateMenu(bool isMouseTrigger, bool isMouseMoved, const POINT& mousePos)
+void PauseMenu::UpdateMenu(bool isMouseTrigger, const POINT& mousePos)
 {
+	Item hoverItem = Item::None;
 
-	// マウスは、動いた時だけ、乗っているボタンを選ぶ
-	// (止まっている間も選ぶと、キーで選んだ項目をすぐ上書きしてしまう)
-	Item hoverItem = Item::Controls;
-	const bool isHover = GetHoverItem(mousePos, hoverItem);
-
-	if (!isHover)
+	// どのボタンにも乗っていなければ、選択を外す
+	if (!GetHoverItem(mousePos, hoverItem))
 	{
 		m_selected = Item::None;
 		return;
 	}
 
-	if (isMouseMoved && isHover)
-	{
-		Select(hoverItem);
-	}
+	Select(hoverItem);
 
 	// ボタンの上でクリック
+	if (isMouseTrigger)
+	{
+		Decide(hoverItem);
+	}
+}
+
+void PauseMenu::UpdateControls(bool isMouseTrigger, const POINT& mousePos)
+{
+	const bool isHover = IsHoverCloseButton(mousePos);
+
+	// 乗った瞬間だけ、効果音を鳴らす
+	if (isHover && !m_isHoverClose)
+	{
+		KdAudioManager::Instance().PlaySE(MoveSE, false);
+	}
+
+	m_isHoverClose = isHover;
 
 	if (isMouseTrigger && isHover)
 	{
-		Decide(hoverItem);
+		KdAudioManager::Instance().PlaySE(DecideSE, false);
+
+		ChangePage(Page::Menu);
 	}
 }
 
@@ -250,6 +279,10 @@ void PauseMenu::ChangePage(Page page)
 {
 	m_page          = page;
 	m_isIgnoreInput = true;
+
+	// 前の画面の拡大表示を持ち越さない
+	m_selected      = Item::None;
+	m_isHoverClose  = false;
 }
 
 bool PauseMenu::GetHoverItem(const POINT& mousePos, Item& outItem)const
@@ -269,6 +302,25 @@ bool PauseMenu::GetHoverItem(const POINT& mousePos, Item& outItem)const
 	}
 
 	return false;
+}
+
+bool PauseMenu::IsHoverCloseButton(const POINT& mousePos)const
+{
+	return  std::abs(mousePos.x - CloseButtonX) <= CloseButtonHalf &&
+			std::abs(mousePos.y - CloseButtonY) <= CloseButtonHalf;
+}
+
+void PauseMenu::DrawCloseButton()
+{
+	if (!m_spCloseButtonTex)
+	{
+		return;
+	}
+
+	// マウスが乗っている時は、少し大きく描く
+	const int size = m_isHoverClose ? CloseButtonHoverSize : CloseButtonHalf * 2;
+
+	KdShaderManager::Instance().m_spriteShader.DrawTex(m_spCloseButtonTex, CloseButtonX, CloseButtonY, size, size);
 }
 
 void PauseMenu::DrawButton(Item item, const std::shared_ptr<KdTexture>& tex)

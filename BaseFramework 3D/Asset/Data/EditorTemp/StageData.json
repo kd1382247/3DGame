@@ -44,7 +44,7 @@
             "LocalPos": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 0.0
+                "z": 40.6
             },
             "LocalRotation": {
                 "x": 0.0,
@@ -61,7 +61,7 @@
             "Position": {
                 "x": 0.0,
                 "y": 0.0,
-                "z": 0.0
+                "z": 40.6
             },
             "Rotation": {
                 "x": 0.0,
@@ -264,7 +264,7 @@
                 "z": 46.0
             },
             "Radius": 3.0,
-            "RespawnAngle": 0.0,
+            "RespawnAngle": 270.0,
             "Rotation": {
                 "x": 0.0,
                 "y": 0.0,

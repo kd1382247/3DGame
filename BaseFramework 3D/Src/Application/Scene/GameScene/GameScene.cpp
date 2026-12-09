@@ -332,7 +332,6 @@ void GameScene::RestoreFromCheckPoint()
 		}
 	}
 
-
 	auto camera = GameObjectFinder::Instance().FindObject<CameraBase>();
 
 	if (camera)

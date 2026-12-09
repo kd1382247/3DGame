@@ -657,7 +657,6 @@ void Player::OnHit(const AttackInfo attackInfo)
 		}
 	}
 
-
 	AddKnockBack(info.m_knockBackDir, info.m_knockBackDist);
 
 	StartOverlay({ 1,0,0 }, 0.8f,m_overlayDuration);

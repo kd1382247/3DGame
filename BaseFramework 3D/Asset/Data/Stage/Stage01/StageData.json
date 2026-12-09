@@ -264,7 +264,7 @@
                 "z": 46.0
             },
             "Radius": 3.0,
-            "RespawnAngle": 0.0,
+            "RespawnAngle": 270.0,
             "Rotation": {
                 "x": 0.0,
                 "y": 0.0,

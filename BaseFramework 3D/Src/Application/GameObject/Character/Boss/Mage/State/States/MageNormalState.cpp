@@ -5,7 +5,6 @@
 #include"MageSummonState.h"
 #include"MageTargetCircleState.h"
 #include"MageForwardSectorState.h"
-#include"MageBoltState.h"
 #include"MageNovaCircleState.h"
 #include"MageBeamState.h"
 
@@ -38,9 +37,6 @@ void MageNormalState::OnUpdate(Mage* mage)
 	case MageAttackPattern::ForwardSector:
 		m_pMachine->ChangeState<MageForwardSectorState>();
 		break;
-	case MageAttackPattern::Bolt:
-		m_pMachine->ChangeState<MageBoltState>();
-		break;
 	case MageAttackPattern::NovaCircle:
 		m_pMachine->ChangeState<MageNovaCircleState>();
 		break;
@@ -48,7 +44,7 @@ void MageNormalState::OnUpdate(Mage* mage)
 		m_pMachine->ChangeState<MageBeamState>();
 		break;
 	default:
-		m_pMachine->ChangeState<MageBoltState>();
+		m_pMachine->ChangeState<MageTargetCircleState>();
 		break;
 	}
 }

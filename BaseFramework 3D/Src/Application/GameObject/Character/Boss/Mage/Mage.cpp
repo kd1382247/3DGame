@@ -11,8 +11,6 @@
 #include"MageMagicSector/MageMagicSectorManager.h"
 #include"MageBeam/MageBeamManager.h"
 #include"MageBeam/MageBeamDesc.h"
-#include"MageBolt/MageBoltManager.h"
-#include"MageBolt/MageBoltDesc.h"
 
 #include"../../../Gimmick/Room/Room.h"
 #include"../../../Gimmick/Room/RoomManager.h"
@@ -224,7 +222,6 @@ void Mage::CancelAllAttacks()
 	MageMagicCircleManager::Instance().CancelAll();
 	MageMagicSectorManager::Instance().CancelAll();
 	MageBeamManager::Instance().CancelAll();
-	MageBoltManager::Instance().CancelAll();
 }
 
 void Mage::UpdateDebugPatternKey()
@@ -232,7 +229,7 @@ void Mage::UpdateDebugPatternKey()
 	// 4〜9キーに、攻撃パターンをMageAttackPatternの並び順で割り当てる
 	static const char* kPatternNames[] =
 	{
-		"Summon", "TargetCircle", "ForwardSector", "Bolt", "NovaCircle", "Beam"
+		"Summon", "TargetCircle", "ForwardSector", "NovaCircle", "Beam"
 	};
 
 	static_assert(sizeof(kPatternNames) / sizeof(kPatternNames[0]) == static_cast<size_t>(MageAttackPattern::Num),
@@ -293,23 +290,27 @@ MageAttackPattern Mage::SelectAttackPattern()
 	// HP50%を超えている間は、後半専用パターンを除外する
 	if (!IsSecondPhase())
 	{
-		weights[static_cast<size_t>(MageAttackPattern::Beam)] = 0.0f;
+		weights[static_cast<size_t>(MageAttackPattern::Beam)]   = 0.0f;
+		weights[static_cast<size_t>(MageAttackPattern::Summon)] = 0.0f;
 	}
 	else
 	{
-		weights[static_cast<size_t>(MageAttackPattern::Bolt)] = 0.0f;
+		// HPが50%以下の一回だけ生成を必ず抽選されるようにする
+		if (!m_isSummon)
+		{
+			weights[static_cast<size_t>(MageAttackPattern::Beam)]          = 0.0f;
+			weights[static_cast<size_t>(MageAttackPattern::ForwardSector)] = 0.0f;
+			weights[static_cast<size_t>(MageAttackPattern::NovaCircle)]    = 0.0f;
+			weights[static_cast<size_t>(MageAttackPattern::TargetCircle)]  = 0.0f;
+
+			m_isSummon = true;
+		}
 	}
 
 	// プレイヤーに到達していない場合は近接系の攻撃は抽選されない
 	if (!HasReachedTarget())
 	{
 		weights[static_cast<size_t>(MageAttackPattern::ForwardSector)] = 0.0f;
-	}
-
-	// プレイヤーとの距離が近ければ選ばれない
-	if (GetTargetDir().Length() <= m_parameter.GetParam().m_reachDistance)
-	{
-		weights[static_cast<size_t>(MageAttackPattern::Bolt)] = 0.0f;
 	}
 
 	// 敵が部屋にいる場合生成しない
@@ -325,7 +326,7 @@ MageAttackPattern Mage::SelectAttackPattern()
 
 	if (index < 0)
 	{
-		return MageAttackPattern::Bolt;
+		return MageAttackPattern::TargetCircle;
 	}
 
 	return static_cast<MageAttackPattern>(index);
@@ -398,50 +399,6 @@ std::shared_ptr<MageMagicSector> Mage::CastForwardSector()
 	desc.effect.rotation = GetEffectRotation(effect.m_rotationY);
 
 	return MageMagicSectorManager::Instance().CreateMagicSector(desc);
-}
-
-void Mage::FireBolt()
-{
-	auto spPlayer = m_wpPlayer.lock();
-
-	if (!spPlayer)
-	{
-		return;
-	}
-
-	// パラメータを取得
-	const auto& param = m_parameter.GetParam().m_bolt;
-
-	// 発射位置をセット
-	Math::Vector3 spawnPos = GetPos() + Math::Vector3(0.0f, param.m_spawnHeight, 0.0f);
-
-	// 位置を少し前方にする
-	spawnPos += m_mWorld.Backward() * 1.5f;
-
-	// 飛ばす方向を作る
-	Math::Vector3 dir = (spPlayer->GetPos() + Math::Vector3(0.0f, param.m_aimHeight, 0.0f)) - spawnPos;
-
-	// 正規化
-	if (dir.LengthSquared() > 0.000001f)
-	{
-		dir.Normalize();
-	}
-
-	MageBoltDesc desc;
-
-	// パラメータをセット
-	desc.pos = spawnPos;
-	desc.dir = dir;
-	desc.speed = param.m_speed;
-	desc.radius = param.m_radius;
-	desc.damage = param.m_damage;
-	desc.knockBackPower = param.m_knockBack;
-	desc.lifeTime = param.m_lifeTime;
-
-	// マネージャー経由で弾を作る
-	MageBoltManager::Instance().CreateBolt(
-		std::dynamic_pointer_cast<CharacterBase>(shared_from_this()),
-		desc);
 }
 
 std::shared_ptr<MageMagicCircle> Mage::CastNovaCircle()

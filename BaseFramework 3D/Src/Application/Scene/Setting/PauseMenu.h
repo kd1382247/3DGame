@@ -11,8 +11,8 @@ class Setting;
 //                          ├SETTING → 設定画面 (Setting)
 //                          └TITLE   → タイトルへ戻る (選ばれたことを IsTitleRequested() で GameScene が聞く)
 //   操作説明 / 設定画面 ─Tab→ メニュー ─Tab→ (ゲーム)
-//   設定画面の×ボタンでも、メニューへ戻る
-// 操作 : マウス(乗せて選ぶ・クリックで決定) / W,S,↑,↓ で選ぶ・Enterで決定
+//   操作説明 / 設定画面の×ボタンでも、メニューへ戻る
+// 操作 : マウス(乗せて選ぶ・クリックで決定)
 // ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// /////
 class PauseMenu : public KdGameObject
 {
@@ -60,7 +60,10 @@ private:
 	};
 
 	// メニューの入力処理
-	void UpdateMenu(bool isMouseTrigger, bool isMouseMoved, const POINT& mousePos);
+	void UpdateMenu(bool isMouseTrigger, const POINT& mousePos);
+
+	// 操作説明の入力処理 (×ボタン)
+	void UpdateControls(bool isMouseTrigger, const POINT& mousePos);
 
 	// 項目を選ぶ / 決定する
 	void Select(Item item);
@@ -72,14 +75,18 @@ private:
 	// マウスが乗っている項目 (どれにも乗っていなければ false)
 	bool GetHoverItem(const POINT& mousePos, Item& outItem)const;
 
+	// 操作説明の×ボタンの上にマウスがあるか
+	bool IsHoverCloseButton(const POINT& mousePos)const;
+
 	// 描画
+	void DrawCloseButton();
 	void DrawButton(Item item, const std::shared_ptr<KdTexture>& tex);
 
 	// 今の画面
 	Page m_page = Page::Closed;
 
 	// 今選ばれている項目
-	Item m_selected = Item::Controls;
+	Item m_selected = Item::None;
 
 	// TITLE が選ばれたか
 	bool m_isTitleRequested = false;
@@ -87,9 +94,11 @@ private:
 	// 画面を切り替えたフレームか (このフレームの入力は受け付けない)
 	bool m_isIgnoreInput = false;
 
-	// 前フレームの入力 (「押した瞬間」「マウスが動いた」を取るため。閉じている間も毎フレーム更新する)
-	bool  m_isPrevMouseDown = false;
-	POINT m_prevMousePos    = {};
+	// 操作説明の×ボタンの上にマウスがあるか
+	bool m_isHoverClose = false;
+
+	// 前フレームの入力 (「押した瞬間」を取るため。閉じている間も毎フレーム更新する)
+	bool m_isPrevMouseDown = false;
 
 	// 設定画面
 	std::weak_ptr<Setting> m_wpSetting;
@@ -99,6 +108,7 @@ private:
 	std::shared_ptr<KdTexture> m_spSettingButtonTex  = nullptr;	// 「SETTING」のボタン
 	std::shared_ptr<KdTexture> m_spTitleButtonTex    = nullptr;	// 「TITLE」のボタン
 	std::shared_ptr<KdTexture> m_spControlsPanelTex  = nullptr;	// 操作説明のパネル
+	std::shared_ptr<KdTexture> m_spCloseButtonTex    = nullptr;	// 操作説明の×ボタン (設定画面と同じ画像)
 
 	const std::string TexFilePath = "Asset/Textures/UI/Setting/Controls/";
 
